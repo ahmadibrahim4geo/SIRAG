@@ -44,6 +44,7 @@ export const DELIVERABLE_PROFILES = Object.freeze([
   "audit",
   "track-and-comments",
   "color-by-category",
+  "applied-formatted-comments",
   "annotated-full-copy",
   "track",
   "clean-revised-copy",
@@ -53,10 +54,16 @@ export const SCOPE_GRANULARITIES = Object.freeze(["document", "chapter", "sectio
 
 export const MIX_PRESETS = Object.freeze({
   "diagnostic-color-review": {
-    label_ar: "المرحلة 1 — مراجعة تشخيصية ملونة بالتعليقات (النص الأصلي غير معدَّل)",
-    label_en: "Stage 1 — Diagnostic color-coded review with comments (original text untouched)",
+    label_ar: "الملف 1 — مراجعة تشخيصية ملونة بالتعليقات (النص والتنسيق الأصلي غير معدَّلين)",
+    label_en: "File 1 — Diagnostic color-coded review with comments (original text & layout untouched)",
     selected_categories: ["spelling", "grammar", "punctuation", "redundancy", "style", "scientific_hedging", "contradiction", "sources"],
     single_select: { diacritization_mode: "D0", alkp_mode: "STANDARD", hedging_policy: "propose_only", write_mode: "apply", deliverable_profile: "color-by-category" },
+  },
+  "reviewer-full-3stage": {
+    label_ar: "سِراج المراجِع الشامل — البنود العشرة الإلزامية ومسار الملفات الثلاثة",
+    label_en: "SIRAG Reviewer Full — All 10 mandatory items & 3-file formatted pipeline",
+    selected_categories: ["spelling", "grammar", "punctuation", "style", "authenticity", "redundancy", "scientific_hedging", "contradiction", "science", "sources", "structure", "numbering", "formatting", "statistics", "maps"],
+    single_select: { diacritization_mode: "D0", alkp_mode: "STANDARD", hedging_policy: "propose_only", write_mode: "apply", deliverable_profile: "applied-formatted-comments" },
   },
   "thesis-pre-submission": {
     label_ar: "مراجعة رسالة قبل التسليم",
@@ -191,7 +198,7 @@ export function compileMixPlan(rawSelection = {}, contract = {}) {
   // Conflict Guard
   const conflicts = [];
   const warnings = [];
-  const mutatingProfiles = new Set(["track-and-comments", "color-by-category", "annotated-full-copy", "track", "clean-revised-copy", "corrected-paragraphs"]);
+  const mutatingProfiles = new Set(["track-and-comments", "color-by-category", "applied-formatted-comments", "annotated-full-copy", "track", "clean-revised-copy", "corrected-paragraphs"]);
   if (writeMode === "suggest" && mutatingProfiles.has(deliverableProfile)) {
     conflicts.push({
       code: "WRITE_MODE_PROFILE_CONFLICT",
@@ -313,11 +320,16 @@ export function compileMixPlan(rawSelection = {}, contract = {}) {
     stages,
     routes,
     unified_docx_review_spec: {
-      workflow_stage: deliverableProfile === "color-by-category" ? "stage1_diagnostic" : "stage2_apply",
+      workflow_stage: deliverableProfile === "color-by-category"
+        ? "stage1_diagnostic"
+        : (deliverableProfile === "applied-formatted-comments"
+          ? "stage2_applied_formatted_comments"
+          : (deliverableProfile === "clean-revised-copy" ? "stage3_clean_final" : "stage2_apply")),
       mode: deliverableProfile === "color-by-category" ? "red-comments" : deliverableProfile,
       color_by_category: deliverableProfile === "color-by-category" || deliverableProfile === "track-and-comments",
-      author_by_category: deliverableProfile === "color-by-category" || deliverableProfile === "track-and-comments" || deliverableProfile === "track",
-      attach_rationale_comments: deliverableProfile === "color-by-category" || deliverableProfile === "track-and-comments",
+      author_by_category: deliverableProfile === "color-by-category" || deliverableProfile === "applied-formatted-comments" || deliverableProfile === "track-and-comments" || deliverableProfile === "track",
+      attach_rationale_comments: deliverableProfile === "color-by-category" || deliverableProfile === "applied-formatted-comments" || deliverableProfile === "track-and-comments",
+      format_academically: deliverableProfile === "applied-formatted-comments" || deliverableProfile === "clean-revised-copy",
       categories: reviewCats,
       diacritization_mode: diaMode === "D0" ? null : diaMode,
       alkp_mode: alkpMode,

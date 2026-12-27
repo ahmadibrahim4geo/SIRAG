@@ -432,40 +432,47 @@ test("ح12 (ف11): sirag_search_methods reconciles all 128 tracked methods (101 
   assert.equal(supViaMcp.total_atomic_items, 1);
 });
 
-test("Launcher 1-line summaries + Option 10 auto-select (keeping 9 canonical modes + legacy Option 8 compat)", async () => {
+test("Launcher 1-line summaries + 5 canonical personas + natural auto-select (with legacy Option 10 & Option 8 compat)", async () => {
   const arMenu = renderModeLauncher({ hasAttachment: false, locale: "ar" });
-  assert.equal(arMenu.modes.length, 9);
-  assert.equal(arMenu.auto_select_option.number, 10);
+  assert.equal(arMenu.schema_version, "3.0");
+  assert.equal(arMenu.guided_behavior, "INVISIBLE_DEFAULT");
+  assert.equal(arMenu.modes.length, 5);
+  assert.equal(arMenu.skill_shortcuts.length, 10);
   assert.match(arMenu.text_menu, /\n   - /);
-  assert.match(arMenu.text_menu, /10\. \*\*غير متأكد؟ دع سِراج يفهم طلبك ويختار لك الوضع الأنسب تلقائيًا\*\*/);
+  assert.match(arMenu.text_menu, /\/سراج باحث/);
+  assert.match(arMenu.text_menu, /\/سراج مراجع/);
 
   const enMenu = renderModeLauncher({ hasAttachment: true, locale: "en" });
-  assert.equal(enMenu.modes.length, 9);
-  assert.match(enMenu.text_menu, /10\. \*\*Not sure\? Let SIRAG understand your goal/);
+  assert.equal(enMenu.modes.length, 5);
+  assert.equal(enMenu.recommended_persona, "reviewer");
+  assert.match(enMenu.text_menu, /\/SIRAG review/);
 
-  // Option 10 alone prompts user to explain their goal
-  const det10 = detectInvocationCommand("10", { launcher_context: arMenu });
+  // Legacy v2.0 snapshot where Option 10 was Auto-Select stays backward compatible
+  const legacyV2Menu = { schema_version: "2.0", auto_select_option: { number: 10 }, modes: arMenu.modes };
+  const det10 = detectInvocationCommand("10", { launcher_context: legacyV2Menu });
   assert.equal(det10.kind, "AUTO_SELECT_REQUEST");
-  const askGoal = classifyNaturalIntent("10", { launcher_context: arMenu });
+  const askGoal = classifyNaturalIntent("10", { launcher_context: legacyV2Menu });
   assert.equal(askGoal.awaiting_goal_for_auto_select, true);
   assert.equal(askGoal.auto_selection.awaiting_user_description, true);
 
   // Legacy v1.1 snapshot where Option 8 was Auto-Select stays backward compatible
-  const legacyMenu = { schema_version: "1.1", auto_select_option: { number: 8 }, modes: arMenu.modes.slice(0, 7) };
+  const legacyMenu = { schema_version: "1.1", auto_select_option: { number: 8 }, modes: arMenu.modes };
   assert.equal(detectInvocationCommand("8", { launcher_context: legacyMenu }).kind, "AUTO_SELECT_REQUEST");
 
-  // Undecided researcher with a new paper goal -> auto-activates Research with Plan-first gate
+  // Undecided researcher with a new paper goal -> auto-activates Researcher with Plan-first gate
   const autoRes = classifyNaturalIntent("مش عارف أختار، عايز أعمل بحث جديد عن الجزر الحرارية في القاهرة");
   assert.equal(autoRes.autonomy, "Research");
+  assert.equal(autoRes.auto_selection.persona, "researcher");
   assert.equal(autoRes.auto_selection.selected_mode, "research");
   assert.equal(autoRes.auto_selection.mandatory_entry_gate, "PLAN_APPROVAL_REQUIRED_FIRST");
   assert.equal(autoRes.subroute.mandatory_first_stage, "plan_approval");
 
-  // Undecided researcher with attached file -> auto-activates Mix with checklist gate
+  // Undecided researcher with attached file -> auto-activates Reviewer (Mix) with sequential wizard + 3-file gate
   const autoMix = classifyNaturalIntent("اختر لي: عندي ملف وورد عايز أراجع الإملاء والتشكيل والحشو", { hasAttachment: true });
   assert.equal(autoMix.autonomy, "Mix");
+  assert.equal(autoMix.auto_selection.persona, "reviewer");
   assert.equal(autoMix.auto_selection.selected_mode, "mix");
-  assert.equal(autoMix.auto_selection.mandatory_entry_gate, "MIX_CHECKLIST_SELECTION_REQUIRED");
+  assert.equal(autoMix.auto_selection.mandatory_entry_gate, "REVIEWER_SEQUENTIAL_WIZARD_AND_3FILE_PIPELINE");
   assert.equal(autoMix.subroute.checklist_required, true);
 
   // Auto-select via MCP advisory_session without changing schema
@@ -474,6 +481,7 @@ test("Launcher 1-line summaries + Option 10 auto-select (keeping 9 canonical mod
     payload: { auto_select: true, prompt: "I need a thesis proposal outline", locale: "en" },
   });
   assert.equal(mcpAuto.selected_mode, "plan");
+  assert.equal(mcpAuto.persona, "researcher");
 });
 
 test("Deep Research upgrades: corpus-first strategy, WHY/HOW/WHAT 3-way scan, corpus handoff, and Socratic refinement", async () => {

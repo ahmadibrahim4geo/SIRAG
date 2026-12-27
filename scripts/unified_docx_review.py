@@ -14,7 +14,7 @@ from pathlib import Path
 from lxml import etree
 
 from docx_review import NS, tag, safe_members, load_main, digest, parser
-from academic_docx import R_ORDER, setprop, props
+from academic_docx import P_ORDER, R_ORDER, T_ORDER, TR_ORDER, setprop, props
 from arabic_proofread import CATS, PROTECT, detect as ortho_detect, protect_ranges
 from cross_run_review import apply_spans, run_fragment
 from word_revisions import track as track_revisions, eligible as track_eligible
@@ -67,20 +67,203 @@ SIRAG_REVIEW_BLOCK_MARKERS = (
 )
 
 CATEGORY_PALETTE = {
-    "spelling": {"color": "C00000", "label_ar": "خطأ إملائي قطعي", "strike": False},
-    "grammar": {"color": "1D4ED8", "label_ar": "خطأ نحوي/صرفي", "strike": False},
-    "punctuation": {"color": "4D7C0F", "label_ar": "علامات الترقيم", "strike": False},
-    "style": {"color": "0E7490", "label_ar": "ركاكة وتحسين أسلوب", "strike": False},
-    "redundancy": {"color": "7C3AED", "label_ar": "حشو وتكرار يُستغنى عنه", "strike": True},
-    "padding": {"color": "7C3AED", "label_ar": "حشو يُستغنى عنه", "strike": True},
-    "digression": {"color": "7C3AED", "label_ar": "استطراد غير وظيفي", "strike": True},
-    "diacritization": {"color": "0B4D2C", "label_ar": "تشكيل وضبط", "strike": False},
-    "terminology": {"color": "0F766E", "label_ar": "مصطلحات وتوحيد معجمي", "strike": False},
-    "methodology": {"color": "334155", "label_ar": "ملاحظة منهجية", "strike": False},
-    "scientific_hedging": {"color": "334155", "label_ar": "تحوّط علمي ومعايرة ادعاء", "strike": False},
-    "scientific": {"color": "DB2777", "label_ar": "تنبيه علمي/دلالي", "strike": False},
-    "citation": {"color": "000000", "label_ar": "تنبيه توثيق ومراجع (يُوحَّد للأسود)", "strike": False},
+    "spelling": {"color": "C00000", "label_ar": "خطأ إملائي قطعي", "label_en": "Spelling error", "sample_ar": "إلى ← الى", "sample_en": "recieve -> receive", "strike": False},
+    "grammar": {"color": "1D4ED8", "label_ar": "خطأ نحوي/صرفي", "label_en": "Grammar / morphology", "sample_ar": "المؤلفون ← المؤلفين", "sample_en": "data shows -> data show", "strike": False},
+    "punctuation": {"color": "4D7C0F", "label_ar": "علامات الترقيم", "label_en": "Punctuation", "sample_ar": "، . ؛", "sample_en": ", . ;", "strike": False},
+    "style": {"color": "0E7490", "label_ar": "ركاكة وتحسين أسلوب", "label_en": "Academic style", "sample_ar": "حُلّلت ← تم عمل تحليل", "sample_en": "analyzed -> did an analysis", "strike": False},
+    "redundancy": {"color": "7C3AED", "label_ar": "حشو وتكرار يُستغنى عنه", "label_en": "Redundancy / padding", "sample_ar": "الإجمالي الكلي", "sample_en": "total overall sum", "strike": True},
+    "padding": {"color": "7C3AED", "label_ar": "حشو يُستغنى عنه", "label_en": "Filler padding", "sample_ar": "ومن الجدير بالذكر أن", "sample_en": "it is worth noting that", "strike": True},
+    "digression": {"color": "7C3AED", "label_ar": "استطراد غير وظيفي", "label_en": "Digression", "sample_ar": "استطراد زائد", "sample_en": "off-topic aside", "strike": True},
+    "diacritization": {"color": "0B4D2C", "label_ar": "تشكيل وضبط", "label_en": "Arabic diacritization", "sample_ar": "عِلْم / عَلَم", "sample_en": "vocalized term", "strike": False},
+    "terminology": {"color": "0F766E", "label_ar": "مصطلحات وتوحيد معجمي", "label_en": "Terminology consistency", "sample_ar": "الاستشعار عن بُعد", "sample_en": "remote sensing", "strike": False},
+    "methodology": {"color": "334155", "label_ar": "ملاحظة منهجية", "label_en": "Methodology note", "sample_ar": "توضيح حجم العينة", "sample_en": "clarify sample size", "strike": False},
+    "scientific_hedging": {"color": "334155", "label_ar": "تحوّط علمي ومعايرة ادعاء", "label_en": "Scientific hedging", "sample_ar": "يرتبط ← يثبت سببيًا", "sample_en": "suggests -> proves", "strike": False},
+    "scientific": {"color": "DB2777", "label_ar": "تنبيه علمي/دلالي", "label_en": "Scientific / semantic alert", "sample_ar": "تعارض رقمي/مرجعي", "sample_en": "numeric/source conflict", "strike": False},
+    "citation": {"color": "000000", "label_ar": "تنبيه توثيق ومراجع (يُوحَّد للأسود)", "label_en": "Citation / bibliography alert", "sample_ar": "(الأحمد، 2023)", "sample_en": "(Al-Ahmad, 2023)", "strike": False},
 }
+
+
+AR_CHAR_RE = re.compile(r"[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff]")
+LAT_CHAR_RE = re.compile(r"[A-Za-z]")
+
+
+def _detect_paragraph_direction(text_val: str, default_dir: str = "rtl") -> str:
+    """Detect per-paragraph direction ('rtl' vs 'ltr') from its own Arabic vs Latin letter counts."""
+    ar_cnt = len(AR_CHAR_RE.findall(text_val or ""))
+    lat_cnt = len(LAT_CHAR_RE.findall(text_val or ""))
+    if ar_cnt == 0 and lat_cnt == 0:
+        return default_dir
+    if lat_cnt > 0 and ar_cnt == 0:
+        return "ltr"
+    if ar_cnt > 0 and lat_cnt == 0:
+        return "rtl"
+    return "rtl" if ar_cnt >= lat_cnt else "ltr"
+
+
+def _detect_document_language(root) -> str:
+    """Detect manuscript dominant language ('ar' or 'en') using paragraph-majority with char fallback."""
+    body = root.find(tag("body"))
+    if body is None:
+        return "ar"
+    ar_paras = 0
+    en_paras = 0
+    for p_el in body.xpath(".//w:p", namespaces=NS):
+        txt = "".join(p_el.xpath(".//w:t/text()", namespaces=NS)).strip()
+        if not txt:
+            continue
+        ar_c = len(AR_CHAR_RE.findall(txt))
+        lat_c = len(LAT_CHAR_RE.findall(txt))
+        if ar_c == 0 and lat_c == 0:
+            continue
+        if ar_c >= lat_c:
+            ar_paras += 1
+        else:
+            en_paras += 1
+    if ar_paras > 0 or en_paras > 0:
+        return "ar" if ar_paras >= en_paras else "en"
+    full_text = "".join(body.xpath(".//w:p//w:t/text()", namespaces=NS))
+    return "ar" if _detect_paragraph_direction(full_text, default_dir="rtl") == "rtl" else "en"
+
+
+def _apply_academic_docx_formatting_in_place(root, *, arabic_font: str = "Traditional Arabic", latin_font: str = "Times New Roman") -> dict:
+    """Apply academic formatting, per-paragraph RTL/LTR bidi, non-overlapping images, and table headers.
+
+    Used strictly for File 2 (`applied-formatted-comments`) and File 3 (`clean-revised-copy` with
+    `format_academically=True`). Never called on File 1 diagnostic copies so original layout stays untouched.
+    """
+    body = root.find(tag("body"))
+    if body is None:
+        return {"paragraphs_formatted": 0, "rtl_paragraphs": 0, "ltr_paragraphs": 0, "tables_formatted": 0, "drawings_normalized": 0}
+
+    doc_lang = _detect_document_language(root)
+    doc_dir = "rtl" if doc_lang == "ar" else "ltr"
+    wp_ns = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+
+    p_count = 0
+    rtl_count = 0
+    ltr_count = 0
+    drawings_normalized = 0
+    tables_formatted = 0
+
+    def _format_paragraph_bidi_and_spacing(p_el, *, in_table: bool = False):
+        nonlocal p_count, rtl_count, ltr_count, drawings_normalized
+        # Do not mutate tracked revisions or field/math-heavy paragraphs beyond safe bidi/drawing checks
+        if p_el.xpath(".//w:ins|.//w:del|.//w:pPrChange|.//w:rPrChange", namespaces=NS):
+            return
+        txt = "".join(p_el.xpath(".//w:t/text()", namespaces=NS))
+        has_drawing = bool(p_el.xpath(".//w:drawing", namespaces=NS))
+        p_dir = _detect_paragraph_direction(txt, default_dir=doc_dir)
+        is_rtl = (p_dir == "rtl")
+        pp = props(p_el, "pPr")
+        setprop(pp, "bidi", {"val": "1" if is_rtl else "0"}, P_ORDER)
+        setprop(pp, "widowControl", {"val": "1"}, P_ORDER)
+
+        # Detect heading / title / caption by styleId or outlineLvl
+        style_el = pp.find(tag("pStyle"))
+        style_val = (style_el.get(tag("val")) or "") if style_el is not None else ""
+        is_heading = bool(pp.find(tag("outlineLvl")) is not None or re.match(r"^(?:Heading|SIRAGHeading|SIRAGAbstractHeading)", style_val, re.I))
+        is_caption = bool(re.match(r"^(?:Caption|Title|SIRAGTitle)", style_val, re.I))
+
+        if has_drawing:
+            # Ensure images never overlap text and stay attached to their caption
+            setprop(pp, "jc", {"val": "center"}, P_ORDER)
+            setprop(pp, "keepNext", {"val": "1"}, P_ORDER)
+            for anchor in p_el.xpath(".//*[local-name()='anchor']"):
+                anchor.set("behindDoc", "0")
+                anchor.set("allowOverlap", "0")
+                for wrap_tag in ("wrapNone", "wrapSquare", "wrapTight", "wrapThrough"):
+                    for w_el in list(anchor.findall(f"{{{wp_ns}}}{wrap_tag}")):
+                        idx_w = list(anchor).index(w_el)
+                        anchor.remove(w_el)
+                        anchor.insert(idx_w, etree.Element(f"{{{wp_ns}}}wrapTopAndBottom"))
+                        drawings_normalized += 1
+        elif is_caption:
+            setprop(pp, "jc", {"val": "center"}, P_ORDER)
+        elif is_heading:
+            setprop(pp, "jc", {"val": "start" if is_rtl else "left"}, P_ORDER)
+            setprop(pp, "keepNext", {"val": "1"}, P_ORDER)
+            setprop(pp, "keepLines", {"val": "1"}, P_ORDER)
+            setprop(pp, "spacing", {"before": "240", "after": "120", "line": "276", "lineRule": "auto"}, P_ORDER)
+        elif not in_table:
+            setprop(pp, "jc", {"val": "start" if is_rtl else "left"}, P_ORDER)
+            setprop(pp, "spacing", {"before": "0", "after": "120", "line": "276", "lineRule": "auto"}, P_ORDER)
+        else:
+            setprop(pp, "jc", {"val": "start" if is_rtl else "left"}, P_ORDER)
+
+        # Per-run bidi & font consistency (Arabic CS font vs Latin ASCII/hAnsi font)
+        for run in p_el.findall(tag("r")):
+            if not run.findall(tag("t")):
+                continue
+            r_txt = "".join(t.text or "" for t in run.findall(tag("t")))
+            rp = props(run, "rPr")
+            fonts = setprop(rp, "rFonts", {"ascii": latin_font, "hAnsi": latin_font, "cs": arabic_font}, R_ORDER)
+            for attr_k in ("asciiTheme", "hAnsiTheme", "cstheme", "csTheme", "eastAsiaTheme"):
+                fonts.attrib.pop(tag(attr_k), None)
+            has_ar = bool(AR_CHAR_RE.search(r_txt))
+            has_lat = bool(LAT_CHAR_RE.search(r_txt))
+            if has_ar and not has_lat:
+                setprop(rp, "rtl", {"val": "1"}, R_ORDER)
+                setprop(rp, "lang", {"val": "en-US", "bidi": "ar-EG"}, R_ORDER)
+            elif has_lat and not has_ar:
+                setprop(rp, "rtl", {"val": "0"}, R_ORDER)
+                setprop(rp, "lang", {"val": "en-US"}, R_ORDER)
+            elif is_rtl and has_ar:
+                setprop(rp, "rtl", {"val": "1"}, R_ORDER)
+                setprop(rp, "lang", {"val": "en-US", "bidi": "ar-EG"}, R_ORDER)
+            else:
+                setprop(rp, "rtl", {"val": "0"}, R_ORDER)
+                setprop(rp, "lang", {"val": "en-US"}, R_ORDER)
+
+        p_count += 1
+        if is_rtl:
+            rtl_count += 1
+        else:
+            ltr_count += 1
+
+    for p_el in body.findall(tag("p")):
+        _format_paragraph_bidi_and_spacing(p_el, in_table=False)
+
+    for tbl in body.findall(tag("tbl")):
+        if tbl.xpath(".//w:tblPrChange|.//w:trPrChange|.//w:tcPrChange|.//w:ins|.//w:del", namespaces=NS):
+            continue
+        tbl_txt = "".join(tbl.xpath(".//w:t/text()", namespaces=NS))
+        tbl_is_rtl = _detect_paragraph_direction(tbl_txt, default_dir=doc_dir) == "rtl"
+        tp = props(tbl, "tblPr")
+        if tbl_is_rtl:
+            setprop(tp, "bidiVisual", {"val": "1"}, T_ORDER)
+        else:
+            for bv in list(tp.findall(tag("bidiVisual"))):
+                tp.remove(bv)
+        rows = tbl.findall(tag("tr"))
+        if rows:
+            setprop(props(rows[0], "trPr"), "tblHeader", {"val": "1"}, TR_ORDER)
+            for rnode in rows[1:]:
+                setprop(props(rnode, "trPr"), "cantSplit", {"val": "1"}, TR_ORDER)
+        for cp in tbl.xpath("./w:tr/w:tc/w:p", namespaces=NS):
+            _format_paragraph_bidi_and_spacing(cp, in_table=True)
+        tables_formatted += 1
+
+    # Section-level bidi follows dominant document language (individual paragraphs override via w:bidi)
+    for sec in root.xpath(".//w:sectPr", namespaces=NS):
+        if sec.find(tag("sectPrChange")) is not None:
+            continue
+        existing_bidi = sec.find(tag("bidi"))
+        if doc_dir == "rtl":
+            if existing_bidi is None:
+                etree.SubElement(sec, tag("bidi"), {tag("val"): "1"})
+            else:
+                existing_bidi.set(tag("val"), "1")
+        elif existing_bidi is not None:
+            existing_bidi.set(tag("val"), "0")
+
+    return {
+        "document_dominant_language": doc_lang,
+        "paragraphs_formatted": p_count,
+        "rtl_paragraphs": rtl_count,
+        "ltr_paragraphs": ltr_count,
+        "tables_formatted": tables_formatted,
+        "drawings_normalized": drawings_normalized,
+    }
 
 
 def _category_style(category: str, classification: str = "", *, color_by_category: bool = False) -> tuple[str, bool, str]:
@@ -200,14 +383,19 @@ def _make_legend_run(
     return r_el
 
 
-def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = False) -> int:
-    """Prepend a clean RTL shaded header + 2-column bordered mini-table legend + one-time Word usage note.
+def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = False, legend_language: str = "auto") -> int:
+    """Prepend a language-matched (Arabic RTL or English LTR) shaded cover-sheet color legend
+    with a concrete example for every color + one-time Word usage note + dedicated page break.
 
     Returns the exact number of w:p elements prepended to w:body (for manifest paragraph_index alignment).
     """
     body = root.find(tag("body"))
     if body is None:
         return 0
+    resolved_lang = _detect_document_language(root) if legend_language == "auto" else ("en" if str(legend_language).lower().startswith("en") else "ar")
+    is_rtl = resolved_lang == "ar"
+    bidi_val = "1" if is_rtl else "0"
+
     counts: dict[str, int] = {}
     for f in findings:
         cat_raw = f.get("category", "style")
@@ -241,7 +429,7 @@ def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = F
         if counts.get(cat, 0) > 0
     ]
 
-    # Header paragraph at w:body/w:p[1] (clean RTL, shaded, no spellcheck squiggles — isolated on cover sheet)
+    # Header paragraph at w:body/w:p[1] (isolated on cover sheet; RTL for Arabic, LTR for English)
     p_head = etree.Element(tag("p"))
     p_pr = etree.SubElement(p_head, tag("pPr"))
     etree.SubElement(p_pr, tag("keepNext"))
@@ -250,24 +438,24 @@ def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = F
         etree.SubElement(p_bdr, tag(side), {tag("val"): "single", tag("sz"): "6", tag("space"): "4", tag("color"): "CBD5E1"})
     etree.SubElement(p_pr, tag("shd"), {tag("val"): "clear", tag("color"): "auto", tag("fill"): "F1F5F9"})
     etree.SubElement(p_pr, tag("spacing"), {tag("before"): "60", tag("after"): "0"})
-    etree.SubElement(p_pr, tag("bidi"), {tag("val"): "1"})
-    p_head.append(
-        _make_legend_run(
-            f"[مفتاح الألوان وملخص الفئات — SIRAG]  |  بطاقة مراجعة تمهيدية (تُحذف قبل التسليم)  |  إجمالي الملاحظات: {sum(counts.values())}",
-            color_hex="0F172A",
-            bold=True,
-        )
+    etree.SubElement(p_pr, tag("bidi"), {tag("val"): bidi_val})
+    head_text = (
+        f"[مفتاح الألوان وملخص الفئات — SIRAG]  |  بطاقة مراجعة تمهيدية (تُحذف قبل التسليم)  |  إجمالي الملاحظات: {sum(counts.values())}"
+        if is_rtl
+        else f"[Color Legend & Category Summary — SIRAG]  |  Preliminary Review Cover Sheet (Remove Before Submission)  |  Total Findings: {sum(counts.values())}"
     )
+    p_head.append(_make_legend_run(head_text, color_hex="0F172A", bold=True, rtl=is_rtl))
 
     if not ordered_cats:
         body.insert(0, p_head)
         return 1
 
-    # 2-column RTL bordered mini-table isolating every category cleanly
+    # 2-column bordered mini-table isolating every category cleanly with a colored sample per category
     tbl = etree.Element(tag("tbl"))
     tbl_pr = etree.SubElement(tbl, tag("tblPr"))
     etree.SubElement(tbl_pr, tag("tblW"), {tag("w"): "5000", tag("type"): "pct"})
-    etree.SubElement(tbl_pr, tag("bidiVisual"))
+    if is_rtl:
+        etree.SubElement(tbl_pr, tag("bidiVisual"))
     tbl_bdr = etree.SubElement(tbl_pr, tag("tblBorders"))
     for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
         etree.SubElement(tbl_bdr, tag(side), {tag("val"): "single", tag("sz"): "4", tag("space"): "0", tag("color"): "CBD5E1"})
@@ -290,16 +478,21 @@ def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = F
             table_cell_p_count += 1
             cp_pr = etree.SubElement(cp, tag("pPr"))
             etree.SubElement(cp_pr, tag("spacing"), {tag("before"): "20", tag("after"): "20"})
-            etree.SubElement(cp_pr, tag("bidi"), {tag("val"): "1"})
+            etree.SubElement(cp_pr, tag("bidi"), {tag("val"): bidi_val})
             if cat is not None:
                 info = CATEGORY_PALETTE[cat]
                 cnt = counts[cat]
-                # Isolate colored square (never struck through), colored label, and neutral count
-                cp.append(_make_legend_run("■ ", color_hex=info["color"], bold=True, strike=False))
-                cp.append(_make_legend_run(info["label_ar"], color_hex=info["color"], bold=True, strike=bool(info["strike"])))
-                cp.append(_make_legend_run(f"  ({cnt})", color_hex="334155", bold=False, strike=False))
+                lbl = info["label_ar"] if is_rtl else info.get("label_en", info["label_ar"])
+                sample = info.get("sample_ar", "") if is_rtl else info.get("sample_en", "")
+                cp.append(_make_legend_run("■ ", color_hex=info["color"], bold=True, strike=False, rtl=is_rtl))
+                cp.append(_make_legend_run(lbl, color_hex=info["color"], bold=True, strike=bool(info["strike"]), rtl=is_rtl))
+                cp.append(_make_legend_run(f"  ({cnt})", color_hex="334155", bold=False, strike=False, rtl=is_rtl))
+                if sample:
+                    sep_lbl = "  |  مثال: " if is_rtl else "  |  Example: "
+                    cp.append(_make_legend_run(sep_lbl, color_hex="64748B", bold=False, strike=False, rtl=is_rtl))
+                    cp.append(_make_legend_run(sample, color_hex=info["color"], bold=False, strike=bool(info["strike"]), rtl=is_rtl))
 
-    # One-time usage guide note directly beneath the color-legend table (never repeated inside every comment)
+    # One-time usage guide note directly beneath the color-legend table
     p_guide = etree.Element(tag("p"))
     gp_pr = etree.SubElement(p_guide, tag("pPr"))
     gp_bdr = etree.SubElement(gp_pr, tag("pBdr"))
@@ -307,31 +500,27 @@ def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = F
         etree.SubElement(gp_bdr, tag(side), {tag("val"): "single", tag("sz"): "6", tag("space"): "4", tag("color"): "CBD5E1"})
     etree.SubElement(gp_pr, tag("shd"), {tag("val"): "clear", tag("color"): "auto", tag("fill"): "FFFFFF"})
     etree.SubElement(gp_pr, tag("spacing"), {tag("before"): "0", tag("after"): "80"})
-    etree.SubElement(gp_pr, tag("bidi"), {tag("val"): "1"})
+    etree.SubElement(gp_pr, tag("bidi"), {tag("val"): bidi_val})
     if is_track_mode:
-        p_guide.append(_make_legend_run("طريقة التعامل مع التعديلات في Microsoft Word: ", color_hex="0F172A", bold=True))
-        p_guide.append(
-            _make_legend_run(
-                "التصحيحات المباشرة مفعّلة بنظام تتبع التغييرات؛ انقر بزر الفأرة الأيمن على أي كلمة معدّلة في المتن واختر (قبول/رفض) أو استخدم تبويب مراجعة (Review ← Accept / Reject) مع تفعيل عرض (All Markup). أما التعليقات الجانبية فللشرح والملاحظات العلمية فقط (زرا Reply/Resolve يغلقان التعليق ولا يُعدّلان المتن). وتبقى إحالات التوثيق داخل المتن باللون الأسود القياسي وفق المعايير الأكاديمية الدولية.",
-                color_hex="334155",
-                bold=False,
-            )
-        )
+        if is_rtl:
+            p_guide.append(_make_legend_run("طريقة التعامل مع التعديلات في Microsoft Word: ", color_hex="0F172A", bold=True, rtl=True))
+            p_guide.append(_make_legend_run("التصحيحات المباشرة مفعّلة بنظام تتبع التغييرات؛ انقر بزر الفأرة الأيمن على أي كلمة معدّلة في المتن واختر (قبول/رفض) أو استخدم تبويب مراجعة (Review ← Accept / Reject) مع تفعيل عرض (All Markup). أما التعليقات الجانبية فللشرح والملاحظات العلمية فقط (زرا Reply/Resolve يغلقان التعليق ولا يُعدّلان المتن). وتبقى إحالات التوثيق داخل المتن باللون الأسود القياسي وفق المعايير الأكاديمية الدولية.", color_hex="334155", bold=False, rtl=True))
+        else:
+            p_guide.append(_make_legend_run("How to Review Tracked Changes in Microsoft Word: ", color_hex="0F172A", bold=True, rtl=False))
+            p_guide.append(_make_legend_run("Direct edits use native Track Changes (Review -> Accept / Reject with All Markup visible). Margin comments explain scientific/method notes only, and all in-text citations are normalized to academic black (#000000).", color_hex="334155", bold=False, rtl=False))
     else:
-        p_guide.append(_make_legend_run("طريقة التعامل مع نسخة التشخيص الملونة (المرحلة الأولى): ", color_hex="0F172A", bold=True))
-        p_guide.append(
-            _make_legend_run(
-                "هذه نسخة تشخيصية تحفظ نصك الأصلي كاملًا دون تعديل أو ازدواج كلمات؛ كل موضع ملوّن مربوط بتعليق جانبي يعرض الأصل والمقترح والسبب. بعد مراجعتك وموافقتك اطلب من سِراج المرحلة الثانية لإصدار النسخة النهائية المنقّحة النظيفة (بدون ألوان أو تعليقات ومع توحيد لون التوثيق إلى الأسود القياسي) أو نسخة تفاعلية بتتبع التغييرات (Accept / Reject).",
-                color_hex="334155",
-                bold=False,
-            )
-        )
+        if is_rtl:
+            p_guide.append(_make_legend_run("الملف 1 — نسخة التشخيص الملونة (المرحلة الأولى) على تنسيقك الأصلي: ", color_hex="0F172A", bold=True, rtl=True))
+            p_guide.append(_make_legend_run("هذه نسخة تشخيصية تحفظ نصك الأصلي وتنسيقك كاملًا دون تعديل؛ كل موضع ملوّن مربوط بتعليق جانبي يعرض الأصل والمقترح والسبب. بعد موافقتك يصدر الملف 2 (معدَّل ومنسَّق بالكامل بدون ألوان مع تعليقات «كان ← أصبح» أو خيار تتبع التغييرات)، ثم الملف 3 (النسخة النهائية النظيفة والمنسَّقة بدون تعليقات).", color_hex="334155", bold=False, rtl=True))
+        else:
+            p_guide.append(_make_legend_run("File 1 — Diagnostic Color-Coded Copy (Original Layout Untouched): ", color_hex="0F172A", bold=True, rtl=False))
+            p_guide.append(_make_legend_run("This diagnostic copy preserves your original wording and layout 100% untouched. Each colored span is anchored to a margin comment showing Original -> Suggestion + Reason. Upon approval, SIRAG produces File 2 (applied, academically formatted, no inline colors, with 'Was -> Now' comments or optional Track Changes), followed by File 3 (final clean formatted copy with no comments).", color_hex="334155", bold=False, rtl=False))
 
     # Dedicated page break isolating the cover-sheet review card from the manuscript's real cover page
     p_brk = etree.Element(tag("p"))
     brk_pr = etree.SubElement(p_brk, tag("pPr"))
     etree.SubElement(brk_pr, tag("spacing"), {tag("before"): "0", tag("after"): "0"})
-    etree.SubElement(brk_pr, tag("bidi"), {tag("val"): "1"})
+    etree.SubElement(brk_pr, tag("bidi"), {tag("val"): bidi_val})
     r_brk = etree.SubElement(p_brk, tag("r"))
     etree.SubElement(r_brk, tag("br"), {tag("type"): "page"})
 
@@ -426,6 +615,7 @@ SUPPORTED_REVIEW_MODES = (
     "mark-red",
     "red-comments",
     "comments-only",
+    "applied-formatted-comments",
     "red-corrected-copy",
     "annotated-full-copy",
     "track",
@@ -1222,14 +1412,45 @@ def _attach_paragraph_comment(p_el: etree._Element, comments_el: etree._Element,
     _populate_comment_paragraph(cp, comment_text)
 
 
-def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: list[dict], *, red_mode: bool = False, with_comments: bool = False, review_run_id: str = "P14-RUN", color_by_category: bool = False) -> dict:
-    """Apply multi-category approved span edits in a single atomic pass while keeping per-category evidence separated."""
+def _apply_compound_spans_docx(
+    source_path: Path,
+    target_path: Path,
+    findings: list[dict],
+    *,
+    red_mode: bool = False,
+    with_comments: bool = False,
+    applied_was_now_comments: bool = False,
+    format_academically: bool = False,
+    review_run_id: str = "P14-RUN",
+    color_by_category: bool = False,
+    author: str = "SIRAG",
+    author_by_category: bool = False,
+    legend_language: str = "auto",
+) -> dict:
+    """Apply multi-category approved span edits in a single atomic pass while keeping per-category evidence separated.
+
+    When `applied_was_now_comments=True` (File 2 of the 3-file Reviewer pipeline):
+    - Applies edits cleanly with NO inline category colors and NO legend cover page.
+    - Attaches classic Word + Modern Comments ('كان ← أصبح + السبب' or 'Was -> Now + Reason').
+    - Optionally applies full academic formatting + per-paragraph RTL/LTR (`format_academically=True`).
+    """
     from cross_run_review import signature, run_fragment
+    from datetime import datetime, timezone
+    ts_now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with zipfile.ZipFile(source_path) as z:
         safe_members(z)
         root = load_main(z)
         paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
-        comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist()) if with_comments else (None, 0, {})
+        doc_lang = _detect_document_language(root)
+        clean_bundle = prepare_comments_parts_safe(z) if applied_was_now_comments else None
+        if clean_bundle is not None:
+            comments_el = None
+            next_cid = clean_bundle["next_id"]
+            extra_parts = dict(clean_bundle["extra_parts"])
+        elif with_comments:
+            comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist())
+        else:
+            comments_el, next_cid, extra_parts = None, 0, {}
         by_para: dict[int, list[dict]] = {}
         for f in findings:
             by_para.setdefault(f["location"]["paragraph_index"], []).append(f)
@@ -1271,7 +1492,6 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
                 first_run = overlapping[0][0]
                 insert_at = p.index(first_run)
                 lo = overlapping[0][2]
-                hi = overlapping[-1][3]
                 prefix = overlapping[0][1][: a - lo]
                 suffix = overlapping[-1][1][b - overlapping[-1][2] :]
                 for rr, _, _, _ in overlapping:
@@ -1282,7 +1502,36 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
                 frag_mode = "red" if red_mode else "clean"
                 frag_color = hex_c if (red_mode and color_by_category) else None
                 frag_strike = bool(red_mode and color_by_category and strike_flag)
-                if comments_el is not None:
+                if clean_bundle is not None:
+                    cid = next_cid
+                    next_cid += 1
+                    k_attr = {tag("id"): str(cid)}
+                    nodes.append(etree.Element(tag("commentRangeStart"), k_attr))
+                    if disp_text:
+                        nodes.append(run_fragment(first_run, disp_text, mode="clean"))
+                    nodes.append(etree.Element(tag("commentRangeEnd"), k_attr))
+                    ref_r = etree.Element(tag("r"))
+                    etree.SubElement(ref_r, tag("commentReference"), k_attr)
+                    nodes.append(ref_r)
+                    p_is_rtl = _detect_paragraph_direction(orig_text, default_dir="rtl" if doc_lang == "ar" else "ltr") == "rtl"
+                    c_author, c_initials = resolve_review_author(f.get("category", "style"), f.get("classification", ""), author=author, author_by_category=author_by_category)
+                    if p_is_rtl:
+                        now_disp = "حُذف الحشو" if rep == "" else rep
+                        c_lines = [
+                            (f"تعديل مُنفَّذ — {lbl_ar}", ""),
+                            ("كان ← أصبح: ", f"«{f['original']}» ← «{now_disp}»"),
+                            ("السبب: ", str(f.get("rationale", ""))),
+                        ]
+                    else:
+                        cat_en = CATEGORY_PALETTE.get(f.get("category", "style"), {}).get("label_en", f.get("category", "style"))
+                        now_disp = "[deleted padding]" if rep == "" else rep
+                        c_lines = [
+                            (f"Applied Edit — {cat_en}", ""),
+                            ("Was -> Now: ", f"\"{f['original']}\" -> \"{now_disp}\""),
+                            ("Reason: ", str(f.get("rationale", ""))),
+                        ]
+                    append_structured_comment(clean_bundle, cid=cid, author=c_author, initials=c_initials, timestamp=ts_now, lines=c_lines, rtl=p_is_rtl)
+                elif comments_el is not None:
                     cid = next_cid
                     next_cid += 1
                     k_attr = {tag("id"): str(cid)}
@@ -1318,12 +1567,22 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
                 raise ValueError(f"Protected numeric/URL/DOI token changed at paragraph {p_idx}")
 
         if red_mode and color_by_category:
-            _prepend_legend_block(root, findings)
+            _prepend_legend_block(root, findings, legend_language=legend_language)
         citations_normalized_count = 0
         if not red_mode:
             citations_normalized_count, _ = normalize_colored_citations_to_black(root, track_rpr_change=False)
+        formatting_summary = None
+        if format_academically:
+            formatting_summary = _apply_academic_docx_formatting_in_place(root)
         changed = {"word/document.xml": etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True), **extra_parts}
-        if comments_el is not None:
+        if clean_bundle is not None and applied_ids:
+            changed["word/comments.xml"] = etree.tostring(clean_bundle["comments"], encoding="UTF-8", xml_declaration=True, standalone=True)
+            if clean_bundle["comments_ext"] is not None:
+                changed["word/commentsExtended.xml"] = etree.tostring(clean_bundle["comments_ext"], encoding="UTF-8", xml_declaration=True, standalone=True)
+            if clean_bundle["comments_ids"] is not None:
+                changed["word/commentsIds.xml"] = etree.tostring(clean_bundle["comments_ids"], encoding="UTF-8", xml_declaration=True, standalone=True)
+            changed.update(_update_settings_for_native_review(z, enable_track_revisions=False, enable_modern_comment_compat=True))
+        elif comments_el is not None:
             changed["word/comments.xml"] = etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True)
         with zipfile.ZipFile(target_path, "x", compression=zipfile.ZIP_DEFLATED) as out:
             for item in z.infolist():
@@ -1344,6 +1603,7 @@ def _apply_compound_spans_docx(source_path: Path, target_path: Path, findings: l
         "applied_count": len(applied_ids),
         "applied_ids": applied_ids,
         "citations_normalized_to_black_count": citations_normalized_count,
+        **({"academic_formatting": formatting_summary} if formatting_summary is not None else {}),
         "category_evidence_summary": {cat: {"count": len(ids), "finding_ids": ids} for cat, ids in sorted(by_category.items())},
         "native_rendering": "NOT_RUN",
     }
@@ -1374,6 +1634,8 @@ def run_unified_review(
     attach_rationale_comments=True,
     review_manifest=None,
     track_categories=None,
+    format_academically=False,
+    legend_language="auto",
 ):
     if mode not in SUPPORTED_REVIEW_MODES:
         raise ValueError(f"Unsupported review mode: {mode}")
@@ -1669,7 +1931,7 @@ def run_unified_review(
                 )
                 marked_ids.extend(ids_done)
             if color_by_category:
-                _prepend_legend_block(root, eligible_findings, is_track_mode=False)
+                _prepend_legend_block(root, eligible_findings, is_track_mode=False, legend_language=legend_language)
             doc_bytes = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
             changed = {"word/document.xml": doc_bytes, **extra_parts}
             if clean_bundle is not None and marked_ids:
@@ -1709,6 +1971,40 @@ def run_unified_review(
             "limitations": "Original text unchanged; #C00000 marking applied cleanly on copy. Visual rendering in Microsoft Word/LibreOffice requires separate inspection.",
         }
 
+    if mode == "applied-formatted-comments":
+        if approved is not True or t.suffix.lower() != ".docx":
+            raise ValueError("Explicit approved=True and new DOCX target required for applied-formatted-comments")
+        replaceable = [f for f in eligible_findings if isinstance(f.get("suggestion"), str) and f["suggestion"] != f["original"]]
+        if not replaceable:
+            raise ValueError("No eligible replacement edits found within requested selection")
+        res = _apply_compound_spans_docx(
+            s,
+            t,
+            replaceable,
+            red_mode=False,
+            with_comments=False,
+            applied_was_now_comments=True,
+            format_academically=True,
+            review_run_id=review_run_id,
+            color_by_category=False,
+            author=author,
+            author_by_category=author_by_category,
+            legend_language=legend_language,
+        )
+        if categorized_report_written:
+            res["categorized_report_path"] = categorized_report_written
+        return {
+            "mode": "applied-formatted-comments",
+            "workflow_stage": "file_2_applied_formatted_comments",
+            "deliverable_profile": "applied-formatted-comments",
+            "inline_colors_present": False,
+            "comments_format": "was_to_now",
+            "contains_sirag_proposals": False,
+            **citation_report,
+            **({"diacritization_review": audit["diacritization_review"]} if "diacritization_review" in audit else {}),
+            **res,
+        }
+
     if mode in ("corrected-copy", "clean-revised-copy", "red-corrected-copy"):
         if approved is not True or t.suffix.lower() != ".docx":
             raise ValueError(f"Explicit approved=True and new DOCX target required for {mode}")
@@ -1716,7 +2012,7 @@ def run_unified_review(
         if not replaceable:
             raise ValueError("No eligible replacement edits found within requested selection")
         distinct_cats = sorted({f["category"] for f in replaceable})
-        if mode == "corrected-copy" and len(distinct_cats) == 1 and distinct_cats[0] in CATS:
+        if mode == "corrected-copy" and not format_academically and len(distinct_cats) == 1 and distinct_cats[0] in CATS:
             first_cat = distinct_cats[0]
             edits_payload = [{
                 "id": f["finding_id"],
@@ -1743,15 +2039,17 @@ def run_unified_review(
                 **citation_report,
                 **res,
             }
-        # Compound multi-category single pass (F-04) or red-corrected-copy / clean-revised-copy
+        # Compound multi-category single pass (F-04) or red-corrected-copy / clean-revised-copy (File 3)
         res = _apply_compound_spans_docx(
             s,
             t,
             replaceable,
             red_mode=(mode == "red-corrected-copy"),
             with_comments=(mode == "red-corrected-copy"),
+            format_academically=bool(format_academically and mode != "red-corrected-copy"),
             review_run_id=review_run_id,
             color_by_category=color_by_category,
+            legend_language=legend_language,
         )
         if categorized_report_written:
             res["categorized_report_path"] = categorized_report_written
@@ -2039,6 +2337,8 @@ def main():
     p.add_argument("--no-rationale-comments", action="store_true", help="Do not attach linked rationale comments to tracked revisions")
     p.add_argument("--review-manifest", help="Path to write (track/track-and-comments) or read (decision-audit) review_manifest.json")
     p.add_argument("--track-categories", nargs="+", help="Optional subset of direct categories allowed for Track Changes (others stay comments)")
+    p.add_argument("--format-academically", action="store_true", help="Apply full academic DOCX formatting & per-paragraph RTL/LTR (File 2 / File 3)")
+    p.add_argument("--legend-language", choices=("auto", "ar", "en"), default="auto", help="Language/direction for File 1 color legend page")
     p.add_argument("--benchmark", action="store_true", help="Evaluate a local JSON corpus of annotated text spans")
     p.add_argument("--m2-benchmark", action="store_true", help="Compare exact suggestions with local single-annotator M2 edits")
     p.add_argument("--v10-contract", help="Optional V10 task contract JSON enforcing local permissions and paths")
@@ -2102,6 +2402,8 @@ def main():
         attach_rationale_comments=not a.no_rationale_comments,
         review_manifest=a.review_manifest,
         track_categories=a.track_categories,
+        format_academically=a.format_academically,
+        legend_language=a.legend_language,
     )
     print(json.dumps(out, ensure_ascii=False, indent=2))
 

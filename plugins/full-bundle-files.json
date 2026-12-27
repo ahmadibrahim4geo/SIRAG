@@ -1439,6 +1439,7 @@
   "tests/test_research_project.py",
   "tests/test_research_source_folder.py",
   "tests/test_review_modes.py",
+  "tests/test_reviewer_3file_and_bidi.py",
   "tests/test_rigor_to_docx.py",
   "tests/test_run_validation.py",
   "tests/test_school_project.py",

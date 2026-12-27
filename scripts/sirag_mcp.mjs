@@ -13,7 +13,15 @@ import { buildLocalReadingMap, expandCitationNetworkBounded } from "./citation_e
 import { ACADEMIC_GENRES, auditSourceReport, auditAcademicText, detectRhetoricAndSyntaxAlerts, planPageBudget, buildSourceLearningMatrix } from "./academic_rigor.mjs";
 import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mjs";
 import { extractTaskContract } from "../core/role-router/router.mjs";
-import { auditActivationCompleteness, autoSelectModeForResearcher, compileActivationLedger, renderModeLauncher } from "../core/role-router/skill-control-plane.mjs";
+import {
+  auditActivationCompleteness,
+  auditReviewerChecklistCompleteness,
+  autoSelectModeForResearcher,
+  buildReviewerQuestionWizard,
+  compileActivationLedger,
+  renderModeLauncher,
+  renderSkillMenu,
+} from "../core/role-router/skill-control-plane.mjs";
 import {
   buildWriterSectionCard,
   createTutorSession,
@@ -633,7 +641,7 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        action: { type: "string", enum: ["start", "summary", "mode_launcher", "create_blueprint", "revise_blueprint", "approve_blueprint", "handoff_to_research", "draft_methodology", "audit_activation", "awt_pre_draft", "awt_review", "awt_verify_edit", "tutor_start", "tutor_step", "tutor_resume", "writer_section_card", "writer_session_start", "writer_session_step", "writer_session_resume", "writer_review_paragraph", "writer_decision", "writer_expert_critique", "scoped_lra_lookup", "probe_capability", "transition_mode", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "record_issue", "decision", "approved_edits"] },
+        action: { type: "string", enum: ["start", "summary", "mode_launcher", "skill_menu", "reviewer_wizard", "reviewer_checklist_audit", "create_blueprint", "revise_blueprint", "approve_blueprint", "handoff_to_research", "draft_methodology", "audit_activation", "awt_pre_draft", "awt_review", "awt_verify_edit", "tutor_start", "tutor_step", "tutor_resume", "writer_section_card", "writer_session_start", "writer_session_step", "writer_session_resume", "writer_review_paragraph", "writer_decision", "writer_expert_critique", "scoped_lra_lookup", "probe_capability", "transition_mode", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "record_issue", "decision", "approved_edits"] },
         session_state: { type: "object" },
         session_dir: { type: "string", description: "Optional authorized private session dir outside Git (requires consent=true)." },
         revision: { type: "integer", minimum: 0 },
@@ -655,9 +663,11 @@ export const MCP_TOOLS = [
         text: { type: "string" },
         mode: {
           type: "string",
-          enum: ["audit", "track-and-comments", "track", "decision-audit", "annotated-full-copy", "clean-revised-copy", "corrected-copy", "red-corrected-copy", "corrected-paragraphs", "mark-red", "red-comments", "comments-only"],
-          description: "Output mode. Stage 1 diagnostic default (before editing): 'red-comments' with color_by_category=true & author_by_category=true (untouched original text + exact category colors + clean RTL proposal comments + dedicated cover page break). Stage 2 after researcher approval: 'clean-revised-copy' (clean final revised copy, citations normalized to #000000) OR 'track-and-comments' (genuine OOXML Track Changes w:del/w:ins for Word Accept/Reject + clean RTL comments + citations normalized to #000000)."
+          enum: ["audit", "applied-formatted-comments", "track-and-comments", "track", "decision-audit", "annotated-full-copy", "clean-revised-copy", "corrected-copy", "red-corrected-copy", "corrected-paragraphs", "mark-red", "red-comments", "comments-only"],
+          description: "Output mode. 3-File Reviewer Pipeline: File 1 Diagnostic ('red-comments' + color_by_category=true & author_by_category=true: untouched original text & layout + category colors + RTL/LTR legend cover page + clean proposal comments); File 2 Applied & Formatted ('applied-formatted-comments' with write_approved=true & edits_approved=true: edits applied, NO inline colors, full academic formatting & per-paragraph RTL/LTR, 'Was -> Now' margin comments; optional 'track-and-comments' for Word Accept/Reject); File 3 Final Clean ('clean-revised-copy' with format_academically=true: clean final formatted copy, zero colors, zero comments, citations normalized to #000000)."
         },
+        format_academically: { type: "boolean", description: "Apply full academic DOCX formatting (per-paragraph RTL/LTR bidi, heading styles, inline non-overlapping images, repeating table headers, black citations) in File 2 ('applied-formatted-comments') and File 3 ('clean-revised-copy')." },
+        legend_language: { type: "string", enum: ["auto", "ar", "en"], description: "Language/direction for the File 1 color legend page ('auto' detects manuscript dominant language)." },
         target_path: { type: "string" },
         categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_SUPPORTED_CATEGORIES } },
         track_categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_SUPPORTED_CATEGORIES } },
@@ -1004,6 +1014,15 @@ function handleAdvisorySession(args) {
     if (payload?.auto_select === true) return autoSelectModeForResearcher(payload);
     return renderModeLauncher(payload);
   }
+  if (action === "skill_menu") {
+    return renderSkillMenu(payload || {});
+  }
+  if (action === "reviewer_wizard") {
+    return buildReviewerQuestionWizard(payload || {});
+  }
+  if (action === "reviewer_checklist_audit") {
+    return auditReviewerChecklistCompleteness(payload?.items ?? payload?.results ?? []);
+  }
   if (action === "create_blueprint") {
     if (payload?.socratic_refine === true) return buildSocraticRefinementState(payload);
     const blueprint = createResearchBlueprint(payload);
@@ -1251,6 +1270,12 @@ function handleReviewManuscript(args) {
   if (args.color_by_category === true) {
     cliArgs.push("--color-by-category");
   }
+  if (args.format_academically === true) {
+    cliArgs.push("--format-academically");
+  }
+  if (typeof args.legend_language === "string" && ["auto", "ar", "en"].includes(args.legend_language)) {
+    cliArgs.push("--legend-language", args.legend_language);
+  }
   if (typeof args.author === "string" && args.author.trim()) {
     cliArgs.push("--author", args.author.trim());
   }
@@ -1313,7 +1338,7 @@ function handleReviewManuscript(args) {
     }
     const tgtPath = resolveContainedPath(args.target_path, { mustExist: false, allowTemp });
     cliArgs.push("--target", tgtPath);
-    if (["corrected-copy", "clean-revised-copy", "red-corrected-copy", "track", "corrected-paragraphs"].includes(mode)) {
+    if (["applied-formatted-comments", "corrected-copy", "clean-revised-copy", "red-corrected-copy", "track", "corrected-paragraphs"].includes(mode)) {
       if (args.edits_approved !== true) {
         throw Error(`Explicit edits_approved=true required for ${mode}`);
       }

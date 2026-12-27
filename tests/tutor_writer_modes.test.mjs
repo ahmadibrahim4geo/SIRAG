@@ -38,40 +38,85 @@ import { callMcpTool, MCP_TOOLS } from "../scripts/sirag_mcp.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("R01-R22: 9-mode launcher snapshot, Arabic/Persian digits, menu+remainder, legacy Option 8, dual-intent, and NL routing", () => {
+test("R01-R22: 5-persona v3.0 launcher, legacy v2.0/v1.1 snapshots, Arabic/Persian digits, menu+remainder, direct shortcuts, dual-intent, and NL routing", () => {
   assert.equal(Object.keys(INTERACTION_MODES_REGISTRY).length, 9);
 
   const arOpen = renderModeLauncher({ hasAttachment: false, locale: "ar" });
   const enAttached = renderModeLauncher({ hasAttachment: true, locale: "en" });
-  assert.equal(arOpen.schema_version, "2.0");
+  assert.equal(arOpen.schema_version, "3.0");
   assert.ok(arOpen.menu_id);
-  assert.equal(arOpen.helper_option, 10);
-  assert.equal(arOpen.mapping["8"], "tutor");
-  assert.equal(arOpen.mapping["9"], "writing_coach");
-  assert.equal(arOpen.modes.length, 9);
-  assert.equal(arOpen.modes[7].id, "tutor");
-  assert.equal(arOpen.modes[8].id, "writing_coach");
-  assert.equal(arOpen.auto_select_option.number, 10);
-  assert.equal(enAttached.modes[7].id, "tutor");
-  assert.equal(enAttached.modes[8].id, "writing_coach");
-  assert.equal(enAttached.auto_select_option.number, 10);
+  assert.equal(arOpen.guided_behavior, "INVISIBLE_DEFAULT");
+  assert.equal(arOpen.modes.length, 5);
+  assert.equal(arOpen.mapping["1"], "researcher");
+  assert.equal(arOpen.mapping["2"], "reviewer");
+  assert.equal(arOpen.mapping["3"], "examiner");
+  assert.equal(arOpen.mapping["4"], "mentor_writer");
+  assert.equal(arOpen.mapping["5"], "skill");
+  assert.equal(enAttached.mapping["1"], "reviewer");
+  assert.equal(enAttached.mapping["2"], "examiner");
+  assert.equal(enAttached.mapping["3"], "mentor_writer");
+  assert.equal(enAttached.mapping["4"], "skill");
+  assert.equal(enAttached.mapping["5"], "researcher");
 
-  // Intake protocol references 9-mode menu + Option 10 (no stale "7-mode menu")
+  // Intake protocol references 5-persona command launcher + invisible Guided behavior
   const intake = buildStrictIntakeProtocol({ locale: "ar", hasAttachment: false });
-  assert.ok(intake.steps[2].required_action.includes("9-mode"));
+  assert.ok(intake.steps[2].required_action.includes("5-persona"));
 
-  // Arabic-Indic ٨/٩/١٠, extended Persian digits ۸/۹/۱۰, and menu number with trailing remainder
-  assert.equal(detectInvocationCommand("٨", { launcher_context: arOpen }).mode, "tutor");
-  assert.equal(detectInvocationCommand("٩", { launcher_context: arOpen }).mode, "writing_coach");
-  assert.equal(detectInvocationCommand("۱۰", { launcher_context: arOpen }).kind, "AUTO_SELECT_REQUEST");
-  const withRem = detectInvocationCommand("8: علمني المنهج الجغرافي", { launcher_context: arOpen });
-  assert.equal(withRem.kind, "EXPLICIT_MODE");
-  assert.equal(withRem.mode, "tutor");
-  assert.equal(withRem.remainder, "علمني المنهج الجغرافي");
-  const opt9Rem = detectInvocationCommand("option 9 introduction Kom Ombo", { launcher_context: enAttached });
+  // v3.0 Arabic-Indic digits pick from the 5 personas cleanly
+  assert.equal(detectInvocationCommand("٤", { launcher_context: arOpen }).persona, "mentor_writer");
+  assert.equal(detectInvocationCommand("٢", { launcher_context: arOpen }).persona, "reviewer");
+  assert.equal(detectInvocationCommand("3", { launcher_context: arOpen }).persona, "examiner");
+  const v3WithRem = detectInvocationCommand("4: علمني المنهج الجغرافي", { launcher_context: arOpen });
+  assert.equal(v3WithRem.kind, "EXPLICIT_MODE");
+  assert.equal(v3WithRem.persona, "mentor_writer");
+  assert.equal(v3WithRem.remainder, "علمني المنهج الجغرافي");
+
+  // Legacy v2.0 snapshot backward compatibility (8=tutor, 9=writing_coach, 10=auto_select)
+  const legacyV2Snapshot = {
+    schema_version: "2.0",
+    modes: [
+      { number: 1, id: "research" }, { number: 2, id: "plan" }, { number: 3, id: "guided" },
+      { number: 4, id: "mix" }, { number: 5, id: "quick" }, { number: 6, id: "expert" },
+      { number: 7, id: "delegated" }, { number: 8, id: "tutor" }, { number: 9, id: "writing_coach" },
+    ],
+    auto_select_option: { number: 10, id: "auto_select" },
+  };
+  assert.equal(detectInvocationCommand("٨", { launcher_context: legacyV2Snapshot }).mode, "tutor");
+  assert.equal(detectInvocationCommand("٩", { launcher_context: legacyV2Snapshot }).mode, "writing_coach");
+  assert.equal(detectInvocationCommand("۱۰", { launcher_context: legacyV2Snapshot }).kind, "AUTO_SELECT_REQUEST");
+  const opt9Rem = detectInvocationCommand("option 9 introduction Kom Ombo", { launcher_context: legacyV2Snapshot });
   assert.equal(opt9Rem.kind, "EXPLICIT_MODE");
   assert.equal(opt9Rem.mode, "writing_coach");
   assert.equal(opt9Rem.remainder, "introduction Kom Ombo");
+
+  // Direct Skill Shortcuts & /سراج مراجع vs /سراج توثيق disambiguation + Research Board
+  const revCmd = detectInvocationCommand("/سراج مراجع: الفصل الأول");
+  assert.equal(revCmd.kind, "EXPLICIT_MODE");
+  assert.equal(revCmd.persona, "reviewer");
+  assert.equal(revCmd.mode, "mix");
+  assert.ok(revCmd.research_board?.independent_reviewer?.length >= 1);
+
+  const citCmd = detectInvocationCommand("/سراج توثيق: مراجع الرسالة");
+  assert.equal(citCmd.kind, "EXPLICIT_SKILL");
+  assert.equal(citCmd.persona, "skill");
+  assert.equal(citCmd.skill_shortcut, "citations");
+  assert.ok(citCmd.research_board?.independent_reviewer?.length >= 1);
+
+  const trCmd = classifyNaturalIntent("/سراج ترجمة: EPSG:32636 coastal geomorphology");
+  assert.equal(trCmd.persona, "skill");
+  assert.equal(trCmd.skill_shortcut, "translate");
+  assert.equal(trCmd.invocation.remainder, "EPSG:32636 coastal geomorphology");
+  assert.ok(trCmd.research_board?.independent_reviewer?.length >= 1);
+
+  const lraCmd = classifyNaturalIntent("/SIRAG litreview flood hazard in Nile Delta");
+  assert.equal(lraCmd.persona, "skill");
+  assert.equal(lraCmd.skill_shortcut, "litreview");
+  assert.equal(lraCmd.integration_id, "literature-review-assistant");
+  assert.equal(lraCmd.workflow_steps.length, 8);
+
+  const exCmd = classifyNaturalIntent("/سراج محكم: راجع هذه الرسالة");
+  assert.equal(exCmd.persona, "examiner");
+  assert.equal(exCmd.write_policy, "read_only");
 
   // Legacy v1.1 snapshot: Option 8 MUST stay AUTO_SELECT_REQUEST
   const legacySnapshot = {

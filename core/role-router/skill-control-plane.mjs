@@ -1,10 +1,11 @@
 /**
- * SIRAG v4.8.0 — Unified Skill Control Plane, Contextual Mode Launcher & Full-Activation Ledger.
+ * SIRAG v4.8.0 — Unified Skill Control Plane, 5-Persona Command Launcher, Direct Skill Shortcuts,
+ * Reviewer Sequential Wizard & Full-Activation Ledger.
  *
- * Eliminates silent partial activation by binding every interaction mode (`research`, `plan`,
- * `mix`, `quick`, `guided`, `expert`, `delegated`, `tutor`, `writing_coach`) to explicit mandatory
- * stages, Always-ON core capabilities (including natural human academic writing craft), Opt-In
- * researcher controls, and a pre-delivery completeness gate.
+ * Consolidates the researcher-facing surface into 5 clear personas (`researcher`, `reviewer`,
+ * `examiner`, `mentor_writer`, `skill`) with invisible Guided intake behavior, 10 bilingual
+ * direct skill shortcuts (`/سراج ...` / `/SIRAG ...`), full Research Board enforcement on every
+ * mode and skill, and 100% backward-compatible aliasing for all legacy 9-mode commands.
  */
 import { createHash } from "node:crypto";
 
@@ -159,10 +160,11 @@ export const INTERACTION_MODES_REGISTRY = Object.freeze({
   research: {
     id: "research",
     canonical_name: "Research",
-    label_ar: "وضع الباحث (إنشاء بحث/تقرير علمي متكامل)",
-    label_en: "Research Mode (Full Scientific Creation)",
-    aliases_ar: ["سراج بحث", "سراج باحث", "وضع الباحث", "سراج أنشئ", "سراج انشئ", "سراج إنشاء بحث", "سراج انشاء بحث", "سراج تقرير"],
-    aliases_en: ["SIRAG Research", "SIRAG Author", "SIRAG Create", "SIRAG Write"],
+    label_ar: "سِراج الباحث (إنشاء بحث/تقرير علمي متكامل)",
+    label_en: "SIRAG Researcher (Full Scientific Creation)",
+    aliases_ar: ["سراج باحث", "سراج بحث", "وضع الباحث", "سراج أنشئ", "سراج انشئ", "سراج إنشاء بحث", "سراج انشاء بحث", "سراج تقرير"],
+    aliases_en: ["SIRAG Research", "SIRAG Researcher", "SIRAG Author", "SIRAG Create", "SIRAG Write"],
+    persona_id: "researcher",
     summary_ar: "يُفعّل التخطيط (Plan) أولًا حتى اعتماد الفهرس، ثم ينتج البحث مع البصريات التعاونية ومراجعة تحكيمية منفصلة وتنظيم مجلد المشروع.",
     summary_en: "Auto-chains interactive Plan -> full production -> co-produced visuals/placeholders -> separate critical examiner review -> project delivery.",
     best_for: "new_work",
@@ -213,10 +215,11 @@ export const INTERACTION_MODES_REGISTRY = Object.freeze({
   plan: {
     id: "plan",
     canonical_name: "Plan",
-    label_ar: "وضع التخطيط (خطة بحث / تقرير / فصل)",
-    label_en: "Plan Mode (Standalone Research Blueprint)",
+    label_ar: "وضع التخطيط (جزء من سِراج الباحث — خطة فقط)",
+    label_en: "Plan Mode (Researcher Blueprint-Only Path)",
     aliases_ar: ["سراج خطة", "سراج خطه", "سراج بلان", "وضع الخطة", "وضع الخطه", "سراج تخطيط"],
     aliases_en: ["SIRAG Plan", "SIRAG Blueprint", "SIRAG Outline"],
+    persona_id: "researcher",
     summary_ar: "وضع مستقل لبناء خطة علمية من 6 مكونات (الهوية، الفهرس وميزانية الصفحات، مصفوفة الجدوى، خطة البيانات، خطة البصريات، وبوابة الاعتماد والتسليم إلى وضع الباحث).",
     summary_en: "Standalone 6-component research blueprint with interactive outline revisions, feasibility matrix, data/visuals plan, and optional handoff to Research mode.",
     best_for: "both",
@@ -248,10 +251,11 @@ export const INTERACTION_MODES_REGISTRY = Object.freeze({
   mix: {
     id: "mix",
     canonical_name: "Mix",
-    label_ar: "الوضع المُركَّب (Mix — قائمة اختيارات مخصّصة)",
-    label_en: "Mix Mode (Scope-Locked Custom Checklist)",
-    aliases_ar: ["سراج ميكس", "وضع الميكس", "الميكس"],
-    aliases_en: ["SIRAG Mix", "Mix Mode", "Custom Mix"],
+    label_ar: "سِراج المراجِع (مراجعة شاملة وتصحيح وتنسيق على 3 ملفات)",
+    label_en: "SIRAG Reviewer (Full 10-Item Review & 3-File Formatted Pipeline)",
+    aliases_ar: ["سراج مراجع", "سراج مراجِع", "سراج مراجعة", "سراج مراجعه", "وضع المراجع", "سراج ميكس", "وضع الميكس", "الميكس"],
+    aliases_en: ["SIRAG Review", "SIRAG Reviewer", "SIRAG Mix", "Mix Mode", "Custom Mix"],
+    persona_id: "reviewer",
     summary_ar: "دمج مهام متعددة (مراجعة، حشو، تشكيل، تحوّط علمي، تنسيق، أو إنتاج بحث) بضمان عدم المساس بأي بند غير مختار.",
     summary_en: "Combine multiple review/editing/diacritization/production stages in one conflict-checked, scope-locked 6-stage run.",
     best_for: "existing_work",
@@ -269,10 +273,11 @@ export const INTERACTION_MODES_REGISTRY = Object.freeze({
   quick: {
     id: "quick",
     canonical_name: "Quick",
-    label_ar: "الوضع السريع (Quick)",
-    label_en: "Quick Mode (Direct Narrow Execution)",
-    aliases_ar: ["سراج سريع", "الوضع السريع"],
-    aliases_en: ["SIRAG Quick", "Quick Mode"],
+    label_ar: "سِراج مهارة (تنفيذ مباشر لمهارة محددة)",
+    label_en: "SIRAG Skill (Direct Single-Skill Execution)",
+    aliases_ar: ["سراج مهارة", "سراج مهاره", "سراج مهارات", "سراج سريع", "الوضع السريع"],
+    aliases_en: ["SIRAG Skill", "SIRAG Skills", "SIRAG Quick", "Quick Mode"],
+    persona_id: "skill",
     summary_ar: "تنفيذ فوري ومباشر للطلبات المحددة والضيقة (فقرة، تصحيح إملائي فقط، سؤال علمي سريع) دون أسئلة زائدة.",
     summary_en: "Execute clear, narrow requests directly without redundant scaffolding.",
     best_for: "both",
@@ -289,10 +294,11 @@ export const INTERACTION_MODES_REGISTRY = Object.freeze({
   guided: {
     id: "guided",
     canonical_name: "Guided",
-    label_ar: "الوضع الموجَّه (Guided — افتراضي)",
-    label_en: "Guided Mode (Default Interactive)",
+    label_ar: "السلوك الموجَّه التلقائي (داخلي — لا يظهر في القائمة)",
+    label_en: "Guided Intake Behavior (Internal Default — Hidden From Menu)",
     aliases_ar: ["سراج موجه", "سراج موجّه", "الوضع الموجه"],
     aliases_en: ["SIRAG Guided", "Guided Mode"],
+    persona_id: "guided_behavior",
     summary_ar: "يؤكد الفهم بإيجاز، يعرض الأوضاع الأنسب لسياقك، ويطرح 1–3 أسئلة حاسمة فقط عند الحاجة.",
     summary_en: "Brief understanding check, contextual mode options, and 1–3 high-impact questions only when needed.",
     best_for: "both",
@@ -309,10 +315,11 @@ export const INTERACTION_MODES_REGISTRY = Object.freeze({
   expert: {
     id: "expert",
     canonical_name: "Expert",
-    label_ar: "وضع الخبير والتحكيم الصارم (Expert)",
-    label_en: "Expert Mode (Institutional & Examiner Rigor)",
-    aliases_ar: ["سراج خبير", "وضع الخبير", "سراج تحكيم"],
-    aliases_en: ["SIRAG Expert", "Expert Mode"],
+    label_ar: "سِراج المحكّم (تقييم وأسئلة مناقشة دون تعديل الملف)",
+    label_en: "SIRAG Examiner (Read-Only Peer Review & Defense Questions)",
+    aliases_ar: ["سراج محكم", "سراج محكّم", "سراج المحكم", "سراج تحكيم", "وضع المحكم", "سراج خبير", "وضع الخبير"],
+    aliases_en: ["SIRAG Examiner", "Examiner Mode", "SIRAG Expert", "Expert Mode"],
+    persona_id: "examiner",
     summary_ar: "صرامة رسائل جامعية ونشر دولي مع تتبّع أدلة كامل وتحكيم نقدي مزدوج (فصل الكاتب عن المُحكِّم) ومراجعة فهارس ومراجع.",
     summary_en: "Full institutional/thesis rigor with claim-evidence traceability, separate writer-and-examiner critique, and strict delivery QA.",
     best_for: "existing_work",
@@ -330,10 +337,11 @@ export const INTERACTION_MODES_REGISTRY = Object.freeze({
   delegated: {
     id: "delegated",
     canonical_name: "Delegated",
-    label_ar: "الوضع المفوَّض (Delegated)",
-    label_en: "Delegated Mode (Autonomous Within Safe Bounds)",
+    label_ar: "الوضع المفوَّض (مُدمج داخل سِراج الباحث)",
+    label_en: "Delegated Behavior (Built Into SIRAG Researcher)",
     aliases_ar: ["سراج مفوض", "سراج مفوّض", "الوضع المفوض"],
     aliases_en: ["SIRAG Delegated", "Delegated Mode"],
+    persona_id: "researcher",
     summary_ar: "يمضي سراج باستقلالية عالية بافتراضات مسجَّلة، ويتوقف فقط عند تعارض المصادر أو ترخيص غامض أو توسيع الصلاحيات.",
     summary_en: "Proceeds autonomously with logged provisional assumptions; stops only at explicit safety/policy stop-gates.",
     best_for: "both",
@@ -351,10 +359,11 @@ export const INTERACTION_MODES_REGISTRY = Object.freeze({
   tutor: {
     id: "tutor",
     canonical_name: "Tutor",
-    label_ar: "سِراج المُعلِّم (Tutor — تدريب وتعلّم مهارات البحث)",
-    label_en: "SIRAG Tutor (Skill Training & Independent Transfer)",
-    aliases_ar: ["سراج معلم", "سراج معلّم", "سراج مُعلّم", "سراج المُعلِّم", "وضع المعلم", "وضع المُعلّم"],
-    aliases_en: ["SIRAG Tutor", "Tutor Mode"],
+    label_ar: "سِراج المعلّم والكاتب — مسار المعلّم (تدريب وتعلّم مهارات البحث)",
+    label_en: "SIRAG Mentor & Writer — Tutor Path (Skill Training & Transfer)",
+    aliases_ar: ["سراج معلم", "سراج معلّم", "سراج مُعلّم", "سراج المُعلِّم", "وضع المعلم", "وضع المُعلّم", "سراج المعلم والكاتب", "سراج معلم وكاتب"],
+    aliases_en: ["SIRAG Tutor", "Tutor Mode", "SIRAG Mentor"],
+    persona_id: "mentor_writer",
     summary_ar: "يشرح المفهوم، يعرض نموذجًا، ويدرّبك على محاولة عملية بتغذية راجعة ومهمة نقل مستقل دون كتابة البحث نيابةً عنك.",
     summary_en: "Diagnoses gaps, models the skill, coaches your own practice with feedback, and verifies independent transfer without writing for you.",
     best_for: "learning",
@@ -372,10 +381,11 @@ export const INTERACTION_MODES_REGISTRY = Object.freeze({
   writing_coach: {
     id: "writing_coach",
     canonical_name: "Writing Coach",
-    label_ar: "سِراج الكاتب (Writing Coach — كتابة تشاركية من فهرسك)",
-    label_en: "SIRAG Writing Coach (Co-Drafting From Your Approved Outline)",
+    label_ar: "سِراج المعلّم والكاتب — مسار الكاتب (كتابة تشاركية من فهرسك)",
+    label_en: "SIRAG Mentor & Writer — Writer Path (Co-Drafting From Your Outline)",
     aliases_ar: ["سراج كاتب", "سراج الكاتب", "وضع الكاتب", "مساعد الكتابة"],
-    aliases_en: ["SIRAG Writing Coach", "Writing Coach Mode"],
+    aliases_en: ["SIRAG Writer", "SIRAG Writing Coach", "Writing Coach Mode"],
+    persona_id: "mentor_writer",
     summary_ar: "يساعدك على البدء والكتابة تحت كل عنوان في فهرسك المعتمد، مع بطاقة قسم ومراجع موثّقة ومراجعة لأصالة وسلاسة الصياغة دون إعادة التخطيط.",
     summary_en: "Turns your approved outline and authorized sources into a real first step, section card, and natural academic prose revisions without re-running Plan.",
     best_for: "existing_outline",
@@ -442,16 +452,767 @@ const BOUNDARY_BEFORE_RX = /(?:^|[\s:：،,.\-–—!?؟()\[\]"'«»/\\;؛])$/u;
 const NEGATION_BEFORE_RX = /(?:مش\s+(?:عايز|عاوز|محتاج|حابب)?|لا\s+(?:اريد|تستخدم|تشغل|تفعل|تفتح)?|ما\s+(?:بدي|ابغي|ابي|تستخدم)|بدون|بلا|غير|بعيدا\s+عن|do\s+not\s+(?:use|run|activate|want)|don'?t\s+(?:use|run|activate|want)|not\s+(?:using|wanting)?|avoid|without)\s*$/iu;
 const COMPARISON_CONTEXT_RX = /(?:قارن\s+بين|مقارنه\s+بين|الفرق\s+بين|ايه\s+الفرق\s+بين|ما\s+الفرق\s+بين|اشرح\s+(?:لي\s+)?الفرق|ايهما\s+افضل|ايهم\s+افضل|compare\s+(?:between\s+)?|difference\s+between|which\s+is\s+better|versus|\bvs\.?\b)/iu;
 
+export const CANONICAL_PERSONAS_REGISTRY = Object.freeze({
+  researcher: Object.freeze({
+    id: "researcher",
+    number_default: 1,
+    engine_mode: "research",
+    absorbs_legacy_modes: Object.freeze(["research", "plan", "delegated"]),
+    command_ar: "/سراج باحث",
+    command_en: "/SIRAG research",
+    label_ar: "سِراج الباحث",
+    label_en: "SIRAG Researcher",
+    summary_ar: "إنشاء بحث كامل: خطة ← بيانات ← أدبيات ← تحليل ← كتابة ← تحكيم ذاتي ← تسليم (أو «خطة فقط»).",
+    summary_en: "Full scientific creation: plan -> data -> literature -> analysis -> natural human writing -> self-critique -> delivery (or plan-only).",
+    edits_existing_file: false,
+    creates_new_files: true,
+    voice_policy: "natural_human_academic_prose",
+    autonomous_stop_gates: Object.freeze(["before_online_download", "unclear_source_license", "conflicting_sources"]),
+    research_board: Object.freeze({
+      executor: ["director", "domain-specialist", "methods-specialist", "data-collector", "literature-researcher", "academic-writer", "document-specialist"],
+      independent_reviewer: ["scientific-reviewer", "integrity-reviewer", "source-verifier"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  reviewer: Object.freeze({
+    id: "reviewer",
+    number_default: 2,
+    engine_mode: "mix",
+    absorbs_legacy_modes: Object.freeze(["mix"]),
+    command_ar: "/سراج مراجع",
+    command_en: "/SIRAG review",
+    label_ar: "سِراج المراجِع",
+    label_en: "SIRAG Reviewer",
+    summary_ar: "مراجعة شاملة لملفك (10 بنود إلزامية + أسئلة متسلسلة) وإخراج 3 ملفات منسّقة مع الحفاظ على أسلوبك.",
+    summary_en: "Full 10-item manuscript review with sequential questions and a 3-file formatted pipeline preserving the author's voice 100%.",
+    edits_existing_file: true,
+    creates_new_files: true,
+    voice_policy: "preserve_researcher_voice_100pct",
+    three_file_pipeline: true,
+    research_board: Object.freeze({
+      executor: ["language-editor", "scientific-reviewer", "document-specialist"],
+      independent_reviewer: ["integrity-reviewer", "source-verifier"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  examiner: Object.freeze({
+    id: "examiner",
+    number_default: 3,
+    engine_mode: "expert",
+    absorbs_legacy_modes: Object.freeze(["expert"]),
+    command_ar: "/سراج محكم",
+    command_en: "/SIRAG examiner",
+    label_ar: "سِراج المحكّم",
+    label_en: "SIRAG Examiner",
+    summary_ar: "يقرأ الرسالة ويقيّمها ويضع أسئلة مناقشة ومناقشة تجريبية اختيارية دون تعديل حرف واحد في ملفك.",
+    summary_en: "Read-only committee examiner: review report, manuscript-grounded defense questions, optional mock viva, zero file edits.",
+    edits_existing_file: false,
+    creates_new_files: false,
+    write_policy: "read_only",
+    voice_policy: "natural_human_academic_prose",
+    handoff_offer: "reviewer",
+    research_board: Object.freeze({
+      executor: ["scientific-reviewer", "domain-specialist"],
+      independent_reviewer: ["integrity-reviewer", "source-verifier"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  mentor_writer: Object.freeze({
+    id: "mentor_writer",
+    number_default: 4,
+    engine_mode: "tutor",
+    sub_modes: Object.freeze(["tutor", "writing_coach"]),
+    absorbs_legacy_modes: Object.freeze(["tutor", "writing_coach"]),
+    command_ar: "/سراج معلم | /سراج كاتب",
+    command_en: "/SIRAG tutor | /SIRAG writer",
+    label_ar: "سِراج المعلّم والكاتب",
+    label_en: "SIRAG Mentor & Writer",
+    summary_ar: "يبدأ بسؤال واحد: أعلّمك المهارة أم أساعدك تكتب وفقًا لخطتك؟ (مع استغلال كامل إمكانيات سِراج).",
+    summary_en: "Starts with one question: teach you the skill or co-draft from your outline? (never writes the thesis for you).",
+    opening_question_ar: "محتاج أعلّمك المهارة، ولا محتاج أساعدك في الكتابة وفقًا لخطتك؟",
+    opening_question_en: "Do you want me to teach you the skill, or help you co-draft section by section from your outline?",
+    edits_existing_file: false,
+    creates_new_files: false,
+    voice_policy: "natural_human_academic_prose",
+    research_board: Object.freeze({
+      executor: ["domain-specialist", "methods-specialist", "academic-writer", "language-editor"],
+      independent_reviewer: ["scientific-reviewer", "source-verifier"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  skill: Object.freeze({
+    id: "skill",
+    number_default: 5,
+    engine_mode: "quick",
+    absorbs_legacy_modes: Object.freeze(["quick"]),
+    command_ar: "/سراج مهارة",
+    command_en: "/SIRAG skill",
+    label_ar: "سِراج مهارة",
+    label_en: "SIRAG Skill",
+    summary_ar: "قائمة مهارات في 6 مجموعات أو استدعاء مباشر لمهارة واحدة (ترجمة، تشكيل، أدبيات، خرائط...) مع هيئتها البحثية.",
+    summary_en: "6-group skill menu or direct single-skill invocation (translate, diacritize, litreview, maps...) with its full Research Board.",
+    edits_existing_file: "skill_dependent",
+    creates_new_files: "skill_dependent",
+    voice_policy: "skill_dependent",
+    research_board: Object.freeze({
+      executor: ["director", "domain-specialist"],
+      independent_reviewer: ["scientific-reviewer"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+});
+
+export const SKILL_MENU_GROUPS = Object.freeze([
+  Object.freeze({
+    id: "language",
+    title_ar: "اللغة",
+    title_en: "Language",
+    shortcuts: Object.freeze(["proofread", "diacritize", "translate", "reduce"]),
+    skills: Object.freeze(["arabic-proofreading", "english-proofreading", "arabic-diacritization", "academic-translation", "academic-writing-authenticity"]),
+    examples_ar: "تدقيق لغوي · تشكيل · ترجمة أكاديمية · تقليل الحشو",
+    examples_en: "Proofreading · Diacritization · Academic translation · Content reduction",
+  }),
+  Object.freeze({
+    id: "literature_sources",
+    title_ar: "المصادر والأدبيات",
+    title_en: "Literature & Sources",
+    shortcuts: Object.freeze(["litreview", "citations"]),
+    skills: Object.freeze(["literature-review", "systematic-review", "source-verification", "claim-evidence-verification", "research-gap-detection", "bibliometrics"]),
+    examples_ar: "مراجعة الأدبيات (LRA) · مراجعة منهجية (PRISMA) · التحقق من المراجع · الفجوة البحثية",
+    examples_en: "Literature Review Assistant (LRA) · Systematic review (PRISMA) · Citation verification · Research gaps",
+  }),
+  Object.freeze({
+    id: "data",
+    title_ar: "البيانات",
+    title_en: "Data",
+    shortcuts: Object.freeze(["data"]),
+    skills: Object.freeze(["data-source-discovery", "local-geospatial-data-discovery", "geospatial-data-inspection", "scientific-data-quality", "data-preparation", "field-research"]),
+    examples_ar: "البحث عن بيانات معتمدة · فحص طبقات GIS · جودة البيانات وتجهيزها",
+    examples_en: "Authorized data discovery · GIS layer inspection · Data quality & preparation",
+  }),
+  Object.freeze({
+    id: "analysis",
+    title_ar: "التحليل",
+    title_en: "Analysis",
+    shortcuts: Object.freeze(["stats"]),
+    skills: Object.freeze(["statistical-analysis", "equation-validation", "spatial-analysis", "spatial-statistics", "network-analysis", "terrain-analysis", "hydrological-analysis", "multicriteria-analysis", "remote-sensing-analysis"]),
+    examples_ar: "إحصاء ومعادلات · تحليل مكاني · تضاريس وهيدرولوجيا · استشعار عن بُعد",
+    examples_en: "Statistics & equations · Spatial analysis · Terrain & hydrology · Remote sensing",
+  }),
+  Object.freeze({
+    id: "maps_visuals",
+    title_ar: "الخرائط والأشكال",
+    title_en: "Maps & Visuals",
+    shortcuts: Object.freeze(["maps"]),
+    skills: Object.freeze(["scientific-map-production", "scientific-cartography", "cartographic-color-science", "cartographic-symbolization", "cartographic-quality-assurance", "map-analysis", "table-analysis", "chart-analysis", "scientific-visualization"]),
+    examples_ar: "إنتاج خريطة · ألوان وتصنيف · جداول ورسوم بيانية",
+    examples_en: "Map production · Cartographic color & classification · Tables & charts",
+  }),
+  Object.freeze({
+    id: "formatting_delivery",
+    title_ar: "التنسيق والتسليم",
+    title_en: "Formatting & Delivery",
+    shortcuts: Object.freeze(["format"]),
+    skills: Object.freeze(["arabic-academic-formatting", "academic-document-indexing", "document-production", "scientific-document-architecture", "academic-document-quality-assurance"]),
+    examples_ar: "تنسيق عربي RTL/LTR · فهارس وترقيم · إخراج التقرير",
+    examples_en: "Academic RTL/LTR formatting · Indexes & numbering · Report delivery",
+  }),
+]);
+
+export const DIRECT_SKILL_SHORTCUTS_REGISTRY = Object.freeze({
+  translate: Object.freeze({
+    id: "translate",
+    group_id: "language",
+    command_ar: "/سراج ترجمة",
+    command_en: "/SIRAG translate",
+    aliases_ar: ["سراج ترجمة", "سراج ترجمه", "سراج مترجم", "سراج ترجم"],
+    aliases_en: ["SIRAG translate", "SIRAG translation", "SIRAG translator"],
+    summary_ar: "ترجمة أكاديمية + مراجعة الترجمة (المعنى والأرقام والوحدات والمصطلحات من القاموس الجغرافي).",
+    summary_en: "Academic translation + independent translation review (meaning, numbers, units, claim strength & SGD glossary).",
+    route_mode: "academic-translation",
+    skills: Object.freeze(["academic-translation"]),
+    uses_three_file_pipeline: false,
+    required_user_inputs_ar: "النص أو الملف واتجاه الترجمة (عربي ⇄ إنجليزي أو لغة أخرى).",
+    required_user_inputs_en: "Text or file and target language direction.",
+    research_board: Object.freeze({
+      executor: ["academic-writer", "language-editor"],
+      independent_reviewer: ["scientific-reviewer", "domain-specialist"],
+      qa: ["quality-assurance"],
+      role_note_ar: "المترجم الأكاديمي يترجم، ومراجع الترجمة يطابق المعنى والأرقام والوحدات وقوة الادعاء والمصطلحات، وضبط الجودة يتحقق من الاتجاه والتنسيق.",
+      role_note_en: "Academic translator translates, independent translation reviewer audits meaning/numbers/units/claim-strength/terms, QA verifies bidi & formatting.",
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  diacritize: Object.freeze({
+    id: "diacritize",
+    group_id: "language",
+    command_ar: "/سراج تشكيل",
+    command_en: "/SIRAG diacritize",
+    aliases_ar: ["سراج تشكيل", "سراج ضبط", "سراج حركات"],
+    aliases_en: ["SIRAG diacritize", "SIRAG diacritization", "SIRAG tashkeel"],
+    summary_ar: "تشكيل النص العربي مع حماية الحروف الأصلية والآيات والأسماء والأرقام (وعلى 3 ملفات للـ Word).",
+    summary_en: "Arabic vocalization preserving base letters, Quranic verses, names & numbers (3-file pipeline for DOCX).",
+    route_mode: "arabic-diacritization",
+    skills: Object.freeze(["arabic-diacritization"]),
+    uses_three_file_pipeline: true,
+    required_user_inputs_ar: "النص أو ملف Word ومستوى التشكيل المطلوب (حروف ملتبسة / متوازن / كامل / أواخر الكلمات).",
+    required_user_inputs_en: "Text or DOCX file and requested diacritization level (D1/D2/D4/D5).",
+    research_board: Object.freeze({
+      executor: ["language-editor"],
+      independent_reviewer: ["integrity-reviewer"],
+      qa: ["quality-assurance"],
+      role_note_ar: "محرر لغوي للتشكيل، ومراجع لغوي ثانٍ يتأكد من عدم تغيير الحروف الأصلية أو الآيات أو الأسماء، وضبط الجودة.",
+      role_note_en: "Language editor vocalizes, independent reviewer verifies base letters/verses/names untouched, QA checks final file.",
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  proofread: Object.freeze({
+    id: "proofread",
+    group_id: "language",
+    command_ar: "/سراج تدقيق",
+    command_en: "/SIRAG proofread",
+    aliases_ar: ["سراج تدقيق", "سراج تدقيق لغوي", "سراج املاء", "سراج إملاء"],
+    aliases_en: ["SIRAG proofread", "SIRAG proofreading", "SIRAG spelling"],
+    summary_ar: "تدقيق لغوي فقط (إملاء ونحو وترقيم) دون المساس بأسلوب الباحث، مع 3 ملفات للـ Word.",
+    summary_en: "Proofreading only (spelling, grammar, punctuation) preserving author voice via the 3-file DOCX pipeline.",
+    route_mode: "proofreading",
+    skills: Object.freeze(["arabic-proofreading", "english-proofreading"]),
+    uses_three_file_pipeline: true,
+    required_user_inputs_ar: "النص أو ملف Word المطلوب تدقيقه.",
+    required_user_inputs_en: "Text or DOCX file to proofread.",
+    research_board: Object.freeze({
+      executor: ["language-editor"],
+      independent_reviewer: ["integrity-reviewer"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  reduce: Object.freeze({
+    id: "reduce",
+    group_id: "language",
+    command_ar: "/سراج حشو",
+    command_en: "/SIRAG reduce",
+    aliases_ar: ["سراج حشو", "سراج اختصار", "سراج تقليل الحشو", "سراج تقليل حشو"],
+    aliases_en: ["SIRAG reduce", "SIRAG concision", "SIRAG acr"],
+    summary_ar: "تقليل الحشو والتكرار والاستطراد مع حماية النتائج والأرقام والادعاءات، على 3 ملفات للـ Word.",
+    summary_en: "Reduce padding and repetition while protecting facts, numbers & evidence via the 3-file DOCX pipeline.",
+    route_mode: "content-reduction",
+    skills: Object.freeze(["scientific-review", "academic-writing-authenticity"]),
+    uses_three_file_pipeline: true,
+    required_user_inputs_ar: "النص أو ملف Word المطلوب ترشيده.",
+    required_user_inputs_en: "Text or DOCX file to rationalize.",
+    research_board: Object.freeze({
+      executor: ["language-editor"],
+      independent_reviewer: ["integrity-reviewer", "scientific-reviewer"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  litreview: Object.freeze({
+    id: "litreview",
+    group_id: "literature_sources",
+    command_ar: "/سراج أدبيات",
+    command_en: "/SIRAG litreview",
+    aliases_ar: ["سراج أدبيات", "سراج ادبيات", "سراج دراسات سابقة", "سراج دراسات سابقه", "سراج مراجعة ادبيات", "سراج مراجعة أدبيات", "سراج lra"],
+    aliases_en: ["SIRAG litreview", "SIRAG lra", "SIRAG literature", "SIRAG literature review", "SIRAG review-assistant", "SIRAG literature review assistant"],
+    summary_ar: "مساعد مراجعة الأدبيات (LRA): خطة بحث ← جمع مصادر ← تحميل قانوني ← فرز ← قراءة ← فجوة ← كتابة ← تصدير.",
+    summary_en: "Literature Review Assistant (LRA): search plan -> source discovery -> lawful OA download -> screening -> extraction -> gap synthesis -> chapter -> citation export.",
+    route_mode: "literature-review",
+    skills: Object.freeze(["literature-review", "systematic-review", "research-gap-detection", "source-verification", "claim-evidence-verification"]),
+    integration_id: "literature-review-assistant",
+    uses_three_file_pipeline: false,
+    workflow_steps: Object.freeze([
+      { step: 1, id: "search_plan", title_ar: "خطة البحث (كلمات مفتاحية عربي/إنجليزي، قواعد بيانات، شروط إدخال واستبعاد)", title_en: "Search plan (bilingual keywords, databases, inclusion/exclusion criteria)" },
+      { step: 2, id: "source_collection", title_ar: "جمع المصادر (Crossref/OpenAlex/Europe PMC/DOAJ/arXiv بعد موافقتك على الإنترنت)", title_en: "Source discovery (Crossref/OpenAlex/Europe PMC/DOAJ/arXiv after network approval)", requires_network_consent: true },
+      { step: 3, id: "lawful_oa_download", title_ar: "تحميل المتاح مجانًا بشكل قانوني فقط", title_en: "Lawful open-access download only", requires_network_consent: true },
+      { step: 4, id: "screening_and_dedupe", title_ar: "الفرز وحذف المكرر وتوثيق سبب استبعاد كل دراسة", title_en: "Deduplication and screening with logged exclusion reasons" },
+      { step: 5, id: "extraction_and_reading", title_ar: "قراءة الدراسات واستخراج المنهج والمنطقة والفترة والنتائج والقيود", title_en: "Read studies and extract methods, AOI, period, findings & limitations" },
+      { step: 6, id: "comparative_gap_synthesis", title_ar: "المقارنة وتحديد أين وصلت الأبحاث والفجوة والتناقضات", title_en: "Comparative synthesis, coverage-qualified gaps & contradictions" },
+      { step: 7, id: "evidence_bound_chapter", title_ar: "كتابة فصل الدراسات السابقة مع ربط كل جملة بمرجعها", title_en: "Draft literature chapter with every claim linked to its verified source" },
+      { step: 8, id: "reference_export", title_ar: "تصدير المراجع لـ Zotero/EndNote (RIS/BibTeX/CSL) أو قائمة مراجع بالأسلوب المختار", title_en: "Export references to Zotero/EndNote (RIS/BibTeX/CSL) or formatted bibliography" },
+    ]),
+    required_user_inputs_ar: "موضوع البحث والنطاق المكاني والزمني، وتحديد هل تتيح البحث على الإنترنت أم من ملفاتك المحلية فقط.",
+    required_user_inputs_en: "Research topic, geographic/temporal scope, and whether online public database search is authorized.",
+    research_board: Object.freeze({
+      executor: ["literature-researcher", "academic-writer"],
+      independent_reviewer: ["source-verifier", "integrity-reviewer"],
+      qa: ["quality-assurance"],
+      role_note_ar: "باحث الأدبيات يجمع ويحلل، ومحقّق المصادر يتأكد من وجود المرجع والـ DOI وعدم سحبه ودعمه للادعاء فعلًا، وضبط الجودة.",
+      role_note_en: "Literature researcher gathers/synthesizes, source verifier checks DOI/retraction/claim support, QA verifies final output.",
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  citations: Object.freeze({
+    id: "citations",
+    group_id: "literature_sources",
+    command_ar: "/سراج توثيق",
+    command_en: "/SIRAG citations",
+    aliases_ar: ["سراج توثيق", "سراج استشهادات", "سراج تحقق مراجع"],
+    aliases_en: ["SIRAG citations", "SIRAG references", "SIRAG bib"],
+    summary_ar: "التحقق من المراجع وتوحيد أسلوب التوثيق ومطابقة المتن لقائمة المراجع (تمييزًا له عن /سراج مراجع).",
+    summary_en: "Verify references, unify citation style & cross-check in-text citations vs bibliography.",
+    route_mode: "reference-verification",
+    skills: Object.freeze(["source-verification", "claim-evidence-verification"]),
+    uses_three_file_pipeline: false,
+    required_user_inputs_ar: "قائمة المراجع أو ملف البحث، وأسلوب التوثيق المعتمد (أو طلب عرض أمثلة من مراجعك).",
+    required_user_inputs_en: "Manuscript or reference list, and target citation style.",
+    research_board: Object.freeze({
+      executor: ["source-verifier"],
+      independent_reviewer: ["integrity-reviewer"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  data: Object.freeze({
+    id: "data",
+    group_id: "data",
+    command_ar: "/سراج بيانات",
+    command_en: "/SIRAG data",
+    aliases_ar: ["سراج بيانات", "سراج داتا", "سراج مصادر بيانات"],
+    aliases_en: ["SIRAG data", "SIRAG datasets", "SIRAG geodata"],
+    summary_ar: "البحث عن بيانات معتمدة وتراخيصها أو فحص بياناتك المحلية وطبقات GIS والإسقاط.",
+    summary_en: "Discover authorized data sources/licenses or inspect local datasets, GIS layers & CRS.",
+    route_mode: "local-data-inspection",
+    skills: Object.freeze(["data-source-discovery", "local-geospatial-data-discovery", "geospatial-data-inspection", "scientific-data-quality"]),
+    uses_three_file_pipeline: false,
+    required_user_inputs_ar: "مسار مجلد البيانات المحلية أو موضوع/منطقة البيانات المطلوبة.",
+    required_user_inputs_en: "Authorized local data folder or target topic/AOI for dataset discovery.",
+    research_board: Object.freeze({
+      executor: ["data-collector", "gis-analyst"],
+      independent_reviewer: ["domain-specialist"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  maps: Object.freeze({
+    id: "maps",
+    group_id: "maps_visuals",
+    command_ar: "/سراج خرائط",
+    command_en: "/SIRAG maps",
+    aliases_ar: ["سراج خرائط", "سراج خريطة", "سراج خريطه", "سراج gis"],
+    aliases_en: ["SIRAG maps", "SIRAG map", "SIRAG gis", "SIRAG cartography"],
+    summary_ar: "إنتاج الخرائط وفحص الإسقاط والتصنيف والألوان ومفتاح الخريطة مع مراجعة كارتوجرافية منفصلة.",
+    summary_en: "Produce and audit maps (CRS, normalization, palettes, legend) with independent spatial/cartographic review.",
+    route_mode: "map-production",
+    skills: Object.freeze(["scientific-map-production", "scientific-cartography", "cartographic-color-science", "cartographic-quality-assurance", "geospatial-analysis-review"]),
+    uses_three_file_pipeline: false,
+    required_user_inputs_ar: "ملفات الطبقات المكانية أو الخريطة المراد إنتاجها/فحصها.",
+    required_user_inputs_en: "Authorized geospatial layers or existing map to produce/audit.",
+    research_board: Object.freeze({
+      executor: ["gis-analyst", "cartographer"],
+      independent_reviewer: ["scientific-reviewer"],
+      qa: ["quality-assurance"],
+      role_note_ar: "محلل GIS وكارتوجرافي ينفّذان، ومراجع التحليل المكاني يدقّق الإسقاط والتصنيف ومفتاح الخريطة، وضبط الجودة.",
+      role_note_en: "GIS analyst + cartographer build, independent spatial reviewer audits CRS/classification/legend, QA checks output.",
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  stats: Object.freeze({
+    id: "stats",
+    group_id: "analysis",
+    command_ar: "/سراج إحصاء",
+    command_en: "/SIRAG stats",
+    aliases_ar: ["سراج إحصاء", "سراج احصاء", "سراج معادلات"],
+    aliases_en: ["SIRAG stats", "SIRAG statistics", "SIRAG equations"],
+    summary_ar: "التحليل الإحصائي وفحص الافتراضات والمعادلات والوحدات واتساق الجداول.",
+    summary_en: "Statistical analysis, assumption audits, equation/unit validation & table consistency.",
+    route_mode: "statistical-review",
+    skills: Object.freeze(["statistical-analysis", "equation-validation", "table-analysis"]),
+    uses_three_file_pipeline: false,
+    required_user_inputs_ar: "البيانات أو الجداول أو المعادلات والسؤال الإحصائي.",
+    required_user_inputs_en: "Data, tables, or equations and analytical question.",
+    research_board: Object.freeze({
+      executor: ["statistician"],
+      independent_reviewer: ["scientific-reviewer"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+  format: Object.freeze({
+    id: "format",
+    group_id: "formatting_delivery",
+    command_ar: "/سراج تنسيق",
+    command_en: "/SIRAG format",
+    aliases_ar: ["سراج تنسيق", "سراج فهارس", "سراج ترقيم"],
+    aliases_en: ["SIRAG format", "SIRAG formatting", "SIRAG indexing"],
+    summary_ar: "تنسيق Word أكاديمي كامل (RTL/LTR لكل فقرة، أنماط عناوين، صور داخل السطر، جداول، فهارس وترقيم).",
+    summary_en: "Full academic DOCX formatting (per-paragraph RTL/LTR, heading styles, inline images, tables, indexes & numbering).",
+    route_mode: "document-formatting",
+    skills: Object.freeze(["arabic-academic-formatting", "academic-document-indexing", "academic-document-quality-assurance"]),
+    uses_three_file_pipeline: true,
+    required_user_inputs_ar: "ملف Word ودليل التنسيق المؤسسي (إن وجد) أو اعتماد التنسيق الأكاديمي الافتراضي.",
+    required_user_inputs_en: "DOCX file and optional institutional style guide (or confirm academic defaults).",
+    research_board: Object.freeze({
+      executor: ["document-specialist"],
+      independent_reviewer: ["integrity-reviewer"],
+      qa: ["quality-assurance"],
+      internal_roles_disclosure: "Internal functionally separated SIRAG roles; not independent human peer review.",
+    }),
+  }),
+});
+
+export const REVIEWER_MANDATORY_CHECKLIST = Object.freeze([
+  Object.freeze({ id: "language", order: 1, title_ar: "اللغة", title_en: "Language", scope_ar: "الإملاء، والنحو، وعلامات الترقيم، والأسلوب الأكاديمي (مع حفظ روح الباحث 100%).", scope_en: "Spelling, grammar, punctuation & academic style (preserving author voice 100%)." }),
+  Object.freeze({ id: "redundancy", order: 2, title_ar: "الحشو والتكرار", title_en: "Redundancy & Padding", scope_ar: "الجمل المكررة، والحشو الإنشائي، والفقرات القابلة للدمج.", scope_en: "Repeated sentences, filler padding, and mergeable paragraphs." }),
+  Object.freeze({ id: "hedging", order: 3, title_ar: "التحوّط العلمي", title_en: "Scientific Hedging", scope_ar: "الادعاءات المبالغ فيها، والسببية من غير دليل.", scope_en: "Overclaims and unsupported causal assertions." }),
+  Object.freeze({ id: "methodology", order: 4, title_ar: "المنهج العلمي", title_en: "Scientific Methodology", scope_ar: "اتساق الأهداف مع المنهج والنتائج والتوصيات.", scope_en: "Alignment of objectives, methods, results, and recommendations." }),
+  Object.freeze({ id: "consistency_numbers", order: 5, title_ar: "الاتساق والأرقام", title_en: "Consistency & Numbers", scope_ar: "التناقضات بين الفصول، والأرقام والوحدات، والملخص مقابل النتائج.", scope_en: "Cross-chapter contradictions, numbers/units, and abstract vs. results." }),
+  Object.freeze({ id: "citations", order: 6, title_ar: "التوثيق والمراجع", title_en: "Citations & References", scope_ar: "توحيد أسلوب التوثيق، ومطابقة المتن لقائمة المراجع، والمراجع الناقصة أو الزائدة.", scope_en: "Unified citation style, in-text vs. bibliography reconciliation, missing/orphan entries." }),
+  Object.freeze({ id: "headings_indexes", order: 7, title_ar: "العناوين والفهارس", title_en: "Headings & Indexes", scope_ar: "تسلسل العناوين، والترقيم، وفهرس المحتويات والأشكال والجداول والخرائط.", scope_en: "Heading hierarchy, numbering, and TOC / lists of figures, tables & maps." }),
+  Object.freeze({ id: "tables", order: 8, title_ar: "الجداول", title_en: "Tables", scope_ar: "العناوين، والترقيم، والاتجاه RTL/LTR، وتكرار صف العناوين، وتناسق الأعمدة.", scope_en: "Captions, numbering, RTL/LTR direction, repeating header rows, column consistency." }),
+  Object.freeze({ id: "maps_figures", order: 9, title_ar: "الخرائط والأشكال", title_en: "Maps & Figures", scope_ar: "عنوان الشكل، والمصدر، ومفتاح الخريطة، والإشارة في المتن، وعدم تغطية الصور للنص.", scope_en: "Figure captions, sources, legends, text cross-references, and inline/non-overlapping images." }),
+  Object.freeze({ id: "diacritization", order: 10, title_ar: "التشكيل", title_en: "Diacritization", scope_ar: "حسب المستوى المختار (أو «بدون»).", scope_en: "According to the selected level (or none)." }),
+]);
+
+export const REVIEWER_THREE_FILE_PIPELINE = Object.freeze({
+  schema_version: "1.0",
+  original_never_modified: true,
+  stages: Object.freeze([
+    Object.freeze({
+      file_number: 1,
+      id: "file_1_diagnostic",
+      docx_mode: "red-comments",
+      deliverable_profile: "color-by-category",
+      title_ar: "الملف 1: نسخة التشخيص الملونة بالتعليقات (على تنسيقك الأصلي دون لمس)",
+      title_en: "File 1: Diagnostic color-coded copy with comments (original layout untouched)",
+      mutates_text: false,
+      mutates_layout: false,
+      has_colors: true,
+      has_legend_page: true,
+      has_comments: true,
+      comment_format_ar: "الأصل ← المقترح + السبب",
+      comment_format_en: "Original -> Suggestion + Reason",
+    }),
+    Object.freeze({
+      file_number: 2,
+      id: "file_2_applied_formatted_comments",
+      docx_mode: "applied-formatted-comments",
+      optional_alt_mode: "track-and-comments",
+      deliverable_profile: "applied-formatted-comments",
+      title_ar: "الملف 2: نسخة معدَّلة ومنسَّقة بالكامل مع تعليقات «كان ← أصبح» (بدون ألوان في المتن؛ مع خيار تتبع التغييرات)",
+      title_en: "File 2: Applied & academically formatted copy with 'Was -> Now' margin comments (no inline colors; optional Track Changes)",
+      mutates_text: true,
+      mutates_layout: true,
+      has_colors: false,
+      has_legend_page: false,
+      has_comments: true,
+      comment_format_ar: "كان كذا ← أصبح كذا + السبب",
+      comment_format_en: "Was -> Now + Reason",
+    }),
+    Object.freeze({
+      file_number: 3,
+      id: "file_3_clean_final",
+      docx_mode: "clean-revised-copy",
+      deliverable_profile: "clean-revised-copy",
+      title_ar: "الملف 3: النسخة النهائية النظيفة والمنسَّقة بالكامل (بدون ألوان وبدون تعليقات)",
+      title_en: "File 3: Final clean academically formatted copy (no colors, no comments)",
+      mutates_text: true,
+      mutates_layout: true,
+      has_colors: false,
+      has_legend_page: false,
+      has_comments: false,
+    }),
+  ]),
+  office_compatibility_matrix: Object.freeze([
+    "Word 2016",
+    "Word 2019 / 2021",
+    "Microsoft 365",
+    "LibreOffice Writer (latest stable)",
+  ]),
+});
+
+export function auditReviewerChecklistCompleteness(itemResults = []) {
+  const byId = new Map();
+  for (const row of Array.isArray(itemResults) ? itemResults : []) {
+    if (row && typeof row.id === "string") byId.set(row.id, row);
+  }
+  const missing = [];
+  const invalid = [];
+  const report = REVIEWER_MANDATORY_CHECKLIST.map(item => {
+    const rec = byId.get(item.id);
+    if (!rec) {
+      missing.push(item.id);
+      return { id: item.id, order: item.order, status: "MISSING", ok: false };
+    }
+    const status = String(rec.status || "");
+    if (!["EXECUTED_PASS", "NOT_APPLICABLE", "SKIPPED_BY_USER"].includes(status)) {
+      invalid.push({ id: item.id, reason: `Invalid status '${status}'` });
+      return { id: item.id, order: item.order, status, ok: false };
+    }
+    if ((status === "NOT_APPLICABLE" || status === "SKIPPED_BY_USER") && !String(rec.reason || rec.decision_id || "").trim()) {
+      invalid.push({ id: item.id, reason: `${status} requires explicit reason` });
+      return { id: item.id, order: item.order, status, ok: false };
+    }
+    return { id: item.id, order: item.order, status, reason: rec.reason ?? null, findings_count: Number(rec.findings_count ?? 0), ok: true };
+  });
+  const ok = missing.length === 0 && invalid.length === 0;
+  return {
+    schema_version: "1.0",
+    total_items: REVIEWER_MANDATORY_CHECKLIST.length,
+    complete: ok,
+    can_declare_complete: ok,
+    status: ok ? "ALL_10_REVIEWER_ITEMS_ACCOUNTED" : "INCOMPLETE_REVIEWER_CHECKLIST",
+    missing_items: missing,
+    invalid_items: invalid,
+    items: report,
+  };
+}
+
+export function buildCitationStyleExamples(references = [], locale = "ar") {
+  const isAr = String(locale || "ar").toLowerCase().startsWith("ar");
+  const validRef = Array.isArray(references)
+    ? references.find(r => r && (r.author || r.authors) && r.title)
+    : null;
+  const fromManuscript = Boolean(validRef);
+  const author = validRef
+    ? String(Array.isArray(validRef.authors) ? validRef.authors[0] : (validRef.author || validRef.authors))
+    : (isAr ? "الأحمد، محمد" : "Al-Ahmad, M.");
+  const surname = author.split(/[،,]/u)[0].trim() || author;
+  const year = validRef?.year ? String(validRef.year) : "2023";
+  const title = validRef?.title
+    ? String(validRef.title)
+    : (isAr ? "تحليل التغير المكاني للغطاء الأرضي في الأراضي الجافة" : "Spatial analysis of land-cover change in arid regions");
+  const venue = validRef?.venue || validRef?.journal || (isAr ? "المجلة الجغرافية العربية" : "Arab Journal of Geography");
+  const volIssue = validRef?.volume ? `${validRef.volume}${validRef.issue ? `(${validRef.issue})` : ""}` : "14(2)";
+  const pages = validRef?.pages || "45–68";
+
+  return {
+    from_researcher_manuscript: fromManuscript,
+    source_note: fromManuscript
+      ? (isAr ? "الأمثلة التالية مبنية مباشرة من مراجع بحثك:" : "Examples below are generated directly from your manuscript's references:")
+      : (isAr ? "أمثلة توضيحية لعدم وجود قائمة مراجع مقروءة بعد:" : "Illustrative examples (no parsed reference list supplied yet):"),
+    styles: [
+      {
+        id: "APA7",
+        label: "APA (7th ed.)",
+        in_text: `(${surname}، ${year})`,
+        bibliography: `${author} (${year}). ${title}. ${venue}، ${volIssue}، ${pages}.`,
+      },
+      {
+        id: "Harvard",
+        label: "Harvard",
+        in_text: `(${surname} ${year})`,
+        bibliography: `${author} (${year}) '${title}', ${venue}, ${volIssue}, pp. ${pages}.`,
+      },
+      {
+        id: "Chicago",
+        label: "Chicago (Author-Date)",
+        in_text: `(${surname} ${year}, ${pages.split(/[–-]/)[0]})`,
+        bibliography: `${author}. ${year}. "${title}." ${venue} ${volIssue}: ${pages}.`,
+      },
+      {
+        id: "MLA",
+        label: "MLA (9th ed.)",
+        in_text: `(${surname} ${pages.split(/[–-]/)[0]})`,
+        bibliography: `${author}. "${title}." ${venue}, vol. ${volIssue}, ${year}, pp. ${pages}.`,
+      },
+      {
+        id: "Arabic_Standard",
+        label: isAr ? "الأسلوب العربي الأكاديمي الشائع" : "Arabic Academic Standard",
+        in_text: `(${surname}، ${year}، ص ${pages.split(/[–-]/)[0]})`,
+        bibliography: `${author} (${year}): ${title}، ${venue}، العدد ${volIssue}، ص ص ${pages}.`,
+      },
+    ],
+  };
+}
+
+/**
+ * Build the sequential (1-question-at-a-time) Reviewer wizard, asking ONLY questions that genuinely
+ * need a researcher decision and skipping any question already answered in prompt/context.
+ */
+export function buildReviewerQuestionWizard({
+  locale = "ar",
+  hasArabicText = true,
+  detectedCitationStyles = [],
+  dominantCitationStyle = null,
+  wantsCitationStyleChoice = false,
+  manuscriptReferences = [],
+  hasInstitutionalTemplate = false,
+  pageNumberingClear = true,
+  stage = "before_file_1",
+  answered = {},
+} = {}) {
+  const isAr = String(locale || "ar").toLowerCase().startsWith("ar");
+  const ans = answered && typeof answered === "object" ? answered : {};
+  const questions = [];
+
+  if (hasArabicText && ans.diacritization_level === undefined) {
+    questions.push({
+      id: "diacritization_level",
+      order: questions.length + 1,
+      required_stage: "before_file_1",
+      question: isAr ? "تحب نشكّل النص العربي؟" : "Would you like Arabic diacritization?",
+      recommended: "D0",
+      options: [
+        { id: "D0", label: isAr ? "بدون تشكيل (مقترح)" : "None (Recommended)" },
+        { id: "D1", label: isAr ? "تشكيل الحروف الملتبسة فقط" : "Ambiguous words only (D1)" },
+        { id: "D2", label: isAr ? "تشكيل متوازن" : "Balanced diacritization (D2)" },
+        { id: "D4", label: isAr ? "تشكيل كامل" : "Full diacritization (D4)" },
+        { id: "D5", label: isAr ? "أواخر الكلمات فقط" : "Case endings only (D5)" },
+      ],
+    });
+  }
+
+  const mixedStyles = Array.isArray(detectedCitationStyles) && detectedCitationStyles.length > 1;
+  if ((mixedStyles || wantsCitationStyleChoice) && ans.citation_style === undefined) {
+    const examples = buildCitationStyleExamples(manuscriptReferences, locale);
+    const promptText = dominantCitationStyle && !wantsCitationStyleChoice
+      ? (isAr
+        ? `لقيت إنك ماشي غالبًا على أسلوب ${dominantCitationStyle} مع وجود أساليب أخرى (${detectedCitationStyles.join("، ")})؛ أوحّد البحث كله على ${dominantCitationStyle} ولا تختار أسلوبًا آخر؟`
+        : `Your manuscript mostly uses ${dominantCitationStyle} alongside (${detectedCitationStyles.join(", ")}); unify everything to ${dominantCitationStyle} or pick another style?`)
+      : (isAr
+        ? "اختر أسلوب التوثيق المعتمد (كل نوع معروض بمثال في المتن ومثال في قائمة المراجع):"
+        : "Choose the target citation style (each shown with an in-text and bibliography example):");
+    questions.push({
+      id: "citation_style",
+      order: questions.length + 1,
+      required_stage: "before_file_1",
+      question: promptText,
+      recommended: dominantCitationStyle || "APA7",
+      dominant_detected: dominantCitationStyle,
+      examples,
+      options: examples.styles.map(s => ({
+        id: s.id,
+        label: `${s.label} — ${isAr ? "المتن" : "In-text"}: ${s.in_text} | ${isAr ? "المراجع" : "Ref"}: ${s.bibliography}`,
+      })),
+    });
+  }
+
+  if (ans.exclusions === undefined) {
+    questions.push({
+      id: "exclusions",
+      order: questions.length + 1,
+      required_stage: "before_file_1",
+      question: isAr ? "في بند من بنود المراجعة العشرة عايز تستبعده؟" : "Would you like to exclude any of the 10 review items?",
+      recommended: "NONE_REVIEW_ALL",
+      options: [
+        { id: "NONE_REVIEW_ALL", label: isAr ? "لا، راجع كل حاجة (مقترح)" : "No, review all 10 items (Recommended)" },
+        ...REVIEWER_MANDATORY_CHECKLIST.map(it => ({ id: it.id, label: isAr ? `استبعاد: ${it.title_ar}` : `Exclude: ${it.title_en}` })),
+      ],
+    });
+  }
+
+  if ((stage === "before_file_2" || stage === "all") && !hasInstitutionalTemplate && ans.formatting_template === undefined) {
+    questions.push({
+      id: "formatting_template",
+      order: questions.length + 1,
+      required_stage: "before_file_2",
+      question: isAr
+        ? "عندك دليل تنسيق من الجامعة أو المجلة، ولا نستخدم التنسيق الأكاديمي الافتراضي (خط عربي تقليدي/أميري 14pt + Times New Roman 12pt + هوامش 2.5 سم + تباعد 1.15–1.5 + RTL/LTR لكل فقرة)؟"
+        : "Do you have a university/journal style guide, or should SIRAG use the default academic profile (Arabic 14pt / Times New Roman 12pt, 2.5 cm margins, per-paragraph RTL/LTR)?",
+      recommended: "ACADEMIC_DEFAULT",
+      options: [
+        { id: "ACADEMIC_DEFAULT", label: isAr ? "استخدم التنسيق الأكاديمي الافتراضي (مقترح)" : "Use academic default profile (Recommended)" },
+        { id: "UPLOAD_INSTITUTIONAL_GUIDE", label: isAr ? "عندي دليل تنسيق من الجامعة أو المجلة" : "I have an institutional/journal guide" },
+      ],
+    });
+  }
+
+  if ((stage === "before_file_2" || stage === "all") && !pageNumberingClear && !hasInstitutionalTemplate && ans.page_numbering === undefined) {
+    questions.push({
+      id: "page_numbering",
+      order: questions.length + 1,
+      required_stage: "before_file_2",
+      question: isAr ? "كيف تفضّل ترقيم الصفحات؟" : "How should page numbering be configured?",
+      recommended: "PRELIM_ABJAD_MAIN_DECIMAL",
+      options: [
+        { id: "PRELIM_ABJAD_MAIN_DECIMAL", label: isAr ? "المقدمات بالحروف (أ، ب، ج) أو الرومانية والمتن بالأرقام (مقترح)" : "Preliminaries in Arabic abjad/Roman, main matter in decimal (Recommended)" },
+        { id: "CONTINUOUS_DECIMAL", label: isAr ? "أرقام عادية متصلة من البداية" : "Continuous decimal from page 1" },
+      ],
+    });
+  }
+
+  if ((stage === "before_file_2" || stage === "all") && ans.file2_revision_style === undefined) {
+    questions.push({
+      id: "file2_revision_style",
+      order: questions.length + 1,
+      required_stage: "before_file_2",
+      question: isAr ? "في الملف الثاني المنسَّق والمعدَّل، كيف تفضّل عرض التعديلات؟" : "For File 2 (applied & formatted), how should changes be presented?",
+      recommended: "applied-formatted-comments",
+      options: [
+        { id: "applied-formatted-comments", label: isAr ? "تعديلات منفّذة ومنسّقة بدون ألوان + تعليقات جانبية «كان ← أصبح» (مقترح)" : "Applied & formatted with no inline colors + 'Was -> Now' comments (Recommended)" },
+        { id: "track-and-comments", label: isAr ? "نسخة تفاعلية بتتبّع التغييرات في Word (قبول/رفض كل تعديل) + تعليقات" : "Interactive Word Track Changes (Accept/Reject) + comments" },
+      ],
+    });
+  }
+
+  return {
+    schema_version: "1.0",
+    presentation_policy: "SEQUENTIAL_ONE_QUESTION_AT_A_TIME",
+    stage,
+    total_pending: questions.length,
+    next_question: questions[0] || null,
+    questions,
+  };
+}
+
+export function renderSkillMenu({ locale = "ar" } = {}) {
+  const isAr = String(locale || "ar").toLowerCase().startsWith("ar");
+  const groups = SKILL_MENU_GROUPS.map((g, idx) => ({
+    number: idx + 1,
+    id: g.id,
+    title: isAr ? g.title_ar : g.title_en,
+    examples: isAr ? g.examples_ar : g.examples_en,
+    shortcuts: g.shortcuts.map(sid => {
+      const sc = DIRECT_SKILL_SHORTCUTS_REGISTRY[sid];
+      return {
+        id: sc.id,
+        command_ar: sc.command_ar,
+        command_en: sc.command_en,
+        summary: isAr ? sc.summary_ar : sc.summary_en,
+        uses_three_file_pipeline: sc.uses_three_file_pipeline,
+        research_board: sc.research_board,
+      };
+    }),
+    skills: [...g.skills],
+  }));
+
+  const lines = [
+    isAr ? "## قائمة مهارات سِراج (6 مجموعات — اختر مهارة لتنفيذها مع هيئتها البحثية)" : "## SIRAG Skill Directory (6 Groups — Pick a Single Skill With Its Research Board)",
+    ...groups.map(g => {
+      const scLines = g.shortcuts.map(s => `  - \`${s.command_ar}\` · \`${s.command_en}\` ← ${s.summary}`);
+      return `${g.number}. **${g.title}** (${g.examples})\n${scLines.join("\n")}`;
+    }),
+  ];
+
+  return {
+    schema_version: "1.0",
+    persona: "skill",
+    locale: isAr ? "ar" : "en",
+    groups,
+    text_menu: lines.join("\n"),
+  };
+}
+
 function buildRegistryAliasTable() {
   const rows = [];
+  // 1. Direct skill shortcuts (evaluated cleanly alongside mode aliases, sorted longest-first)
+  for (const [shortcutId, sc] of Object.entries(DIRECT_SKILL_SHORTCUTS_REGISTRY)) {
+    const allAliases = [...(sc.aliases_ar || []), ...(sc.aliases_en || [])];
+    for (const alias of allAliases) {
+      const normalized = normText(alias);
+      if (!normalized) continue;
+      rows.push({ kind: "EXPLICIT_SKILL", shortcutId, modeId: "quick", personaId: "skill", alias, normalized });
+      if (/^sirag\s+/i.test(normalized) || /^سراج\s+/u.test(normalized)) {
+        rows.push({ kind: "EXPLICIT_SKILL", shortcutId, modeId: "quick", personaId: "skill", alias: `/${alias}`, normalized: `/${normalized}` });
+      }
+    }
+  }
+  // 2. Canonical persona & legacy interaction mode aliases
   for (const [modeId, spec] of Object.entries(INTERACTION_MODES_REGISTRY)) {
     const allAliases = [...(spec.aliases_ar || []), ...(spec.aliases_en || [])];
     for (const alias of allAliases) {
       const normalized = normText(alias);
       if (!normalized) continue;
-      rows.push({ modeId, alias, normalized });
-      if (/^sirag\s+/i.test(normalized)) rows.push({ modeId, alias: `/${alias}`, normalized: `/${normalized}` });
-      if (/^سراج\s+/u.test(normalized)) rows.push({ modeId, alias: `/${alias}`, normalized: `/${normalized}` });
+      rows.push({ kind: "EXPLICIT_MODE", shortcutId: null, modeId, personaId: spec.persona_id || modeId, alias, normalized });
+      if (/^sirag\s+/i.test(normalized) || /^سراج\s+/u.test(normalized)) {
+        rows.push({ kind: "EXPLICIT_MODE", shortcutId: null, modeId, personaId: spec.persona_id || modeId, alias: `/${alias}`, normalized: `/${normalized}` });
+      }
     }
   }
   rows.sort((a, b) => b.normalized.length - a.normalized.length);
@@ -514,14 +1275,19 @@ export function detectInvocationCommand(prompt, options = {}) {
 
     if (isMenuCommandShape && activeModes) {
       const selected = activeModes.find(m => Number(m?.number) === num);
-      if (selected && Object.hasOwn(INTERACTION_MODES_REGISTRY, selected.id)) {
+      if (selected && (Object.hasOwn(INTERACTION_MODES_REGISTRY, selected.id) || Object.hasOwn(CANONICAL_PERSONAS_REGISTRY, selected.id))) {
+        const personaEntry = CANONICAL_PERSONAS_REGISTRY[selected.id] || null;
+        const resolvedMode = personaEntry ? personaEntry.engine_mode : selected.id;
+        const resolvedPersona = personaEntry ? personaEntry.id : (INTERACTION_MODES_REGISTRY[resolvedMode]?.persona_id || resolvedMode);
         const tokenStr = String(num);
         const tokenIdx = norm.indexOf(tokenStr);
         const tokenEnd = tokenIdx >= 0 ? tokenIdx + tokenStr.length : norm.length;
         const rawAfter = tokenEnd < map.length ? raw.slice(map[tokenEnd]).replace(/^[\s.)\-:：،,]+/u, "").trim() : "";
         return {
           kind: "EXPLICIT_MODE",
-          mode: selected.id,
+          mode: resolvedMode,
+          persona: resolvedPersona,
+          research_board: CANONICAL_PERSONAS_REGISTRY[resolvedPersona]?.research_board || null,
           matched_alias: hasRemainder ? raw.slice(0, map[tokenEnd] ?? raw.length).trim() : raw,
           remainder: hasRemainder ? rawAfter : "",
           selected_via: "LAUNCHER_MENU_NUMBER",
@@ -550,11 +1316,45 @@ export function detectInvocationCommand(prompt, options = {}) {
     };
   }
 
-  if (/^(?:يا\s+|شغل\s+|افتح\s+|فعل\s+|تفعيل\s+)?(?:سراج|sirag|\/sirag)(?:\s*[؟?!.:،]*)?$/iu.test(norm)) {
+  if (/^(?:يا\s+|شغل\s+|افتح\s+|فعل\s+|تفعيل\s+)?(?:\/?سراج|\/?sirag)(?:\s*[؟?!.:،]*)?$/iu.test(norm)) {
     return { kind: "LAUNCHER_MENU", mode: null, matched_alias: raw, remainder: "", guard_triggered: null };
   }
 
   const isComparison = COMPARISON_CONTEXT_RX.test(norm);
+
+  const buildMatchResult = (row, rawMatched, rawRemainder) => {
+    if (row.kind === "EXPLICIT_SKILL") {
+      const sc = DIRECT_SKILL_SHORTCUTS_REGISTRY[row.shortcutId];
+      return {
+        kind: "EXPLICIT_SKILL",
+        mode: "quick",
+        persona: "skill",
+        skill_shortcut: sc.id,
+        route_mode: sc.route_mode,
+        skills: [...sc.skills],
+        uses_three_file_pipeline: sc.uses_three_file_pipeline,
+        ...(sc.integration_id ? { integration_id: sc.integration_id } : {}),
+        ...(sc.workflow_steps ? { workflow_steps: sc.workflow_steps } : {}),
+        research_board: sc.research_board,
+        matched_alias: rawMatched || row.alias,
+        remainder: rawRemainder,
+        guard_triggered: null,
+      };
+    }
+    const personaId = row.personaId;
+    const pSpec = CANONICAL_PERSONAS_REGISTRY[personaId] || null;
+    const isNeutralMentorWriter = personaId === "mentor_writer" && /(?:معلم\s+وكاتب|المعلم\s+والكاتب|mentor)/iu.test(row.normalized);
+    return {
+      kind: "EXPLICIT_MODE",
+      mode: row.modeId,
+      persona: personaId,
+      ...(isNeutralMentorWriter ? { opening_question_required: true, opening_question_ar: pSpec.opening_question_ar, opening_question_en: pSpec.opening_question_en } : {}),
+      research_board: pSpec?.research_board || null,
+      matched_alias: rawMatched || row.alias,
+      remainder: rawRemainder,
+      guard_triggered: null,
+    };
+  };
 
   for (const row of REGISTRY_ALIAS_TABLE) {
     if (norm.startsWith(row.normalized)) {
@@ -567,13 +1367,7 @@ export function detectInvocationCommand(prompt, options = {}) {
       const rawEnd = endNormIdx < map.length ? map[endNormIdx] : raw.length;
       const rawMatched = raw.slice(0, rawEnd).trim();
       const rawRemainder = raw.slice(rawEnd).replace(/^[\s:：،,\-–—]+/u, "").trim();
-      return {
-        kind: "EXPLICIT_MODE",
-        mode: row.modeId,
-        matched_alias: rawMatched || row.alias,
-        remainder: rawRemainder,
-        guard_triggered: null,
-      };
+      return buildMatchResult(row, rawMatched, rawRemainder);
     }
   }
 
@@ -603,13 +1397,7 @@ export function detectInvocationCommand(prompt, options = {}) {
           .replace(/\s+/g, " ")
           .replace(/^[\s:：،,\-–—]+/u, "")
           .trim();
-        return {
-          kind: "EXPLICIT_MODE",
-          mode: row.modeId,
-          matched_alias: rawMatched || row.alias,
-          remainder: cleanedRemainder || raw,
-          guard_triggered: null,
-        };
+        return buildMatchResult(row, rawMatched, cleanedRemainder || raw);
       }
     }
   }
@@ -659,17 +1447,19 @@ export function buildStrictIntakeProtocol({
         step: 3,
         id: "present_contextual_modes_in_user_language",
         mandatory: requiresModeSelection,
-        required_action: `Present the contextual 9-mode menu + Option 10 auto-select in the researcher's language (${lang}) ordered for ${hasAttachment ? "attached manuscript/files" : "new research/open request"} and wait for explicit mode choice.`,
+        required_action: `Present the 5-persona command launcher + direct skill shortcuts in the researcher's language (${lang}) ordered for ${hasAttachment ? "attached manuscript/files (Reviewer first)" : "new research/open request (Researcher first)"} with invisible Guided behavior (never show Guided as a mode option) and wait for explicit choice.`,
       },
       {
         step: 4,
         id: "enforce_mode_entry_gate",
         mandatory: true,
         required_action: explicitMode === "research"
-          ? "Enter Plan mode first, collaboratively agree on the outline/blueprint, and start research execution ONLY after explicit approval."
+          ? "Enter Researcher Plan stage first, collaboratively agree on the outline/blueprint, and start research execution ONLY after explicit approval."
           : explicitMode === "mix"
-            ? "Open the Mix interactive checklist so the researcher selects exact categories under Scope Lock and Conflict Guard."
-            : "After mode selection: Research ALWAYS runs Plan first until approval; Mix ALWAYS opens the checklist; never silently expand scope.",
+            ? "Run all 10 mandatory Reviewer checklist items, ask only needed sequential questions (1 at a time), and execute the 3-file pipeline (File 1 colored+comments on original layout -> File 2 applied+formatted+comments -> File 3 clean formatted)."
+            : explicitMode === "expert"
+              ? "Run Examiner read-only committee review, defense questions, and optional mock viva without modifying the manuscript."
+              : "Enforce the selected persona's entry gates and Research Board separation; never silently expand scope.",
       },
     ],
     mode_selection_required: requiresModeSelection,
@@ -779,16 +1569,21 @@ export function autoSelectModeForResearcher({
   }
 
   const entry = INTERACTION_MODES_REGISTRY[selectedMode];
+  const resolvedPersonaId = entry.persona_id || selectedMode;
+  const resolvedPersona = CANONICAL_PERSONAS_REGISTRY[resolvedPersonaId] || null;
   const entryGate = selectedMode === "research"
     ? "PLAN_APPROVAL_REQUIRED_FIRST"
     : selectedMode === "mix"
-      ? "MIX_CHECKLIST_SELECTION_REQUIRED"
-      : "STANDARD_SCOPE_LOCK";
+      ? "REVIEWER_SEQUENTIAL_WIZARD_AND_3FILE_PIPELINE"
+      : selectedMode === "expert"
+        ? "EXAMINER_READ_ONLY_COMMITTEE"
+        : "STANDARD_SCOPE_LOCK";
 
   return {
-    schema_version: "1.0",
+    schema_version: "1.1",
     auto_selected: true,
     awaiting_user_description: false,
+    persona: resolvedPersonaId,
     selected_mode: selectedMode,
     canonical_name: entry.canonical_name,
     label: isAr ? entry.label_ar : entry.label_en,
@@ -797,6 +1592,7 @@ export function autoSelectModeForResearcher({
     dual_intent: dualIntent,
     ...(clarifyingQuestion ? { clarifying_question: clarifyingQuestion } : {}),
     mandatory_entry_gate: entryGate,
+    research_board: resolvedPersona?.research_board || null,
     activation_ledger: compileActivationLedger(selectedMode),
     human_writing_mandate: NATURAL_HUMAN_WRITING_MANDATE,
     clean_researcher_language_policy: CLEAN_RESEARCHER_LANGUAGE_POLICY,
@@ -805,8 +1601,9 @@ export function autoSelectModeForResearcher({
 }
 
 /**
- * Render the contextual 7-mode SIRAG Launcher Menu with an explicit 1-line summary under every mode
- * PLUS Option 8 ("Not sure? Let SIRAG choose for you") while keeping the canonical 7 modes intact.
+ * Render the v3.0 5-Persona SIRAG Command Launcher (Arabic & English `/سراج` / `/SIRAG` commands,
+ * 1-line summary per persona, invisible Guided intake behavior, and 10 direct skill shortcuts).
+ * Never displays `Guided` as a mode option.
  */
 export function renderModeLauncher({
   hasAttachment = false,
@@ -816,55 +1613,61 @@ export function renderModeLauncher({
   declaredCapabilities = null,
 } = {}) {
   const isAr = String(locale || "ar").toLowerCase().startsWith("ar");
-  const orderedIds = hasAttachment
-    ? ["mix", "quick", "expert", "guided", "plan", "delegated", "research", "tutor", "writing_coach"]
-    : ["research", "plan", "guided", "mix", "quick", "expert", "delegated", "tutor", "writing_coach"];
+  const orderedPersonaIds = hasAttachment
+    ? ["reviewer", "examiner", "mentor_writer", "skill", "researcher"]
+    : ["researcher", "reviewer", "examiner", "mentor_writer", "skill"];
 
-  const modes = orderedIds.map((id, idx) => {
-    const entry = INTERACTION_MODES_REGISTRY[id];
+  const personas = orderedPersonaIds.map((pid, idx) => {
+    const p = CANONICAL_PERSONAS_REGISTRY[pid];
+    const engineEntry = INTERACTION_MODES_REGISTRY[p.engine_mode];
     const contextNote =
-      hasAttachment && id === "research"
-        ? (isAr ? "لإنشاء عمل جديد من الصفر فقط (لديك ملف مرفق حاليًا)" : "For creating a brand-new work only (attachment detected)")
-        : (!hasAttachment && id === "research"
-          ? (isAr ? "مُوصى به لبدء بحث أو تقرير جديد متكامل — يبدأ إلزاميًا بوضع التخطيط (Plan) أولًا" : "Recommended for creating a new research paper or report — always starts with Plan mode first")
-          : null);
+      hasAttachment && pid === "researcher"
+        ? (isAr ? "لإنشاء بحث جديد من الصفر فقط (لديك ملف مرفق حاليًا)" : "For creating a brand-new work only (attachment detected)")
+        : (hasAttachment && pid === "reviewer"
+          ? (isAr ? "مُوصى به لملفك المرفق — يفحص 10 بنود إلزامية ويخرج 3 ملفات منسّقة مع حفظ أسلوبك" : "Recommended for your attached file — 10 mandatory checks & 3-file formatted pipeline preserving your voice")
+          : (!hasAttachment && pid === "researcher"
+            ? (isAr ? "مُوصى به لبدء بحث أو تقرير جديد — يبدأ ببناء الخطة أولًا حتى اعتمادها" : "Recommended for a new research paper/report — starts with Plan approval first")
+            : null));
     return {
       number: idx + 1,
-      id: entry.id,
-      canonical_name: entry.canonical_name,
-      label: isAr ? entry.label_ar : entry.label_en,
-      aliases: isAr ? [...entry.aliases_ar, ...entry.aliases_en.slice(0, 2)] : [...entry.aliases_en, ...entry.aliases_ar.slice(0, 2)],
-      summary: isAr ? entry.summary_ar : entry.summary_en,
+      id: p.id,
+      engine_mode: p.engine_mode,
+      canonical_name: p.label_en,
+      command_ar: p.command_ar,
+      command_en: p.command_en,
+      label: isAr ? p.label_ar : p.label_en,
+      aliases: isAr
+        ? [p.command_ar, p.command_en, ...engineEntry.aliases_ar.slice(0, 2)]
+        : [p.command_en, p.command_ar, ...engineEntry.aliases_en.slice(0, 2)],
+      summary: isAr ? p.summary_ar : p.summary_en,
+      edits_existing_file: p.edits_existing_file,
+      voice_policy: p.voice_policy,
+      research_board: p.research_board,
       recommended_first: idx === 0,
       context_note: contextNote,
     };
   });
 
-  const autoSelectOption = {
-    number: 10,
-    id: "auto_select",
-    kind: "HELPER_OPTION_NOT_CANONICAL_MODE",
-    label: isAr
-      ? "غير متأكد؟ دع سِراج يفهم طلبك ويختار لك الوضع الأنسب تلقائيًا"
-      : "Not sure? Let SIRAG understand your goal and pick the right mode automatically",
-    aliases: isAr
-      ? ["مش عارف أختار", "اختر لي", "اختار أنت", "دع سراج يختار", "Let SIRAG choose"]
-      : ["Let SIRAG choose", "Not sure", "Auto", "مش عارف أختار"],
-    summary: isAr
-      ? "اكتب لي بحرية ماذا تريد أن تفعل (أو سأعتمد على رسالتك وملفاتك المرفقة)، وسأحلل طلبك وأفعّل تلقائيًا أنسب وضع من الأوضاع التسعة مع توضيح سبب الاختيار."
-      : "Describe in your own words what you want to achieve (or I will analyze your message and files), and I will automatically activate the best-fit mode among the 9 modes and explain why.",
-  };
+  const skillShortcuts = Object.values(DIRECT_SKILL_SHORTCUTS_REGISTRY).map(sc => ({
+    id: sc.id,
+    group_id: sc.group_id,
+    command_ar: sc.command_ar,
+    command_en: sc.command_en,
+    summary: isAr ? sc.summary_ar : sc.summary_en,
+    uses_three_file_pipeline: sc.uses_three_file_pipeline,
+    research_board: sc.research_board,
+  }));
 
   const header = isAr
-    ? "## مرحبًا بك في سِرَاج (SIRAG) — اختر الوضع المناسب لبدء العمل"
-    : "## Welcome to SIRAG — Choose Your Working Mode";
+    ? "## مرحبًا بك في سِرَاج (SIRAG) — الأوضاع الخمسة وأوامر الاستدعاء"
+    : "## Welcome to SIRAG — 5 Clear Personas & Direct Commands";
   const subtitle = hasAttachment
     ? (isAr
-      ? "تم فحص الملف/المخطوطة المرفقة، ولذلك رُتّبت أوضاع المراجعة والتحرير أولًا (اختر بالرقم 1–10 أو بالاسم):"
-      : "An attached manuscript/file was inspected, so review and editing modes appear first (pick by number 1–10 or name):")
+      ? "تم فحص الملف المرفق؛ يمكنك اختيار أحد الأوضاع الخمسة (بالرقم 1–5 أو بالأمر) أو استدعاء مهارة مباشرة، أو اشرح هدفك وسأختار لك تلقائيًا:"
+      : "Your attached file was inspected; pick one of the 5 personas (1–5 or command), invoke a direct skill, or describe your goal and SIRAG will pick automatically:")
     : (isAr
-      ? "اختر الوضع المناسب بالرقم (1–10) أو اكتب `سراج` متبوعًا باسم الوضع لتفعيله بكامل إمكانياته:"
-      : "Pick a mode by number (1–10) or type `SIRAG <mode>` to activate its full capability set:");
+      ? "اختر وضعًا من الخمسة (1–5 أو بالأمر عربي/إنجليزي) أو استدعِ مهارة مباشرة، أو احكِ طلبك وسأختار لك تلقائيًا:"
+      : "Pick one of the 5 personas (1–5 or Arabic/English command), invoke a direct skill, or describe your goal for automatic selection:");
 
   const preamble = [];
   if (typeof understandingSummary === "string" && understandingSummary.trim()) {
@@ -875,47 +1678,71 @@ export function renderModeLauncher({
     if (list) preamble.push(isAr ? `**ما يمكنني تنفيذه فعليًا هنا:** ${list}` : `**What I can actually execute here:** ${list}`);
   }
 
+  const commandBlock = [
+    "```text",
+    isAr
+      ? "/سراج            /SIRAG             ← سِراج كامل: يفحص طلبك أو ملفك ويقترح الأنسب"
+      : "/SIRAG           /سراج              <- Full SIRAG: inspects your request/file and suggests the best fit",
+    isAr ? "─── الأوضاع الخمسة ───" : "─── 5 Personas ───",
+    "/سراج باحث       /SIRAG research    ← " + (isAr ? CANONICAL_PERSONAS_REGISTRY.researcher.summary_ar : CANONICAL_PERSONAS_REGISTRY.researcher.summary_en),
+    "/سراج مراجع      /SIRAG review      ← " + (isAr ? CANONICAL_PERSONAS_REGISTRY.reviewer.summary_ar : CANONICAL_PERSONAS_REGISTRY.reviewer.summary_en),
+    "/سراج محكم       /SIRAG examiner    ← " + (isAr ? CANONICAL_PERSONAS_REGISTRY.examiner.summary_ar : CANONICAL_PERSONAS_REGISTRY.examiner.summary_en),
+    "/سراج معلم       /SIRAG tutor       ← " + (isAr ? "أعلّمك المهارة خطوة بخطوة دون الكتابة بدالك" : "Teach you the skill step by step without writing for you"),
+    "/سراج كاتب       /SIRAG writer      ← " + (isAr ? "أساعدك تكتب حسب خطتك المعتمدة قسمًا بقسم" : "Co-draft section by section from your approved outline"),
+    "/سراج مهارة      /SIRAG skill       ← " + (isAr ? CANONICAL_PERSONAS_REGISTRY.skill.summary_ar : CANONICAL_PERSONAS_REGISTRY.skill.summary_en),
+    isAr ? "─── مهارات مباشرة (اختصارات مع هيئتها البحثية) ───" : "─── Direct Skill Shortcuts (With Research Board) ───",
+    ...skillShortcuts.map(sc => `${sc.command_ar.padEnd(16, " ")} ${sc.command_en.padEnd(18, " ")} ← ${sc.summary}`),
+    "```",
+  ];
+
   const lines = [
     header,
     ...preamble,
     subtitle,
-    ...modes.map(m => {
-      const aliasPreview = m.aliases.slice(0, 3).map(a => `\`${a}\``).join(" · ");
-      const note = m.context_note ? ` — *(${m.context_note})*` : "";
-      return `${m.number}. **${m.label}** (${aliasPreview})\n   - ${m.summary}${note}`;
+    ...personas.map(p => {
+      const note = p.context_note ? ` — *(${p.context_note})*` : "";
+      return `${p.number}. **${p.label}** (\`${p.command_ar}\` · \`${p.command_en}\`)\n   - ${p.summary}${note}`;
     }),
-    `${autoSelectOption.number}. **${autoSelectOption.label}** (${autoSelectOption.aliases.slice(0, 3).map(a => `\`${a}\``).join(" · ")})\n   - ${autoSelectOption.summary}`,
-    ...(hasGisData ? [isAr ? "- *تم رصد بيانات مكانية/GIS: ستُفعَّل فحوصات CRS والخرائط ضمن الوضع المختار.*" : "- *Geospatial data detected: CRS and cartographic gates will activate within your chosen mode.*"] : []),
+    "",
+    ...commandBlock,
+    ...(hasGisData ? [isAr ? "- *تم رصد بيانات مكانية/GIS: ستُفعَّل فحوصات CRS والخرائط ضمن الوضع المختار.*" : "- *Geospatial data detected: CRS and cartographic gates will activate within your chosen persona.*"] : []),
   ];
 
-  const mapping = Object.fromEntries(modes.map(m => [String(m.number), m.id]));
-  const menuId = `sirag-menu-v2-${hasAttachment ? "attached" : "open"}-${isAr ? "ar" : "en"}`;
+  const mapping = Object.fromEntries(personas.map(p => [String(p.number), p.id]));
+  const menuId = `sirag-menu-v3-${hasAttachment ? "attached" : "open"}-${isAr ? "ar" : "en"}`;
 
   return {
-    schema_version: "2.0",
+    schema_version: "3.0",
     menu_id: menuId,
-    launcher: "sirag_contextual_mode_launcher",
+    launcher: "sirag_five_persona_command_launcher",
+    guided_behavior: "INVISIBLE_DEFAULT",
     locale: isAr ? "ar" : String(locale || "en").toLowerCase().split("-")[0],
     context: { has_attachment: Boolean(hasAttachment), has_gis_data: Boolean(hasGisData) },
-    recommended_mode: modes[0].id,
+    recommended_persona: personas[0].id,
+    recommended_mode: personas[0].engine_mode,
     mapping,
-    helper_option: 10,
-    modes,
-    auto_select_option: autoSelectOption,
+    personas,
+    modes: personas,
+    skill_shortcuts: skillShortcuts,
+    skill_groups: SKILL_MENU_GROUPS,
     text_menu: lines.join("\n"),
   };
 }
 
 /**
- * Compile a Full-Activation Ledger for a selected mode.
+ * Compile a Full-Activation Ledger for a selected persona or internal engine mode.
  * Prevents partial/incomplete activation by explicitly enumerating every mandatory stage, role, and QA gate.
  */
 export function compileActivationLedger(modeId, options = {}) {
-  const key = String(modeId || "").toLowerCase();
+  const rawKey = String(modeId || "").toLowerCase();
+  const personaSpec = Object.hasOwn(CANONICAL_PERSONAS_REGISTRY, rawKey) ? CANONICAL_PERSONAS_REGISTRY[rawKey] : null;
+  const key = personaSpec ? personaSpec.engine_mode : rawKey;
   if (!Object.hasOwn(INTERACTION_MODES_REGISTRY, key)) {
     throw Error(`Unknown SIRAG interaction mode: ${modeId}`);
   }
   const spec = INTERACTION_MODES_REGISTRY[key];
+  const resolvedPersonaId = personaSpec ? personaSpec.id : (spec.persona_id || key);
+  const resolvedPersona = CANONICAL_PERSONAS_REGISTRY[resolvedPersonaId] || null;
   const optInSelections = options.opt_in_selections && typeof options.opt_in_selections === "object"
     ? { ...options.opt_in_selections }
     : {};
@@ -933,6 +1760,7 @@ export function compileActivationLedger(modeId, options = {}) {
 
   const ledgerCore = {
     mode_id: spec.id,
+    persona_id: resolvedPersonaId,
     canonical_name: spec.canonical_name,
     auto_chains: [...spec.auto_chains],
     always_on_capabilities: [...spec.always_on_capabilities],
@@ -947,12 +1775,18 @@ export function compileActivationLedger(modeId, options = {}) {
   const ledgerSha256 = createHash("sha256").update(JSON.stringify(ledgerCore)).digest("hex");
 
   return {
-    schema_version: "1.1",
+    schema_version: "1.2",
     ledger_sha256: ledgerSha256,
     mode_id: spec.id,
+    persona_id: resolvedPersonaId,
     canonical_name: spec.canonical_name,
     ...(taskId ? { task_id: taskId } : {}),
     ...(inputScopeHash ? { input_scope_hash: inputScopeHash } : {}),
+    research_board: resolvedPersona?.research_board || null,
+    ...(resolvedPersonaId === "reviewer" ? {
+      mandatory_checklist: REVIEWER_MANDATORY_CHECKLIST,
+      three_file_pipeline: REVIEWER_THREE_FILE_PIPELINE,
+    } : {}),
     auto_chains: [...spec.auto_chains],
     always_on_capabilities: [...spec.always_on_capabilities],
     opt_in_capabilities: [...spec.opt_in_capabilities],

@@ -6,7 +6,16 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { evaluateComputeTier, selectModulesForIntent, prepareContextPayload } from "../capability-discovery/select.mjs";
-import { autoSelectModeForResearcher, buildStrictIntakeProtocol, compileActivationLedger, detectInvocationCommand, renderModeLauncher } from "./skill-control-plane.mjs";
+import {
+  CANONICAL_PERSONAS_REGISTRY,
+  DIRECT_SKILL_SHORTCUTS_REGISTRY,
+  autoSelectModeForResearcher,
+  buildStrictIntakeProtocol,
+  compileActivationLedger,
+  detectInvocationCommand,
+  renderModeLauncher,
+  renderSkillMenu,
+} from "./skill-control-plane.mjs";
 
 const ROUTER_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 let cachedDomainReg = null;
@@ -309,12 +318,46 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
  if(invocation.kind==="EXPLICIT_MODE"){
   const map={research:"Research",plan:"Plan",mix:"Mix",quick:"Quick",guided:"Guided",expert:"Expert",delegated:"Delegated",tutor:"Tutor",writing_coach:"Writing Coach"};
   autonomy=map[invocation.mode]||"Guided";
+ } else if(invocation.kind==="EXPLICIT_SKILL"){
+  autonomy="Quick";
  } else if(!invocation.guard_triggered&&has(/(?:وضع\s+الميكس|الميكس|mix\s*mode|custom\s*mix|قائم[ةه]\s+اختيارات)/iu))autonomy="Mix";
  else if(!invocation.guard_triggered&&has(/(?:delegated|فوضني|باجتهادك|فوض)/iu))autonomy="Delegated";
  else if(!invocation.guard_triggered&&has(/(?:فقط|بس$|only\b|paragraph \d|الفقره|الهمزات)/iu))autonomy="Quick";
  else if(!invocation.guard_triggered&&has(/(?:expert\s*mode|وضع\s+الخبير)/iu))autonomy="Expert";
 
- // Bare "سراج" / "SIRAG" launcher invocation returns the contextual 7-mode menu + Option 8 auto-select
+ // Direct Skill Shortcut (`/سراج ترجمة`, `/SIRAG litreview`, `/سراج توثيق`, etc.)
+ if(invocation.kind==="EXPLICIT_SKILL"){
+  const sc=DIRECT_SKILL_SHORTCUTS_REGISTRY[invocation.skill_shortcut];
+  const scRoles=sc.id==="litreview"?["P","R"]:sc.id==="maps"||sc.id==="data"?["D","R"]:sc.id==="translate"?["P","R"]:["R"];
+  const intakeProtocol=buildStrictIntakeProtocol({locale:detectedLang,hasAttachment,invocationKind:"EXPLICIT_MODE",selectedMode:"quick"});
+  return {
+   primary_role:scRoles[0],
+   roles:scRoles,
+   persona:"skill",
+   skill_shortcut:sc.id,
+   research_board:sc.research_board,
+   uses_three_file_pipeline:sc.uses_three_file_pipeline,
+   ...(sc.integration_id?{integration_id:sc.integration_id}:{}),
+   ...(sc.workflow_steps?{workflow_steps:sc.workflow_steps}:{}),
+   mode:sc.route_mode,
+   subroute:{intent:`direct_skill_${sc.id}`,skill_shortcut:sc.id,uses_three_file_pipeline:sc.uses_three_file_pipeline,invocation_alias:invocation.matched_alias},
+   invocation,
+   intake_protocol:intakeProtocol,
+   deliverable_profile:sc.uses_three_file_pipeline?"color-by-category":"audit-report",
+   deliverable_spec:{profile:sc.uses_three_file_pipeline?"color-by-category":"audit-report",mode_kind:sc.uses_three_file_pipeline?"three_file_pipeline":"direct",compound_profiles:[sc.uses_three_file_pipeline?"color-by-category":"audit-report"]},
+   scope_granularity:detectScopeGranularity(raw,p),
+   operation_type:detectOperationType(raw,p,false,false),
+   gri_intent:sc.id==="maps"?"MAP_ONLY":sc.id==="data"?"LOCAL_INSPECTION":null,
+   gri_logical_roles:GRI_LOGICAL_ROLE_RULES.filter(([,rx])=>rx.test(raw)||rx.test(p)).map(([id])=>id),
+   autonomy:"Quick",
+   skills:[...sc.skills],
+   activation_ledger:compileActivationLedger("skill"),
+   max_clarifying_questions:1,
+   confidence:"rule_based_nl"
+  };
+ }
+
+ // Bare "سراج" / "/سراج" / "SIRAG" / "/SIRAG" launcher invocation returns the 5-persona command launcher
  if(invocation.kind==="LAUNCHER_MENU"){
   const launcher=renderModeLauncher({hasAttachment,locale:detectedLang});
   const ledger=compileActivationLedger("guided");
@@ -464,7 +507,14 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   subroute={intent:"standalone_research_blueprint",components:6,invocation_alias:invocation.matched_alias};
  } else if(invocation.kind==="EXPLICIT_MODE"&&invocation.mode==="mix"&&!invocation.remainder){
   roles=["R","P"];mode="scientific-review";
-  subroute={intent:"mix_checklist_intake",checklist_required:true,invocation_alias:invocation.matched_alias};
+  subroute={intent:"reviewer_full_3stage_intake",checklist_required:true,mandatory_checklist_items:10,three_file_pipeline:true,invocation_alias:invocation.matched_alias};
+ } else if(invocation.kind==="EXPLICIT_MODE"&&invocation.mode==="expert"){
+  roles=["E","R"];mode="scientific-review";
+  subroute={intent:"examiner_read_only_committee",write_policy:"read_only",mock_viva_optional:true,handoff_offer:"reviewer",invocation_alias:invocation.matched_alias};
+  extraSkills=["peer-review","research-defense"];
+ } else if(invocation.kind==="EXPLICIT_MODE"&&invocation.mode==="quick"&&invocation.persona==="skill"&&!invocation.remainder){
+  roles=["A"];mode="research-planning";
+  subroute={intent:"skill_directory_menu",skill_menu:renderSkillMenu({locale:detectedLang}),invocation_alias:invocation.matched_alias};
  } else if(invocation.kind==="EXPLICIT_MODE"&&invocation.mode==="tutor"){
   roles=["A","R"];mode="academic-editing";
   subroute={intent:"tutor_training_session",mastery_requires_transfer:true,invocation_alias:invocation.matched_alias};
@@ -627,9 +677,15 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
  const launcherMenu = (require_mode_choice === true && invocation.kind !== "EXPLICIT_MODE")
   ? renderModeLauncher({ hasAttachment, hasGisData, locale: detectedLang })
   : null;
+ const ledger=compileActivationLedger(String(autonomy||"Guided").toLowerCase().replace(/\s+/g,"_"));
+ const personaId=invocation.persona||ledger.persona_id||"researcher";
+ const personaSpec=CANONICAL_PERSONAS_REGISTRY[personaId]||null;
+ const examinerReadOnly=personaId==="examiner"&&invocation.kind==="EXPLICIT_MODE";
  return {
   primary_role:roles[0],
   roles,
+  persona:personaId,
+  ...(personaSpec?{research_board:personaSpec.research_board}:{}),
   mode,
   ...(subroute?{subroute}:{}),
   invocation,
@@ -646,10 +702,10 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
   ...(lazyMatch.packs.length?{matched_domain_packs:lazyMatch.packs,lazy_domain_loading:true}:{}),
   ...(lazyMatch.tracks.length?{matched_geoscience_tracks:lazyMatch.tracks}:{}),
   ...(execution?{execution}:{}),
-  ...((readOnly||proposalOnly)&&{write_policy:"read_only"}),
+  ...((readOnly||proposalOnly||examinerReadOnly)&&{write_policy:"read_only"}),
   autonomy,
   skills,
-  activation_ledger:compileActivationLedger(String(autonomy||"Guided").toLowerCase().replace(/\s+/g,"_")),
+  activation_ledger:ledger,
   max_clarifying_questions:2,
   confidence:"rule_based_nl"
  };
@@ -794,6 +850,10 @@ export function extractTaskContract(prompt, options = {}) {
     ...scope,
     intent: raw,
     mode: cls.mode,
+    ...(cls.persona ? { persona: cls.persona } : {}),
+    ...(cls.skill_shortcut ? { skill_shortcut: cls.skill_shortcut } : {}),
+    ...(cls.research_board ? { research_board: cls.research_board } : {}),
+    ...(cls.uses_three_file_pipeline !== undefined ? { uses_three_file_pipeline: cls.uses_three_file_pipeline } : {}),
     review_type: cls.subroute?.intent || cls.mode,
     deliverable_profile: cls.deliverable_profile,
     scope_granularity: cls.scope_granularity,

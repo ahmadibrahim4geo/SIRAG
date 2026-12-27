@@ -29,7 +29,7 @@
     "facts": {
       "name": "SIRAG",
       "version": "4.8.0",
-      "description": "Scientific Intelligence for Research and Analysis in Geography — bilingual academic writing, native Word hybrid Track Changes + RTL Comments review (track-and-comments) & round-trip decision-audit, mandatory anti-freelance intake gate, 9 interaction modes (including Tutor #8 & Writing Coach #9) with 1-line summaries + Option 10 auto-select, AWT v2.0 / H01–H08 natural human academic prose & Clean Researcher-Facing Language Layer, corpus-first Deep Search (WHY/HOW/WHAT 3-way scan & Socratic refinement), 128 searchable tracked methods, Unified 44-Tool Full-Parity Runtime across Plugin/Global Skill/Project Skill (MCP + sirag_cli.mjs), Hybrid 3-Tier Local Offline OCR (Waraqa + PaddleOCR-VL-1.8 + Tesseract), co-produced DOCX visual placeholders, Delivery Finalizer v2, ALKP, LRA, and SGME V2.0.",
+      "description": "Scientific Intelligence for Research and Analysis in Geography — 5 clear personas (Researcher, Reviewer, Examiner, Mentor & Writer, Skill) + 10 bilingual direct skill shortcuts (/سراج / /SIRAG) with invisible Guided behavior and full internal Research Board, flagship Reviewer 10-item mandatory checklist + sequential question wizard + 3-file non-destructive DOCX pipeline (File 1 colored+comments on original layout -> File 2 applied-formatted-comments / optional track-and-comments -> File 3 clean-revised-copy) with per-paragraph RTL/LTR bidi, AWT v2.0 natural human academic prose & researcher voice preservation, corpus-first Deep Search, 128 tracked methods, Unified 44-Tool Full-Parity Runtime (MCP + sirag_cli.mjs), Hybrid 3-Tier Local Offline OCR, ALKP, LRA, and SGME V2.0.",
       "quickstart_cmd": "python scripts/quality-check.py",
       "test_cmd": "node scripts/run_node_tests.mjs && python -m unittest discover -s tests -p \"test_*.py\"",
       "license": "MIT"
@@ -37,6 +37,7 @@
   },
   "audited_defensive_fixtures": [
     "benchmarks/fixtures/dia_b0_diagnostic.jsonl:51",
-    "benchmarks/fixtures/quality_max_sample_200.jsonl:90"
+    "benchmarks/fixtures/quality_max_sample_200.jsonl:90",
+    "integrations/literature-review-assistant/tests/deep_research.test.mjs:211"
   ]
 }

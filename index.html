@@ -866,9 +866,9 @@
     </div>
 
     <div class="helper-strip">
-      <span data-ar-html="<strong>أول مرة تستخدم سِراج؟</strong> لا تحتاج لحفظ أي أوامر — اكتب <code>سراج</code> فقط في الشات وسيشرح لك الأوضاع التسعة ويختار معك الأنسب." data-en-html="<strong>New to SIRAG?</strong> No commands to memorize — type <code>SIRAG</code> in chat and it will inspect your files and guide you through the 9 modes."><strong>أول مرة تستخدم سِراج؟</strong> لا تحتاج لحفظ أي أوامر — اكتب <code>سراج</code> فقط في الشات وسيشرح لك الأوضاع التسعة ويختار معك الأنسب.</span>
+      <span data-ar-html="<strong>أول مرة تستخدم سِراج؟</strong> لا تحتاج لحفظ أي أوامر — اكتب <code>/سراج</code> فقط في الشات وسيعرض لك الأوضاع الخمسة واختصارات المهارات العشرة ويختار معك الأنسب." data-en-html="<strong>New to SIRAG?</strong> No commands to memorize — type <code>/SIRAG</code> in chat to see the 5 personas and 10 direct skill shortcuts."><strong>أول مرة تستخدم سِراج؟</strong> لا تحتاج لحفظ أي أوامر — اكتب <code>/سراج</code> فقط في الشات وسيعرض لك الأوضاع الخمسة واختصارات المهارات العشرة ويختار معك الأنسب.</span>
       <div class="helper-links">
-        <button type="button" class="helper-link-btn" onclick="openUsageDrawer()" data-ar="عرض الأوضاع التسعة بالأمثلة ←" data-en="View 9 modes with examples →">عرض الأوضاع التسعة بالأمثلة ←</button>
+        <button type="button" class="helper-link-btn" onclick="openUsageDrawer()" data-ar="عرض الأوضاع الخمسة والاختصارات ←" data-en="View 5 personas &amp; shortcuts →">عرض الأوضاع الخمسة والاختصارات ←</button>
         <a href="guide.html" data-ar="افتح الدليل الكامل ←" data-en="Open full guide →">افتح الدليل الكامل ←</a>
       </div>
     </div>
@@ -935,15 +935,14 @@
           </div>
 
           <div>
-            <label for="wbDialogueMode" data-i18n="lblDialogueMode">وضع سِراج (Dialogue Mode)</label>
+            <label for="wbDialogueMode" data-i18n="lblDialogueMode">شخصية / وضع سِراج (Persona)</label>
             <select id="wbDialogueMode" onchange="buildPrompt()">
-              <option value="Guided" selected data-ar="Guided — حوار موجّه (الافتراضي: يفحص ويناقشك قبل التعديل)" data-en="Guided — Structured dialogue (Default: inspect &amp; discuss first)">Guided — حوار موجّه (الافتراضي: يفحص ويناقشك قبل التعديل)</option>
-              <option value="Research" data-ar="Research — وضع الباحث (تخطيط Plan ثم بحث وإنتاج ونقد ذاتي)" data-en="Research — Full scientific creation (Plan → Execute → Self-critique)">Research — وضع الباحث (تخطيط Plan ثم بحث وإنتاج ونقد ذاتي)</option>
-              <option value="Plan" data-ar="Plan — تخطيط مستقل (فهرس وجدوى وخرائط بدون كتابة)" data-en="Plan — Standalone 6-component research blueprint">Plan — تخطيط مستقل (فهرس وجدوى وخرائط بدون كتابة)</option>
-              <option value="Mix" data-ar="Mix — مُركَّب لملف جاهز (قائمة خيارات بترتيب 6 مراحل)" data-en="Mix — Scope-locked multi-stage editing checklist">Mix — مُركَّب لملف جاهز (قائمة خيارات بترتيب 6 مراحل)</option>
-              <option value="Quick" data-ar="Quick — تنفيذ سريع لمهمة واحدة واضحة بقفل نطاق" data-en="Quick — Direct scoped execution for one clear task">Quick — تنفيذ سريع لمهمة واحدة واضحة بقفل نطاق</option>
-              <option value="Expert" data-ar="Expert — تحكيم علمي ومنهجي صارم (Role E)" data-en="Expert — Strict referee &amp; thesis-defense rigor (Role E)">Expert — تحكيم علمي ومنهجي صارم (Role E)</option>
-              <option value="Delegated" data-ar="Delegated — تنفيذ مفوَّض ببوابات توقف أمان" data-en="Delegated — Bounded autonomous steps with safety gates">Delegated — تنفيذ مفوَّض ببوابات توقف أمان</option>
+              <option value="Mix" selected data-ar="سِراج المراجِع (/سراج مراجع) — مراجعة 10 بنود إلزامية + 3 ملفات منسّقة" data-en="SIRAG Reviewer (/SIRAG review) — 10 mandatory items + 3-file pipeline">سِراج المراجِع (/سراج مراجع) — مراجعة 10 بنود إلزامية + 3 ملفات منسّقة</option>
+              <option value="Research" data-ar="سِراج الباحث (/سراج باحث) — بحث كامل: خطة ← بيانات ← أدبيات ← كتابة" data-en="SIRAG Researcher (/SIRAG research) — Full creation (Plan → Data → LRA → Draft)">سِراج الباحث (/سراج باحث) — بحث كامل: خطة ← بيانات ← أدبيات ← كتابة</option>
+              <option value="Expert" data-ar="سِراج المحكّم (/سراج محكم) — تقييم وأسئلة مناقشة دون تعديل الملف" data-en="SIRAG Examiner (/SIRAG examiner) — Read-only review &amp; defense questions">سِراج المحكّم (/سراج محكم) — تقييم وأسئلة مناقشة دون تعديل الملف</option>
+              <option value="Tutor" data-ar="سِراج المعلّم والكاتب (/سراج معلم | /سراج كاتب) — تدريب أو كتابة تشاركية" data-en="SIRAG Mentor &amp; Writer (/SIRAG tutor | /SIRAG writer) — Coaching or co-drafting">سِراج المعلّم والكاتب (/سراج معلم | /سراج كاتب) — تدريب أو كتابة تشاركية</option>
+              <option value="Quick" data-ar="سِراج مهارة (/سراج مهارة) — مهمة فردية مباشرة (ترجمة، تشكيل، أدبيات...)" data-en="SIRAG Skill (/SIRAG skill) — Direct single skill with Research Board">سِراج مهارة (/سراج مهارة) — مهمة فردية مباشرة (ترجمة، تشكيل، أدبيات...)</option>
+              <option value="Guided" data-ar="استقبال تلقائي (/سراج) — يفحص ملفك ويقترح الأنسب (سلوك تلقائي)" data-en="Auto Intake (/SIRAG) — Inspects files &amp; suggests best persona">استقبال تلقائي (/سراج) — يفحص ملفك ويقترح الأنسب (سلوك تلقائي)</option>
             </select>
           </div>
 
@@ -1578,7 +1577,7 @@ node scripts/sirag_cli.mjs --list</code></pre>
         <summary>
           <span>
             <span class="setup-title" data-ar="مرجع الاستدعاء في الشات ومصفوفة التكافؤ الثلاثي (100% Parity)" data-en="Chat Invocation Reference &amp; 3-Way 100% Parity Matrix">مرجع الاستدعاء في الشات ومصفوفة التكافؤ الثلاثي (100% Parity)</span>
-            <span class="setup-description" data-ar="الفرق بين Plugin وSkill العام والمشروع، واختصارات الأوضاع التسعة" data-en="Plugin vs Global Skill vs Project Skill and all 9 mode shortcuts">الفرق بين Plugin وSkill العام والمشروع، واختصارات الأوضاع التسعة</span>
+            <span class="setup-description" data-ar="الفرق بين Plugin وSkill العام والمشروع، والأوضاع الخمسة واختصارات المهارات العشرة" data-en="Plugin vs Global Skill vs Project Skill, 5 personas &amp; 10 direct skill shortcuts">الفرق بين Plugin وSkill العام والمشروع، والأوضاع الخمسة واختصارات المهارات العشرة</span>
           </span>
           <span class="setup-toggle" aria-hidden="true"></span>
         </summary>
@@ -1588,35 +1587,35 @@ node scripts/sirag_cli.mjs --list</code></pre>
               <thead>
                 <tr>
                   <th data-ar="ما تكتبه في الشات" data-en="What You Type in Chat">ما تكتبه في الشات</th>
-                  <th data-ar="الوضع المفعّل" data-en="Activated Mode">الوضع المفعّل</th>
+                  <th data-ar="الوضع / المهارة المفعّلة" data-en="Activated Persona / Skill">الوضع / المهارة المفعّلة</th>
                   <th data-ar="ماذا يفعل سِراج؟" data-en="What SIRAG Does">ماذا يفعل سِراج؟</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><code>سراج</code> / <code>SIRAG</code></td>
-                  <td data-ar="القائمة الذكية (9 أوضاع + خيار 10)" data-en="Contextual 9-Mode Launcher + Option 10">القائمة الذكية (9 أوضاع + خيار 10)</td>
-                  <td data-ar="يفحص سياقك ويعرض الأوضاع الـ 9 (منها سِراج المُعلِّم 8 وسِراج الكاتب 9) بنبذة مختصرة، أو يختار لك الأنسب عبر الخيار (10)." data-en="Inspects context and shows the 9 modes (including Tutor #8 and Writing Coach #9) with 1-line summaries, or auto-picks via Option 10.">يفحص سياقك ويعرض الأوضاع الـ 9 (منها سِراج المُعلِّم 8 وسِراج الكاتب 9) بنبذة مختصرة، أو يختار لك الأنسب عبر الخيار (10).</td>
+                  <td><code>/سراج</code> / <code>/SIRAG</code></td>
+                  <td data-ar="دليل الأوضاع الخمسة + 10 اختصارات (سلوك Guided تلقائي)" data-en="5-Persona Command Directory + 10 Shortcuts (Invisible Guided)">دليل الأوضاع الخمسة + 10 اختصارات (سلوك Guided تلقائي)</td>
+                  <td data-ar="يفحص طلبك وملفاتك أولًا ويعرض الأوضاع الخمسة واختصارات المهارات العشرة بنبذة سطر واحد لكل أمر." data-en="Inspects your files/request first and lists all 5 personas and 10 direct skill shortcuts with 1-line summaries.">يفحص طلبك وملفاتك أولًا ويعرض الأوضاع الخمسة واختصارات المهارات العشرة بنبذة سطر واحد لكل أمر.</td>
                 </tr>
                 <tr>
-                  <td><code>سراج بحث: ...</code> / <code>SIRAG Author</code></td>
-                  <td data-ar="Research (بحث متكامل)" data-en="Research (Full Creation)">Research (بحث متكامل)</td>
-                  <td data-ar="يبدأ بوضع التخطيط (Plan) أولًا للاعتماد ثم ينفّذ البحث مع مراجعة تحكيمية منفصلة." data-en="Always starts in Plan for approval, then executes full production with separate critical examiner review.">يبدأ بوضع التخطيط (Plan) أولًا للاعتماد ثم ينفّذ البحث مع مراجعة تحكيمية منفصلة.</td>
+                  <td><code>/سراج باحث</code> / <code>/SIRAG research</code></td>
+                  <td data-ar="1. سِراج الباحث (يدمج Plan + Research + Delegated)" data-en="1. SIRAG Researcher (Plan + Research + Delegated)">1. سِراج الباحث (يدمج Plan + Research + Delegated)</td>
+                  <td data-ar="خطة ← بيانات محلية/أونلاين معتمدة ← أدبيات LRA ← تحليل ← كتابة بأسلوب بشري طبيعي ← تحكيم ذاتي ← تسليم (أو «خطة فقط»)." data-en="Plan -> local/approved online data -> LRA literature -> analysis -> natural human prose -> self-critique -> delivery (or plan-only).">خطة ← بيانات محلية/أونلاين معتمدة ← أدبيات LRA ← تحليل ← كتابة بأسلوب بشري طبيعي ← تحكيم ذاتي ← تسليم (أو «خطة فقط»).</td>
                 </tr>
                 <tr>
-                  <td><code>سراج خطة: ...</code> / <code>SIRAG Plan</code></td>
-                  <td data-ar="Plan (تخطيط مستقل)" data-en="Plan (Standalone Blueprint)">Plan (تخطيط مستقل)</td>
-                  <td data-ar="يبني خطة من 6 مكونات ومصفوفة جدوى وخرائط بدون كتابة المتن." data-en="Builds a 6-component blueprint, feasibility matrix, and visuals plan before drafting.">يبني خطة من 6 مكونات ومصفوفة جدوى وخرائط بدون كتابة المتن.</td>
+                  <td><code>/سراج مراجع</code> / <code>/SIRAG review</code></td>
+                  <td data-ar="2. سِراج المراجِع (10 بنود إلزامية + 3 ملفات منسّقة)" data-en="2. SIRAG Reviewer (10 Mandatory Items + 3-File Pipeline)">2. سِراج المراجِع (10 بنود إلزامية + 3 ملفات منسّقة)</td>
+                  <td data-ar="أسئلة متسلسلة + ملف 1 ملوّن بتعليقات على تنسيقك الأصلي ← ملف 2 معدَّل ومنسَّق (RTL/LTR لكل فقرة) بتعليقات «كان ← أصبح» ← ملف 3 نهائي نظيف، مع حفظ أسلوب الباحث 100%." data-en="Sequential wizard + File 1 colored+comments on original layout -> File 2 applied &amp; formatted (per-paragraph RTL/LTR) with Was->Now comments -> File 3 clean final copy, preserving author voice 100%.">أسئلة متسلسلة + ملف 1 ملوّن بتعليقات على تنسيقك الأصلي ← ملف 2 معدَّل ومنسَّق (RTL/LTR لكل فقرة) بتعليقات «كان ← أصبح» ← ملف 3 نهائي نظيف، مع حفظ أسلوب الباحث 100%.</td>
                 </tr>
                 <tr>
-                  <td><code>سراج ميكس: ...</code> / <code>SIRAG Mix</code></td>
-                  <td data-ar="Mix (تنقيح وتنسيق شامل)" data-en="Mix (Multi-Stage Checklist)">Mix (تنقيح وتنسيق شامل)</td>
-                  <td data-ar="يعرض قائمة تحكم بقفل نطاق وينفّذ المختار بترتيب 6 مراحل حتمي." data-en="Opens a scope-locked checklist and runs selected stages in deterministic 6-stage order.">يعرض قائمة تحكم بقفل نطاق وينفّذ المختار بترتيب 6 مراحل حتمي.</td>
+                  <td><code>/سراج محكم</code> / <code>/SIRAG examiner</code></td>
+                  <td data-ar="3. سِراج المحكّم (قراءة فقط — دون تعديل الملف)" data-en="3. SIRAG Examiner (Read-Only Committee)">3. سِراج المحكّم (قراءة فقط — دون تعديل الملف)</td>
+                  <td data-ar="تقرير تحكيم شامل وأسئلة مناقشة ومناقشة تجريبية اختيارية دون تعديل حرف في ملفك، مع عرض تحويل الملاحظات للمراجِع." data-en="Peer-review report, defense questions, and optional mock viva without modifying the file, plus handoff offer to Reviewer.">تقرير تحكيم شامل وأسئلة مناقشة ومناقشة تجريبية اختيارية دون تعديل حرف في ملفك، مع عرض تحويل الملاحظات للمراجِع.</td>
                 </tr>
                 <tr>
-                  <td><code>سراج سريع</code> · <code>موجّه</code> · <code>خبير</code> · <code>مفوّض</code></td>
-                  <td data-ar="Quick · Guided · Expert · Delegated" data-en="Quick · Guided · Expert · Delegated">Quick · Guided · Expert · Delegated</td>
-                  <td data-ar="مهمة سريعة مقيدة، حوار متدرج، تحكيم صارم (Role E)، أو تفويض ببوابات أمان." data-en="Fast narrow edit, two-way dialogue, strict Role E review, or safety-gated delegation.">مهمة سريعة مقيدة، حوار متدرج، تحكيم صارم (Role E)، أو تفويض ببوابات أمان.</td>
+                  <td><code>/سراج معلم</code> · <code>/سراج كاتب</code> · <code>/سراج مهارة</code></td>
+                  <td data-ar="4. المعلّم والكاتب · 5. مهارة (+ 10 اختصارات مباشرة)" data-en="4. Mentor &amp; Writer · 5. Skill (+ 10 Direct Shortcuts)">4. المعلّم والكاتب · 5. مهارة (+ 10 اختصارات مباشرة)</td>
+                  <td data-ar="تعلّم المهارة أو كتابة تشاركية من فهرسك، أو استدعاء مباشر مثل: /سراج ترجمة، /سراج أدبيات (LRA)، /سراج توثيق، /سراج تشكيل، /سراج خرائط مع هيئتها البحثية." data-en="Skill coaching or outline co-drafting, or direct shortcuts (/SIRAG translate, litreview LRA, citations, diacritize, maps) each with its full Research Board.">تعلّم المهارة أو كتابة تشاركية من فهرسك، أو استدعاء مباشر مثل: /سراج ترجمة، /سراج أدبيات (LRA)، /سراج توثيق، /سراج تشكيل، /سراج خرائط مع هيئتها البحثية.</td>
                 </tr>
               </tbody>
             </table>
@@ -2996,124 +2995,64 @@ if (v2FileInput) {
 
 const DRAWER_MODE_CARDS = [
   {
-    id: "dm-research",
-    badge: "1 · Research",
-    tAr: "وضع الباحث (سراج بحث) — إنشاء بحث أو دراسة متكاملة",
-    tEn: "Research Mode (SIRAG Research) — Full Scientific Creation",
-    dAr: "لإنشاء بحث علمي أو فصل رسالة أو تقرير مصادر بيانات من الصفر أو من ملفات خام. يدخل إلزاميًا في وضع التخطيط (Plan) أولًا حتى تعتمد الفهرس ومصفوفة البيانات والخرائط، ثم ينفّذ البحث العميق والإنتاج عبر Mix والنقد الذاتي عبر Role R+E.",
-    dEn: "Builds a complete paper, thesis chapter, or GIS study end-to-end. Enters Plan first until you approve the outline and data/visuals matrix, then runs corpus-first Deep Search, Mix core, and Role R+E self-critique.",
-    rAr: "Plan الإلزامي ← البحث العميق ← البيانات والخرائط ← Mix ← نقد Role R+E",
-    rEn: "Mandatory Plan → Deep Search → Data/Visuals → Mix → Role R+E",
-    pAr: "/sirag سراج بحث: أريد إعداد دراسة علمية متكاملة عن أثر التمدد العمراني على الأراضي الزراعية في دلتا النيل (2015–2025)، وملفاتي في مجلد data/. ابدأ بالخطة والفهرس لاعتمادها أولًا ثم نفّذ.",
-    pEn: "/sirag SIRAG Research: Build a complete study on urban sprawl over agricultural land in the Nile Delta (2015–2025) using my files in data/. Start in Plan for outline and data approval before drafting."
+    id: "dm-researcher",
+    badge: "1 · /سراج باحث",
+    tAr: "سِراج الباحث (/سراج باحث · /SIRAG research) — باحث كامل من الخطة للتسليم",
+    tEn: "SIRAG Researcher (/SIRAG research) — Full Scientific Creation",
+    dAr: "يدمج التخطيط والبحث والتنفيذ المنضبط: يبني معك الخطة أولًا (أو يقف عندها لو قلت «خطة فقط»)، يجلب البيانات المحلية أو المعتمدة بعد موافقتك، ينفّذ مسار الأدبيات LRA، يحلّل ويكتب بأسلوب بشري طبيعي، ثم يحكّم نفسه ويُسلّم ملفًا منسّقًا.",
+    dEn: "Combines Plan, Research, and bounded autonomy: builds the outline first (or stops after export for plan-only), uses local or approved online data, runs LRA literature synthesis, analyzes, drafts in natural human prose, self-critiques, and delivers.",
+    rAr: "الهيئة البحثية الكاملة: خطة ← بيانات ← أدبيات LRA ← تحليل ← كتابة ← تحكيم ذاتي ← تسليم",
+    rEn: "Full Research Board: Plan → Data → LRA → Analysis → Draft → Self-Critique → Delivery",
+    pAr: "/سراج باحث: أريد إعداد دراسة علمية متكاملة عن أثر التمدد العمراني على الأراضي الزراعية في دلتا النيل (2015–2025)، وملفاتي في مجلد data/. ابدأ بالخطة لاعتمادها أولًا ثم نفّذ.",
+    pEn: "/SIRAG research: Build a complete study on urban sprawl over agricultural land in the Nile Delta (2015–2025) using my files in data/. Start with the Plan for approval before drafting."
   },
   {
-    id: "dm-plan",
-    badge: "2 · Plan",
-    tAr: "وضع التخطيط المستقل (سراج خطة) — خطة بحثية قبل أي كتابة",
-    tEn: "Plan Mode (SIRAG Plan) — Standalone 6-Component Blueprint",
-    dAr: "يُعدّ خطة بحثية محكمة من 6 مكونات قبل البدء بأي كتابة أو تحليل: تحديد المشكلة والأسئلة، الفهرس وميزانية الصفحات، مصفوفة الجدوى، استراتيجية البيانات، وخطة الخرائط والأشكال.",
-    dEn: "Builds a standalone 6-component research blueprint before drafting: scope & questions, outline & page budget, feasibility matrix, corpus-first data strategy, and visuals plan.",
-    rAr: "المدير البحثي + خبير المناهج + مكتشف المصادر + الكارتوجرافي",
-    rEn: "Director + Methods Specialist + Source Discovery + Cartographer",
-    pAr: "/sirag سراج خطة: صمّم لي خطة بحثية كاملة وفهرسًا مقترحًا ومصفوفة (الأهداف ← البيانات ← المنهج ← الخرائط) لدراسة مخاطر السيول في حوض وادي عربة بدون كتابة متن البحث الآن.",
-    pEn: "/sirag SIRAG Plan: Design a standalone 6-component research blueprint, outline, and Objective-Data-Method-Visuals matrix for a flash-flood study in Wadi Araba without drafting yet."
+    id: "dm-reviewer",
+    badge: "2 · /سراج مراجع",
+    tAr: "سِراج المراجِع (/سراج مراجع · /SIRAG review) — فحص 10 بنود + 3 ملفات منسّقة",
+    tEn: "SIRAG Reviewer (/SIRAG review) — Flagship 10-Item Review & 3-File Pipeline",
+    dAr: "يفحص إلزاميًا 10 بنود (اللغة، الحشو، التحوّط، المنهج، الأرقام، التوثيق، الفهارس، الجداول، الخرائط، التشكيل) بأسئلة متسلسلة، ويُخرج 3 ملفات: (1) ملوّن بتعليقات على تنسيقك الأصلي، (2) معدَّل ومنسَّق (RTL/LTR لكل فقرة) بتعليقات «كان ← أصبح»، (3) نهائي نظيف، مع حفظ أسلوب الباحث 100%.",
+    dEn: "Runs all 10 mandatory items with sequential questions and outputs 3 non-destructive copies preserving author voice 100%: File 1 colored+comments on original layout -> File 2 applied & formatted (per-paragraph RTL/LTR) with 'Was -> Now' comments -> File 3 clean final.",
+    rAr: "10 بنود إلزامية ← أسئلة متسلسلة ← ملف 1 تشخيصي ← ملف 2 معدَّل ومنسَّق ← ملف 3 نهائي",
+    rEn: "10 Mandatory Items → Sequential Wizard → File 1 → File 2 Formatted → File 3 Clean",
+    pAr: "/سراج مراجع: راجع الملف (paper.docx) مراجعة شاملة، اعرض الأسئلة المطلوبة واحدًا تلو الآخر، وابدأ بالملف 1 الملون بالتعليقات مع الحفاظ على أسلوبي.",
+    pEn: "/SIRAG review: Review paper.docx across all 10 mandatory items, ask sequential questions one at a time, and start with File 1 colored+comments preserving my voice."
   },
   {
-    id: "dm-mix",
-    badge: "3 · Mix",
-    tAr: "الوضع المُركَّب (سراج ميكس) — مراجعة وتنقيح وتنسيق شامل لملف جاهز",
-    tEn: "Mix Mode (SIRAG Mix) — Scope-Locked Multi-Stage Checklist",
-    dAr: "لمسودة أو فصل جاهز عند الجمع بين أكثر من عملية. يفتح قائمة تحكم لتختار ما تريده فقط ثم ينفّذ بترتيب 6 مراحل حتمي: حماية السياق ← التحوّط العلمي ← ACR++ ← التدقيق اللغوي والترجمة ← التشكيل الاختياري ← تنسيق DOCX.",
-    dEn: "For an existing draft combining multiple editorial stages. Opens a Scope-Locked checklist first, then runs selected stages in deterministic 6-stage order without touching the original file.",
-    rAr: "قائمة Mix التفاعلية ← قفل النطاق ← ACR++ ← ALKP ← DIA (اختياري) ← DOCX QA",
-    rEn: "Mix Checklist → Scope Lock → ACR++ → ALKP → Optional DIA → DOCX QA",
-    pAr: "/sirag سراج ميكس: افحص الملف (paper.docx) واعرض لي قائمة الخيارات (تدقيق لغوي ALKP، ترشيد حشو ACR++، تشكيل انتقائي D1، وإصلاح الفهارس وتنسيق Word) لأختار منها قبل التنفيذ في نسخة جديدة.",
-    pEn: "/sirag SIRAG Mix: Inspect paper.docx and present the Mix checklist (proofreading, ACR++ tightening, optional D1 diacritization, and DOCX numbering/TOC repair) so I can pick exact stages for a new copy."
+    id: "dm-examiner",
+    badge: "3 · /سراج محكم",
+    tAr: "سِراج المحكّم (/سراج محكم · /SIRAG examiner) — تحكيم ومناقشة دون لمس الملف",
+    tEn: "SIRAG Examiner (/SIRAG examiner) — Read-Only Committee & Mock Viva",
+    dAr: "قراءة فقط — لا يعدّل حرفًا في ملفك. يقرأ الرسالة كعضو لجنة مناقشة ويقدّم تقرير تحكيم مفصّلًا، وأسئلة مناقشة مبنية على بحثك، ومناقشة تجريبية اختيارية، ثم يعرض تحويل الملاحظات لسِراج المراجِع.",
+    dEn: "Strictly read-only — never edits your manuscript. Delivers a structured committee peer-review report, manuscript-grounded defense questions, optional mock viva Q&A, and offers handoff to Reviewer.",
+    rAr: "قراءة فقط: تقرير تحكيم + أسئلة مناقشة + مناقشة تجريبية اختيارية",
+    rEn: "Read-Only: Peer-Review Report + Defense Questions + Optional Mock Viva",
+    pAr: "/سراج محكم: اقرأ الملف (thesis.docx) دون تعديل، وقدّم لي تقرير تحكيم شاملًا وأهم أسئلة لجنة المناقشة المتوقعة.",
+    pEn: "/SIRAG examiner: Read thesis.docx without modifying it, and provide a full peer-review report plus expected defense committee questions."
   },
   {
-    id: "dm-quick",
-    badge: "4 · Quick",
-    tAr: "الوضع السريع المقيد (سراج سريع) — مهمة واحدة واضحة ومحددة فورًا",
-    tEn: "Quick Mode (SIRAG Quick) — Fast Scoped Single-Task Execution",
-    dAr: "للتنفيذ المباشر السريع لطلب محدد وضيّق دون إطالة: تدقيق إملائي ونحوي فقط، إصلاح فهارس Word، تشكيل انتقائي D1، أو مراجعة ترجمة ملخص مع حفظ الأصل والأرقام والمراجع.",
-    dEn: "Direct fast execution for one explicit narrow request under strict Scope Lock—spelling-only redline, TOC repair, D1 diacritization, or abstract translation audit.",
-    rAr: "الأداة المحددة فقط + حارس قفل النطاق + بصمة حفظ الأصل",
-    rEn: "Targeted Tool Only + Scope-Lock Guard + Copy-on-Write",
-    pAr: "/sirag سراج سريع: دقّق الملف (paper.docx) إملائيًا ونحويًا فقط وميّز الأخطاء بالأحمر في نسخة جديدة، دون أي إعادة صياغة علمية أو مساس بالأرقام والمراجع.",
-    pEn: "/sirag SIRAG Quick: Audit paper.docx for spelling and grammar only and highlight errors in red in a new copy, with zero scientific rewriting."
+    id: "dm-mentor-writer",
+    badge: "4 · /سراج معلم | /سراج كاتب",
+    tAr: "سِراج المعلّم والكاتب (/سراج معلم · /سراج كاتب) — تدريب أو كتابة تشاركية",
+    tEn: "SIRAG Mentor & Writer (/SIRAG tutor · /SIRAG writer) — Coaching or Co-Drafting",
+    dAr: "يسألك سؤالًا واحدًا: «أعلّمك المهارة أم أساعدك تكتب وفقًا لخطتك؟» (أو ادخل مباشرة بـ /سراج معلم أو /سراج كاتب) مع استغلال كامل إمكانيات سِراج وبأسلوب أكاديمي بشري طبيعي دون أن يكتب الرسالة بدالك.",
+    dEn: "Opens with 1 question (teach vs co-draft from your outline), or jump straight in via /SIRAG tutor or /SIRAG writer using all of SIRAG internally in natural human academic prose.",
+    rAr: "مسار المعلّم (تشخيص ← تدريب ← نقل مستقل) | مسار الكاتب (بطاقة قسم ← بداية عملية ← مراجعة)",
+    rEn: "Tutor (Diagnose → Transfer) | Writer (Section Card → First Step → Review)",
+    pAr: "/سراج كاتب: عندي فهرس جاهز لبحث تغير الغطاء الأرضي في كوم أمبو (2015–2025) ومعايا المصادر؛ ساعدني أبدأ كتابة المقدمة.",
+    pEn: "/SIRAG writer: I have an approved outline for land-cover change in Kom Ombo (2015–2025) and local sources—help me co-draft the introduction."
   },
   {
-    id: "dm-guided",
-    badge: "5 · Guided",
-    tAr: "الوضع الموجَّه (سراج موجّه — الافتراضي) — فحص وفهم وحوار قبل التعديل",
-    tEn: "Guided Mode (SIRAG Guided — Default) — Inspect & Discuss First",
-    dAr: "الوضع الافتراضي عندما تبدأ بفكرة أو ترفع مسودة وتريد أن يقرأها الوكيل ويفهمها ويناقشك خطوة بخطوة قبل أي تعديل، مع طرح 1–3 أسئلة محورية في كل جولة.",
-    dEn: "Default two-way dialogue mode when exploring an idea or reviewing a draft before editing. Inspects files first and asks 1–3 focused questions per round.",
-    rAr: "المدير البحثي + المتخصص الموضوعي + المحرر الأكاديمي",
-    rEn: "Research Director + Subject Specialist + Academic Editor",
-    pAr: "/sirag سراج موجّه: اقرأ مسودة بحثي (draft.docx) وافهمها جيدًا، لخّص لي نقاط القوة والضعف، ثم ناقشني خطوة بخطوة قبل أي تعديل.",
-    pEn: "/sirag SIRAG Guided: Read my draft (draft.docx), summarize strengths and weaknesses honestly, and discuss next steps with me before making any edits."
-  },
-  {
-    id: "dm-expert",
-    badge: "6 · Expert",
-    tAr: "وضع الخبير (سراج خبير) — تحكيم علمي صارم ومناقشة رسالة (Role E)",
-    tEn: "Expert Mode (SIRAG Expert) — Journal Referee & Viva Rigor (Role E)",
-    dAr: "لمراجعة البحث بمستوى محكّمي المجلات ولجان مناقشة الرسائل: فحص تماسك المنهج والأدلة، رصد تصعيد الادعاءات، تدقيق المراجع وPRISMA، وإعداد أسئلة المناقشة الصعبة.",
-    dEn: "Journal peer-review and thesis-defense scrutiny via Examiner (Role E): claim-evidence coherence, claim-strength drift, citations/PRISMA, and hard viva questions.",
-    rAr: "المناقش العلمي Role E + محقق المصادر + كاشف تراجع الدلالة",
-    rEn: "Examiner Role E + Source Verifier + Claim-Drift Auditor",
-    pAr: "/sirag سراج خبير: حكّم الملف (paper.docx) كمحكّم مجلة ولجنة مناقشة (Role E): افحص تماسك المنهج والأدلة، وارصد أي تصعيد في الادعاءات أو مراجع غير موثقة، واكتب لي تقرير تحكيم وأسئلة المناقشة.",
-    pEn: "/sirag SIRAG Expert: Peer-review paper.docx as a strict journal referee and thesis examiner (Role E): audit claim-to-evidence alignment, citations, and list major/minor revisions plus viva questions."
-  },
-  {
-    id: "dm-delegated",
-    badge: "7 · Delegated",
-    tAr: "الوضع المفوَّض المنضبط (سراج مفوّض) — تنفيذ متعدد الخطوات ببوابات أمان",
-    tEn: "Delegated Mode (SIRAG Delegated) — Bounded Autonomous Execution",
-    dAr: "لتفويض سلسلة خطوات مترابطة تلقائيًا (مثل فحص مجلد بيانات GIS والتحقق من CRS والوحدات وNoData) مع تسجيل الافتراضات والتوقف الإلزامي عند أي بوابة أمان.",
-    dEn: "Delegates a verified multi-step workflow autonomously (such as auditing local GIS layers for CRS, units, and NoData) while logging assumptions and stopping at safety gates.",
-    rAr: "محلل GIS والإحصاء المكاني + الكارتوجرافي + بوابات الأمان",
-    rEn: "GIS Analyst + Cartographer + Safety Stop Gates",
-    pAr: "/sirag سراج مفوّض: افحص طبقات GIS والبيانات في مجلد data/؛ تحقّق من CRS والوحدات وصحة التمثيل الكارتوجرافي، وسجّل أي ثغرات وتوقف قبل أي خطوة تحتاج قراري.",
-    pEn: "/sirag SIRAG Delegated: Audit all GIS layers in data/ for CRS, units, NoData, and cartographic fidelity; log any gaps and stop at any decision or safety gate."
-  },
-  {
-    id: "dm-tutor",
-    badge: "8 · Tutor",
-    tAr: "سِراج المُعلِّم (Tutor) — تدريب وتعلّم مهارات البحث",
-    tEn: "SIRAG Tutor (Mode 8) — Skill Coaching & Independent Transfer",
-    dAr: "يشرح المفهوم، ويعرض نموذجًا موثقًا، ويدرّبك على محاولة عملية بتغذية راجعة ومهمة نقل مستقل (لا يكتب الرسالة نيابةً عنك ولا يدّعي الإتقان دون تطبيق مستقل).",
-    dEn: "Diagnoses gaps, models the skill with a licensed card, coaches your own attempt with evidence-first feedback, and tests independent transfer without writing for you.",
-    rAr: "دورة التشخيص ← النمذجة ← التدريب ← التغذية الراجعة ← النقل المستقل (AWT)",
-    rEn: "Diagnose → Model → Practice → Feedback → Independent Transfer (AWT)",
-    pAr: "/sirag سراج معلم: علّمني إزاي أفرّق بين الارتباط والسببية في فصل نتائج الجزر الحرارية، وادّيني تمرين عملي.",
-    pEn: "/sirag SIRAG Tutor: Teach me how to distinguish correlation from causation in my urban heat island results chapter, and give me a practice exercise."
-  },
-  {
-    id: "dm-writer",
-    badge: "9 · Writing Coach",
-    tAr: "سِراج الكاتب (Writing Coach) — كتابة تشاركية من فهرسك المعتمد",
-    tEn: "SIRAG Writing Coach (Mode 9) — Co-Drafting From Your Approved Outline",
-    dAr: "يعطيك بطاقة قسم وبداية عملية بخانات نقص صريحة [مصدر مطلوب] دون إعادة Plan، مع مراجعة AWT وحارس H07 وفصل Resolve عن Apply.",
-    dEn: "Builds a section card and real first step with explicit placeholders without re-running Plan, paired with AWT review, H07 verification, and Resolve vs Apply separation.",
-    rAr: "بطاقة القسم ← بنك النماذج (RM) ← بداية عملية ← مراجعة AWT/H07",
-    rEn: "Section Card → Model Bank (RM) → First Step → AWT/H07 Review",
-    pAr: "/sirag سراج كاتب: عندي فهرس جاهز لبحث تغير الغطاء الأرضي في كوم أمبو (2015–2025) ومعايا المرئيات بس لسه ما نفذتش التصنيف؛ ساعدني أبدأ المقدمة.",
-    pEn: "/sirag SIRAG Writing Coach: I already have an approved outline for land-cover change in Kom Ombo (2015–2025) and imagery ready—help me start writing the introduction."
-  },
-  {
-    id: "dm-auto",
-    badge: "10 · Auto-Select",
-    tAr: "غير متأكد؟ دع سِراج يختار لك الوضع الأنسب تلقائيًا (الخيار 10)",
-    tEn: "Not Sure? Let SIRAG Choose Automatically (Option 10)",
-    dAr: "إن لم تكن متأكدًا أي وضع يناسبك، اكتب هدفك وما معك من ملفات بلغتك العادية؛ سيفحص سِراج ملفاتك ويفعّل لك الوضع الأنسب تلقائيًا ويشرح السبب.",
-    dEn: "Unsure which mode fits? Simply describe your files and goal in plain language; SIRAG inspects context, activates the best-fit mode, and explains why.",
-    rAr: "بوابة الفحص والفهم ← موجّه النوايا ← تفعيل تلقائي للوضع الأنسب",
-    rEn: "Inspect & Understand Gate → Intent Router → Auto-Selected Mode",
-    pAr: "/sirag معايا ملف رسالة (thesis.docx) ومجلد بيانات جغرافية، ومش عارف أبدأ بأي وضع؛ افحصهم واختار لي الوضع الأنسب تلقائيًا مع توضيح السبب.",
-    pEn: "/sirag I have thesis.docx and a local GIS data folder, and I am not sure which mode fits best—inspect them and automatically activate the right mode with a brief explanation."
+    id: "dm-skill",
+    badge: "5 · /سراج مهارة (+ 10 اختصارات)",
+    tAr: "سِراج مهارة (/سراج مهارة · /سراج ترجمة · /سراج أدبيات · /سراج توثيق...)",
+    tEn: "SIRAG Skill (/SIRAG skill · translate · litreview · citations · maps...)",
+    dAr: "يعرض 6 مجموعات مهارات أو ينفّذ فورًا عبر 10 اختصارات مباشرة (ترجمة، تشكيل، تدقيق، حشو، أدبيات LRA بـ 8 خطوات، توثيق، بيانات، خرائط، إحصاء، تنسيق)، ومع كل مهارة هيئتها البحثية الكاملة (منفّذ + مراجع مستقل + ضبط جودة).",
+    dEn: "Displays 6 skill groups or runs 10 direct shortcuts (translate, diacritize, proofread, reduce, litreview LRA 8-step, citations, data, maps, stats, format), each with its dedicated Research Board.",
+    rAr: "المهارة المختارة + مراجع مستقل لها + ضبط جودة (+ 3 ملفات لمهارات Word)",
+    rEn: "Selected Skill + Independent Reviewer + QA (+ 3-file pipeline for DOCX skills)",
+    pAr: "/سراج أدبيات: ابدأ مسار مراجعة الأدبيات (LRA) حول تآكل خط الساحل في دلتا النيل (2015–2025) بدءًا بخطة البحث والمصادر.",
+    pEn: "/SIRAG litreview: Start the 8-step Literature Review Assistant workflow on Nile Delta shoreline erosion (2015–2025)."
   }
 ];
 

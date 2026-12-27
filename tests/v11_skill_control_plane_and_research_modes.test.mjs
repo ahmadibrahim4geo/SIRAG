@@ -7,13 +7,20 @@ import assert from "node:assert/strict";
 import { classifyNaturalIntent, extractTaskContract } from "../core/role-router/router.mjs";
 import {
   auditActivationCompleteness,
+  auditReviewerChecklistCompleteness,
   autoSelectModeForResearcher,
+  buildReviewerQuestionWizard,
   buildStrictIntakeProtocol,
+  CANONICAL_PERSONAS_REGISTRY,
   CLEAN_RESEARCHER_LANGUAGE_POLICY,
   compileActivationLedger,
   detectInvocationCommand,
+  DIRECT_SKILL_SHORTCUTS_REGISTRY,
   INTERACTION_MODES_REGISTRY,
   renderModeLauncher,
+  renderSkillMenu,
+  REVIEWER_MANDATORY_CHECKLIST,
+  REVIEWER_THREE_FILE_PIPELINE,
 } from "../core/role-router/skill-control-plane.mjs";
 import {
   approveResearchBlueprint,
@@ -24,25 +31,38 @@ import {
 import { INTERACTION_MODES, MIX_PRESETS } from "../core/role-router/mix-planner.mjs";
 import { callMcpTool, MCP_TOOLS } from "../scripts/sirag_mcp.mjs";
 
-test("Bare 'سراج' / 'SIRAG' triggers contextual 7-mode launcher ordered by attachment state", () => {
-  for (const bare of ["سراج", "يا سراج", "SIRAG", "شغل سراج"]) {
+test("Bare 'سراج' / '/سراج' / 'SIRAG' / '/SIRAG' triggers 5-persona command launcher ordered by attachment state (Guided hidden)", () => {
+  for (const bare of ["سراج", "/سراج", "يا سراج", "SIRAG", "/SIRAG", "شغل سراج"]) {
     const det = detectInvocationCommand(bare);
     assert.equal(det.kind, "LAUNCHER_MENU");
   }
 
-  const newIdea = classifyNaturalIntent("سراج", { hasAttachment: false });
+  const newIdea = classifyNaturalIntent("/سراج", { hasAttachment: false });
   assert.equal(newIdea.mode_launcher_required, true);
-  assert.equal(newIdea.launcher_menu.modes.length, 9);
+  assert.equal(newIdea.launcher_menu.schema_version, "3.0");
+  assert.equal(newIdea.launcher_menu.guided_behavior, "INVISIBLE_DEFAULT");
+  assert.equal(newIdea.launcher_menu.modes.length, 5);
+  assert.equal(newIdea.launcher_menu.personas.length, 5);
+  assert.equal(newIdea.launcher_menu.skill_shortcuts.length, 10);
+  assert.ok(!newIdea.launcher_menu.modes.some(m => m.id === "guided"), "Guided must be invisible default behavior, not a menu option");
+  assert.equal(newIdea.launcher_menu.recommended_persona, "researcher");
   assert.equal(newIdea.launcher_menu.recommended_mode, "research");
-  assert.equal(newIdea.launcher_menu.modes[1].id, "plan");
+  assert.equal(newIdea.launcher_menu.modes[1].id, "reviewer");
+  assert.match(newIdea.launcher_menu.text_menu, /\/سراج باحث/);
+  assert.match(newIdea.launcher_menu.text_menu, /\/SIRAG research/);
+  assert.match(newIdea.launcher_menu.text_menu, /\/سراج ترجمة/);
+  assert.match(newIdea.launcher_menu.text_menu, /\/SIRAG litreview/);
 
   const withFile = classifyNaturalIntent("سراج", { hasAttachment: true });
   assert.equal(withFile.mode_launcher_required, true);
+  assert.equal(withFile.launcher_menu.recommended_persona, "reviewer");
   assert.equal(withFile.launcher_menu.recommended_mode, "mix");
-  assert.equal(withFile.launcher_menu.modes[6].id, "research");
-  assert.ok(withFile.launcher_menu.modes[6].context_note);
-  assert.equal(withFile.launcher_menu.modes[7].id, "tutor");
-  assert.equal(withFile.launcher_menu.modes[8].id, "writing_coach");
+  assert.equal(withFile.launcher_menu.modes[0].id, "reviewer");
+  assert.equal(withFile.launcher_menu.modes[1].id, "examiner");
+  assert.equal(withFile.launcher_menu.modes[2].id, "mentor_writer");
+  assert.equal(withFile.launcher_menu.modes[3].id, "skill");
+  assert.equal(withFile.launcher_menu.modes[4].id, "researcher");
+  assert.ok(withFile.launcher_menu.modes[4].context_note);
 });
 
 test("All Arabic & English aliases activate Research (وضع الباحث) and Plan (وضع التخطيط) cleanly", () => {
@@ -271,21 +291,71 @@ test("ح01 routing fixes (ف01/ف02): all 7 Arabic modes, raw case/DOI/EPSG pres
   assert.equal(openEn.launcher_menu.locale, "en");
 });
 
-test("MCP preserves canonical 44 tools while exposing launcher, blueprint lifecycle, and activation audit", async () => {
+test("MCP preserves canonical 44 tools while exposing 5-persona launcher, skill menu, reviewer wizard/checklist, blueprint lifecycle, and activation audit", async () => {
   assert.equal(MCP_TOOLS.length, 44);
   assert.equal(INTERACTION_MODES.length, 9);
+  assert.equal(Object.keys(CANONICAL_PERSONAS_REGISTRY).length, 5);
+  assert.equal(Object.keys(DIRECT_SKILL_SHORTCUTS_REGISTRY).length, 10);
+  assert.equal(REVIEWER_MANDATORY_CHECKLIST.length, 10);
+  assert.equal(REVIEWER_THREE_FILE_PIPELINE.stages.length, 3);
   assert.ok(Object.hasOwn(MIX_PRESETS, "research-creation-full"));
+  assert.ok(Object.hasOwn(MIX_PRESETS, "reviewer-full-3stage"));
   assert.equal(Object.keys(INTERACTION_MODES_REGISTRY).length, 9);
 
-  const contract = await callMcpTool("sirag_extract_task_contract", { prompt: "سراج" });
+  const contract = await callMcpTool("sirag_extract_task_contract", { prompt: "/سراج" });
   assert.equal(contract.mode_launcher_required, true);
-  assert.equal(contract.launcher_menu.modes.length, 9);
+  assert.equal(contract.launcher_menu.modes.length, 5);
 
   const launcher = await callMcpTool("sirag_advisory_session", {
     action: "mode_launcher",
     payload: { hasAttachment: false, locale: "ar" },
   });
   assert.equal(launcher.recommended_mode, "research");
+  assert.equal(launcher.recommended_persona, "researcher");
+
+  const skillMenu = await callMcpTool("sirag_advisory_session", {
+    action: "skill_menu",
+    payload: { locale: "ar" },
+  });
+  assert.equal(skillMenu.groups.length, 6);
+
+  const wizard = await callMcpTool("sirag_advisory_session", {
+    action: "reviewer_wizard",
+    payload: {
+      locale: "ar",
+      hasArabicText: true,
+      detectedCitationStyles: ["APA", "Harvard"],
+      dominantCitationStyle: "APA",
+      wantsCitationStyleChoice: true,
+      manuscriptReferences: [{ author: "السعيد، أحمد", year: 2024, title: "الزحف العمراني في الدلتا", venue: "المجلة الجغرافية", volume: "12", issue: "1", pages: "10–32" }],
+      stage: "all",
+    },
+  });
+  assert.equal(wizard.presentation_policy, "SEQUENTIAL_ONE_QUESTION_AT_A_TIME");
+  const citQ = wizard.questions.find(q => q.id === "citation_style");
+  assert.ok(citQ);
+  assert.equal(citQ.examples.from_researcher_manuscript, true);
+  assert.ok(citQ.examples.styles.some(s => s.in_text.includes("السعيد") && s.bibliography.includes("الزحف العمراني")));
+
+  const badCheck = await callMcpTool("sirag_advisory_session", {
+    action: "reviewer_checklist_audit",
+    payload: { items: [{ id: "language", status: "EXECUTED_PASS" }] },
+  });
+  assert.equal(badCheck.can_declare_complete, false);
+  assert.equal(badCheck.missing_items.length, 9);
+
+  const goodCheck = await callMcpTool("sirag_advisory_session", {
+    action: "reviewer_checklist_audit",
+    payload: {
+      items: REVIEWER_MANDATORY_CHECKLIST.map(it =>
+        it.id === "maps_figures"
+          ? { id: it.id, status: "NOT_APPLICABLE", reason: "No maps or figures in manuscript" }
+          : { id: it.id, status: "EXECUTED_PASS", findings_count: 1 }
+      ),
+    },
+  });
+  assert.equal(goodCheck.can_declare_complete, true);
+  assert.equal(goodCheck.status, "ALL_10_REVIEWER_ITEMS_ACCOUNTED");
 
   const created = await callMcpTool("sirag_advisory_session", {
     action: "create_blueprint",
