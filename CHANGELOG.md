@@ -8,6 +8,7 @@
 - Added a clean-copy finalizer that uses the approved applied document and its SHA-256, retains its text and formatting, and removes review comments after tracked decisions are resolved.
 - Added editor profiles for Word and LibreOffice Writer, including cross-editor table indexes and native field-refresh checks. Recorded fixture results in the [execution tracker](execution/EXECUTION_TRACKER.md).
 - Synchronized the Arabic and English README files, landing page, and reviewer guide with the development workflow.
+- Updated the CI Pillow pin to `13.0.0` for the maintainer's image-handling security fixes.
 
 ## [4.8.0] — 5 Clear Personas, Bilingual Skill Shortcuts, Reviewer 3-File Pipeline, Deep Research Engine (LRA v1.1.0) & Researcher Voice Preservation — 2026-12-27
 
