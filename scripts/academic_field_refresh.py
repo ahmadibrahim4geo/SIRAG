@@ -1,10 +1,14 @@
-"""Opt-in local Word field refresh on a copy. Windows, Word and pywin32 required."""
+"""Opt-in Word field refresh on a copy or native LibreOffice PDF validation."""
 import argparse
 import hashlib
 import json
 import os
 import re
 import shutil
+import subprocess
+import sys
+import tempfile
+import uuid
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -23,7 +27,7 @@ def zotero_field(code):
     return parts[:3] == ["ADDIN", "ZOTERO_ITEM", "CSL_CITATION"] or parts[:2] == ["ADDIN", "ZOTERO_BIBL"]
 
 
-def preflight(source, preserve_zotero=False):
+def preflight(source, preserve_zotero=False, *, index_codes=None):
     protected = []
     with zipfile.ZipFile(source) as z:
         names = z.namelist()
@@ -68,6 +72,8 @@ def preflight(source, preserve_zotero=False):
                 raise ValueError("Unbalanced field")
             for code, result in fields:
                 token = code.strip().split()
+                if index_codes is not None and token and token[0].upper() == "TOC":
+                    index_codes.append(code.strip())
                 if token and token[0].upper() in SUPPORTED or internal_link(code):
                     continue
                 if preserve_zotero and result is not None and zotero_field(code):
@@ -92,6 +98,115 @@ def format_rtl_rows(field):
             # Word inserts a separate tab between the automatic heading number and title.
             fmt.TabStops.Add(max(36, float(fmt.RightIndent) + 36), 0, 0)
         fmt.TabStops.Add(max(1, width - 1), 2, 1)  # right-aligned tab, dot leader
+
+
+LO_RENDER = """\
+import json
+import sys
+import time
+import uno
+from com.sun.star.beans import PropertyValue
+from com.sun.star.connection import NoConnectException
+
+pipe, source, pdf = sys.argv[1:]
+context = uno.getComponentContext()
+resolver = context.ServiceManager.createInstanceWithContext('com.sun.star.bridge.UnoUrlResolver', context)
+deadline = time.monotonic() + 20
+while True:
+    try:
+        context = resolver.resolve(f'uno:pipe,name={pipe};urp;StarOffice.ComponentContext')
+        break
+    except NoConnectException:
+        if time.monotonic() >= deadline:
+            raise
+        time.sleep(0.2)
+
+def prop(name, value):
+    result = PropertyValue()
+    result.Name = name
+    result.Value = value
+    return result
+
+desktop = context.ServiceManager.createInstanceWithContext('com.sun.star.frame.Desktop', context)
+doc = None
+try:
+    doc = desktop.loadComponentFromURL(source, '_blank', 0, (
+        prop('Hidden', True), prop('ReadOnly', True),
+        prop('MacroExecutionMode', uno.getConstantByName('com.sun.star.document.MacroExecMode.NEVER_EXECUTE')),
+        prop('UpdateDocMode', uno.getConstantByName('com.sun.star.document.UpdateDocMode.NO_UPDATE')),
+    ))
+    if not doc or not doc.supportsService('com.sun.star.text.TextDocument'):
+        raise RuntimeError('Writer could not open the DOCX')
+    indexes = doc.getDocumentIndexes()
+    for _ in range(2):
+        doc.getTextFields().refresh()
+        for index in range(indexes.getCount()):
+            indexes.getByIndex(index).update()
+    doc.storeToURL(pdf, (prop('FilterName', 'writer_pdf_Export'),))
+    print(json.dumps({'indexes_updated': indexes.getCount()}))
+finally:
+    try:
+        if doc:
+            doc.close(True)
+    finally:
+        desktop.terminate()
+"""
+
+
+def render_libreoffice(source, target_dir, approved=False, soffice=None, lo_python=None):
+    if approved is not True:
+        raise RuntimeError("Explicit approval required for native rendering")
+    s, t = Path(source), Path(target_dir)
+    if s.suffix.lower() != ".docx" or s.is_symlink() or not s.is_file() or t.exists() or t.is_symlink():
+        raise ValueError("Existing DOCX and new output directory required")
+    if soffice is None:
+        soffice = shutil.which("soffice") or shutil.which("libreoffice")
+        if not soffice and os.name == "nt":
+            installed = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "LibreOffice/program/soffice.com"
+            if installed.is_file():
+                soffice = installed
+    if soffice is None:
+        raise RuntimeError("LibreOffice Writer required; supply --soffice for a local installation")
+    bundled_python = Path(soffice).with_name("python.exe")
+    runner = lo_python or (bundled_python if os.name == "nt" and bundled_python.is_file() else sys.executable)
+    uno_probe = subprocess.run([runner, "-c", "import uno"], capture_output=True, timeout=15)
+    if uno_probe.returncode:
+        raise RuntimeError("LibreOffice UNO bindings required; supply --lo-python with an interpreter that can import uno")
+    version = subprocess.run([soffice, "--version"], capture_output=True, text=True, check=True, timeout=15).stdout.strip()
+    original = digest(s)
+    index_codes = []
+    preflight(s, index_codes=index_codes)
+    t.mkdir()
+    pdf = (t / "rendered.pdf").resolve()
+    with tempfile.TemporaryDirectory(dir=t, ignore_cleanup_errors=True) as scratch:
+        pipe = "sirag_" + uuid.uuid4().hex
+        profile = (Path(scratch) / "profile").resolve().as_uri()
+        server = subprocess.Popen([
+            soffice, "-env:UserInstallation=" + profile, "--headless", "--norestore",
+            "--accept=pipe,name=" + pipe + ";urp;StarOffice.ServiceManager",
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            run = subprocess.run([runner, "-c", LO_RENDER, pipe, s.resolve().as_uri(), pdf.as_uri()],
+                                 capture_output=True, text=True, timeout=90)
+            if run.returncode:
+                raise RuntimeError("LibreOffice rendering failed: " + run.stderr.strip().split("\n")[-1])
+        finally:
+            try:
+                server.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                server.kill()
+                server.wait(timeout=5)
+    if not pdf.is_file() or pdf.stat().st_size == 0 or digest(s) != original:
+        raise RuntimeError("Missing PDF or changed original")
+    result = {"status": "PARTIAL", "renderer": version, **json.loads(run.stdout),
+              "classic_indexes_in_source": len(index_codes),
+              "source_sha256": original, "pdf_sha256": digest(pdf),
+              "index_accuracy": "NOT_VERIFIED", "visual_acceptance": "NOT_RUN"}
+    if result["indexes_updated"] < len(index_codes):
+        result["index_accuracy"] = "BLOCKED_UNIMPORTED_INDEXES"
+        result["index_notice"] = "Writer did not import every classic TOC field. For new documents, use target_editor libreoffice or cross-editor with table indexes."
+    (t / "render-evidence.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    return result
 
 
 def refresh(source, target_dir, approved=False, max_iterations=6, rtl_indexes=False, preserve_zotero=False, pdfa=True):
@@ -229,9 +344,20 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source"); p.add_argument("target_dir")
     p.add_argument("--approved", action="store_true")
+    p.add_argument("--backend", choices=("word", "libreoffice"), default="word")
+    p.add_argument("--soffice", help="Local LibreOffice executable")
+    p.add_argument("--lo-python", help="Local Python interpreter with LibreOffice UNO bindings")
     p.add_argument("--rtl-indexes", action="store_true")
     p.add_argument("--preserve-zotero", action="store_true")
     p.add_argument("--no-pdfa", action="store_true", help="Disable ISO 19005-1 PDF/A export")
     a = p.parse_args()
-    print(json.dumps(refresh(a.source, a.target_dir, a.approved, rtl_indexes=a.rtl_indexes,
-                             preserve_zotero=a.preserve_zotero, pdfa=not a.no_pdfa), indent=2))
+    if a.backend == "libreoffice":
+        if a.rtl_indexes or a.preserve_zotero or a.no_pdfa:
+            p.error("--rtl-indexes, --preserve-zotero and --no-pdfa apply to the Word backend")
+        result = render_libreoffice(a.source, a.target_dir, a.approved, a.soffice, a.lo_python)
+    else:
+        if a.soffice or a.lo_python:
+            p.error("--soffice and --lo-python apply to the LibreOffice backend")
+        result = refresh(a.source, a.target_dir, a.approved, rtl_indexes=a.rtl_indexes,
+                         preserve_zotero=a.preserve_zotero, pdfa=not a.no_pdfa)
+    print(json.dumps(result, indent=2))

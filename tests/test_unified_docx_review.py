@@ -237,7 +237,8 @@ class UnifiedDocxPipelineTests(unittest.TestCase):
                 c_xml = z.read("word/comments.xml").decode("utf-8")
                 self.assertIn('w:author="Reviewer"', c_xml)
                 self.assertNotIn("SIRAG", c_xml)
-                self.assertIn("CONFIRMED_ERROR", c_xml)
+                self.assertIn("خطأ إملائي", c_xml)
+                self.assertNotIn("CONFIRMED_ERROR", c_xml)
 
             # 4. corrected-copy replaces ONLY uniform cross-run & single-run approved spelling, preserves numbers/header
             clean_out = root / "clean.docx"
@@ -328,10 +329,11 @@ class UnifiedDocxPipelineTests(unittest.TestCase):
             out_rc = root / "injection_reviewed.docx"
             res = udr.run_unified_review(src, mode="red-comments", target=out_rc, include_style=True, extra_findings=ext)
             self.assertTrue(res["original_text_preserved"])
-            self.assertEqual(Document(out_rc).paragraphs[0].text, p0_text)
+            self.assertEqual(Document(out_rc).paragraphs[-1].text, p0_text)
             with zipfile.ZipFile(out_rc) as z:
                 c_xml = z.read("word/comments.xml").decode("utf-8")
-                self.assertIn("STYLE_SUGGESTION", c_xml)
+                self.assertIn("Academic style", c_xml)
+                self.assertNotIn("STYLE_SUGGESTION", c_xml)
 
 
 if __name__ == "__main__":

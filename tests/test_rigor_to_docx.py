@@ -132,6 +132,101 @@ class RigorToDocxTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rtd.convert_to_docx(bad, Path(tmp) / "new.docx")
 
+    def test_bilingual_formatting_keeps_one_numbering_sequence_and_page_start(self):
+        from docx import Document
+        from docx.oxml.ns import qn
+
+        spec = {
+            "creation_approved": True, "content_approved": True, "title": "بحث تجريبي",
+            "language": "ar-EG", "title_page": True,
+            "target_editor": "cross-editor", "lists": ["contents"],
+            "font_overrides": {"locale": "ar-SA"},
+            "numbering": {"headings": True, "continuous_pages": {"start": 7, "cover": "hidden_counted"}},
+            "sections": [
+                {"id": "a", "heading": "المنهج", "content_reviewed": True, "paragraphs": [
+                    "English paragraph in an Arabic section.",
+                    {"text": "نطاق 2020–2024 مع (GIS).", "direction": "rtl"},
+                ]},
+                {"id": "b", "heading": "Abstract", "section_break": True, "content_reviewed": True,
+                 "body": "فقرة عربية داخل قسم إنجليزي.", "tables": [
+                     {"caption": "Comparison by year", "source": "Fixture source", "rows": [
+                         ["Category", "Period"], ["الفترة المرجعية", "2020–2024"],
+                     ]},
+                 ]},
+                {"id": "c", "heading": "الملحق", "content_reviewed": True,
+                 "blocks": [{"kind": "paragraph", "text": "Appendix prose in English."}]},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "bilingual.docx"
+            receipt = rtd.convert_to_docx(spec, target)
+            self.assertEqual(receipt["index_layout"], {"contents": "table"})
+            document = Document(target)
+            paragraphs = {p.text: p for p in document.paragraphs}
+            for text, rtl, alignment in (
+                ("English paragraph in an Arabic section.", "0", "left"),
+                ("Appendix prose in English.", "0", "left"),
+                ("فقرة عربية داخل قسم إنجليزي.", "1", "both"),
+            ):
+                properties = paragraphs[text]._p.pPr
+                self.assertEqual(properties.find(qn("w:bidi")).get(qn("w:val")), rtl)
+                self.assertEqual(properties.find(qn("w:jc")).get(qn("w:val")), alignment)
+            rtl_paragraph = paragraphs["نطاق 2020–2024 مع (GIS)."]
+            self.assertEqual(rtl_paragraph._p.xpath('.//w:r[w:t="2020–2024"]/w:rPr/w:rtl/@w:val'), ["0"])
+            self.assertIn("ar-SA", rtl_paragraph._p.xpath("./w:r/w:rPr/w:lang/@w:bidi"))
+            caption = paragraphs["Table (): Comparison by year"]
+            self.assertEqual(caption._p.xpath("./w:pPr/w:bidi/@w:val"), ["0"])
+            self.assertIn("Source: Fixture source", paragraphs)
+            self.assertEqual(document.tables[-1].cell(1, 1).paragraphs[0]._p.xpath("./w:pPr/w:jc/@w:val"), ["right"])
+            ids = [paragraphs[text]._p.pPr.numPr.numId.val for text in ("المنهج", "Abstract", "الملحق")]
+            self.assertEqual(len(set(ids)), 1)
+            self.assertEqual([section._sectPr.xpath("./w:pgNumType/@w:start") for section in document.sections], [["7"], [], []])
+            self.assertEqual([bool(s.different_first_page_header_footer) for s in document.sections], [True, False, False])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required for evidence-gated assembly")
+    def test_final_references_are_bound_to_the_rendered_entries(self):
+        from docx import Document
+
+        prose = "The proposal follows the fixture protocol (Example, 2024)."
+        reference = "Example (2024). Fixture protocol."
+        outline = [{"id": "m", "title": "Methods", "level": 1},
+                   {"id": "references", "title": "References", "level": 1}]
+        spec = {
+            "creation_approved": True, "content_approved": True, "title": "Fixture",
+            "genre": "research-proposal", "language": "en", "delivery_mode": "final",
+            "source_ids": ["S1"], "approved_outline": outline,
+            "sections": [{"id": "m", "heading": "Methods", "body": prose}],
+            "references": [{"source_id": "S1", "text": reference}],
+            "evidence": {
+                "document_type": "research-proposal", "outline": outline,
+                "sections": [
+                    {**outline[0], "content_reviewed": True, "objective_ids": ["o"], "paragraphs": [
+                        {"id": "p", "text": prose, "claim_ids": ["c"], "citation_ids": ["S1"],
+                         "claim_inventory_reviewed": True},
+                    ]},
+                    {**outline[1], "content_reviewed": True, "paragraphs": []},
+                ],
+                "sources": [{"id": "S1", "title": "Fixture protocol", "creator": "Example", "year": "2024",
+                             "publisher": "Fixture", "local_source_id": "local:" + "a" * 64,
+                             "metadata_verified": True, "publication_status": "NOT_APPLICABLE_REVIEWED",
+                             "reference_text": reference}],
+                "claims": [{"id": "c", "section_id": "m", "paragraph_id": "p", "kind": "method", "text": prose,
+                            "evidence": [{"source_id": "S1", "locator": "Fixture §1", "reviewed": True,
+                                          "access": "USER_PROVIDED", "support": "SUPPORTS", "support_summary": "Test"}]}],
+                "objectives": [{"id": "o", "text": "Check the layout", "method_section_ids": ["m"]}],
+            },
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "approved.docx"
+            result = rtd.convert_to_docx(spec, output)
+            self.assertEqual(result["evidence_gate"]["status"], "DECLARATIONS_CONSISTENT")
+            self.assertIn(reference, [p.text for p in Document(output).paragraphs])
+            spec["references"][0]["text"] += " Changed."
+            with self.assertRaisesRegex(ValueError, "exact reviewed reference text"):
+                rtd.convert_to_docx(spec, root / "wrong.docx")
+            self.assertFalse((root / "wrong.docx").exists())
+
     @unittest.skipUnless(shutil.which("node"), "Node.js required for evidence-gated assembly")
     def test_final_delivery_binds_prose_and_embeds_approved_figure(self):
         from PIL import Image

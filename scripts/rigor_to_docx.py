@@ -16,6 +16,7 @@ from academic_docx_styles import (  # noqa: E402
     DOCUMENT_PRESETS,
     audit_in_text_vs_references,
     detect_heading_direction,
+    detect_text_direction,
     sort_and_group_references,
     suggest_transliteration,
 )
@@ -176,7 +177,9 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
             spec.get("font_overrides") or {},
             override_template_approved=spec.get("override_template_approved") is True,
         )
-    direction = "ltr" if spec.get("language") == "en" or str(profile.get("locale", "")).startswith("en") else "rtl"
+    language = spec.get("language") or profile["locale"]
+    language_prefix = language.lower().split("-", 1)[0]
+    direction = {"ar": "rtl", "en": "ltr"}.get(language_prefix, detect_text_direction(title, "ltr"))
 
     source_ids = spec.get("source_ids", [])
     expected_outline = []
@@ -189,6 +192,8 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
         level = sec.get("level", 1)
         sec_role = sec.get("role")
         sec_dir = detect_heading_direction(heading, direction, sec.get("direction"))
+        if sec_role in ("abstract_ar", "abstract_en"):
+            sec_dir = "rtl" if sec_role == "abstract_ar" else "ltr"
         outline_entry = {"id": sid, "title": heading, "level": level}
         if sec.get("direction") in ("rtl", "ltr") or sec_dir != direction:
             outline_entry["direction"] = sec_dir
@@ -202,9 +207,14 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
         paragraphs = sec.get("paragraphs")
         if paragraphs is None and isinstance(sec.get("body"), str) and sec["body"].strip():
             paragraphs = [p.strip() for p in sec["body"].split("\n\n") if p.strip()]
-        for p_text in (paragraphs or []):
+        if paragraphs is not None and not isinstance(paragraphs, list):
+            raise ValueError("Section paragraphs must be an ordered list")
+        for paragraph in (paragraphs or []):
+            block = dict(paragraph) if isinstance(paragraph, dict) else {"text": paragraph}
+            p_text = cad.require_text(block.get("text"), "paragraph")
             total_words += len(p_text.split())
-            blocks.append({"kind": "paragraph", "direction": sec_dir, "text": p_text})
+            block["direction"] = block.get("direction", detect_text_direction(p_text, sec_dir))
+            blocks.append({**block, "kind": "paragraph"})
 
         for tbl in (sec.get("tables") or []):
             blocks.append({
@@ -224,10 +234,14 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
         if "blocks" in sec:
             if any(key in sec for key in ("paragraphs", "body", "tables", "figures")):
                 raise ValueError("Use ordered blocks or legacy section fields, without mixing them")
-            blocks = sec["blocks"]
-            if not isinstance(blocks, list) or any(not isinstance(block, dict) for block in blocks):
+            if not isinstance(sec["blocks"], list) or any(not isinstance(block, dict) for block in sec["blocks"]):
                 raise ValueError("Ordered section blocks must be objects")
-            total_words += sum(len(block.get("text", "").split()) for block in blocks if block.get("kind") == "paragraph")
+            blocks = [dict(block) for block in sec["blocks"]]
+            for block in blocks:
+                if block.get("kind") == "paragraph":
+                    text = cad.require_text(block.get("text"), "paragraph")
+                    block.setdefault("direction", detect_text_direction(text, sec_dir))
+                    total_words += len(text.split())
 
         sections_out.append({
             "id": sid,
@@ -304,6 +318,8 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
             for entry in grp["entries"]:
                 e_dir = "ltr" if entry["lang"] == "en" else "rtl"
                 blk = {"kind": "reference", "direction": e_dir, "text": entry["text"]}
+                if "source_id" in entry:
+                    blk["source_id"] = entry["source_id"]
                 if entry.get("title_text"):
                     blk["title_text"] = entry["title_text"]
                 if ref_title_emphasis != "none":
@@ -336,6 +352,7 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
         "expected_outline": spec.get("approved_outline", expected_outline),
         "source_ids": source_ids,
         "sections": sections_out,
+        "target_editor": spec.get("target_editor", "word"),
     }
     def _outline_core(rows):
         return [{"id": r["id"], "title": r["title"], "level": r["level"]} for r in rows]
@@ -372,7 +389,7 @@ def build_docx_payload(spec: dict, profile_id: str | None = None) -> tuple[dict,
     ):
         if opt_key in spec:
             payload[opt_key] = spec[opt_key]
-        elif opt_key in preset_cfg:
+        elif opt_key in preset_cfg and (opt_key != "index_layout" or payload["target_editor"] == "word"):
             payload[opt_key] = preset_cfg[opt_key]
     if "caption_placement" not in payload and (
         profile.get("profile_id") == "english-academic-apa"
@@ -434,16 +451,33 @@ def audit_final_delivery(spec: dict, payload: dict) -> dict:
         raise ValueError("Final delivery requires at least one explicit research objective")
     if set(payload["source_ids"]) != {source["id"] for source in evidence.get("sources", [])}:
         raise ValueError("Document source IDs must match the evidence inventory")
+    evidence = copy.deepcopy(evidence)
+    expected_references = {source["id"]: source.get("reference_text") for source in evidence.get("sources", [])}
+    actual_references = {}
     for section, review in zip(payload["sections"], evidence["sections"]):
+        entries = [block for block in section["blocks"] if block.get("kind") == "reference"]
+        if entries and all(block.get("kind") in ("reference", "ref_heading") for block in section["blocks"]):
+            review["role"] = "bibliography"
+            review["reference_ids"] = [entry.get("source_id") for entry in entries]
+        elif review.get("role") == "bibliography":
+            raise ValueError("A reviewed bibliography section requires actual reference blocks")
+        for entry in entries:
+            sid = entry.get("source_id")
+            if not isinstance(sid, str) or sid not in expected_references or sid in actual_references:
+                raise ValueError("Each bibliography entry requires a unique reviewed source ID")
+            actual_references[sid] = entry["text"]
         section["source_ids"] = list(dict.fromkeys(
             source for paragraph in review["paragraphs"] for source in paragraph.get("citation_ids", [])
         ))
+    if actual_references != expected_references:
+        raise ValueError("Final bibliography must match the exact reviewed reference text for every source")
     blocks = [block for section in payload["sections"] for block in section["blocks"]]
     visuals = [block for block in blocks if block.get("kind") in ("figure", "map", "chart", "photo", "plate", "satellite")]
+    tables = [block for block in blocks if block.get("kind") == "table"]
     placeholders = [block for block in blocks if block.get("kind") == "visual_placeholder"]
     references = {block.get("target") for block in blocks if block.get("kind") == "cross_reference"}
-    if any(not visual.get("id") or visual["id"] not in references for visual in (*visuals, *placeholders)):
-        raise ValueError("Final visuals and placeholders require a stable ID and a body cross-reference")
+    if any(not visual.get("id") or visual["id"] not in references for visual in (*visuals, *tables, *placeholders)):
+        raise ValueError("Final visuals, tables and placeholders require a stable ID and a body cross-reference")
     if {visual.get("asset_id") for visual in visuals} != {asset.get("id") for asset in payload.get("approved_assets", [])}:
         raise ValueError("Final delivery must use every approved visual asset")
     node = shutil.which("node")

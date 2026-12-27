@@ -1,5 +1,26 @@
 # V10 execution working tracker
 
+## Fixed bilingual diagnostic color key — 2026-12-27
+
+`red-comments` generates one independent first section with the same Arabic–English key for all manuscripts, including a zero-finding audit. The key retains all thirteen categories, direction-specific labels, parallel examples, and two-language instructions. The exact marked citation and its comment heading use burnt orange `#A84300`; methodology and scientific hedging use slate `#334155`.
+
+Native comparison on two synthetic fixtures checked Word `16.0.20625` and LibreOffice Writer `26.8.4.1`. Both rendered the bilingual key on page one and the original manuscript on page two. The Arabic fixture retained original printed page label `7`. The zero-finding English fixture retained its landscape manuscript page behind the portrait key. Word rendering verified the orange and slate text colors on both the marked spans and their comment headings.
+
+## Reviewer DOCX copies and native decisions — 2026-12-27
+
+Local fixes preserve File 1 wording and layout properties, pair each exact colored span with a matching heading inside its Word comment, and mark filler with strikethrough. File 2 separates completed edits from notes requiring decisions. The hash-bound File 3 finalizer removes comment parts and anchors across stories, carries forward the approved File 2 text and format, and blocks pending revisions.
+
+- `PASS` in Word `16.0.20625` for the native verification fixture. Four tracked findings produced eight Word revisions and one additional note stayed comment-only. Scoped Accept and Reject each resolved the targeted replacement pair and preserved three unrelated pending findings in the saved copy. Resolve closed the scientific note with no text edit. After Accept All, the clean finalizer removed comments and preserved the accepted text. Source SHA-256 remained unchanged.
+- `NOT_RUN` for Accept/Reject behavior in other Word editions and LibreOffice. See the [review production route](../docs/RESEARCH_PRODUCTION_ROUTES.md) for the file handoff and final layout checks.
+
+## Bilingual academic DOCX production — 2026-12-27
+
+Local implementation on `main` from `c1a8967`. The assembler applies paragraph and caption direction independently, aligns numeric table values, and continues heading and page numbering through language sections. The final evidence gate compares actual bibliography entries with reviewed source identities and exact reference text and checks the in-body links to tables as well as figures. See the [production route](../docs/RESEARCH_PRODUCTION_ROUTES.md) and [native verification procedure](../docs/ARABIC_ACADEMIC_DOCUMENTS.md#final-numbering-synchronization).
+
+- `PASS` for the five-page synthetic output in Word `16.0.20625` and LibreOffice Writer `26.8.4.1` with table-based indexes. In each PDF, checked four index rows, one body link to the table, the visible footers `2` through `5`, the unnumbered cover, and the use of Arial and Times New Roman. Inspected both sets of pages for bilingual layout. The input DOCX SHA-256 was `4c8567961c8b04759c9d926788760c60d4d9ac77a17db49eeb58653920def67b`.
+- `PASS` for the same four rows and one linked body reference in the Word classic-index variant. `BLOCKED_UNIMPORTED_INDEXES` for that variant in Writer, which imported zero of two classic index fields. Use table indexes for the mixed-editor workflow. Line wrapping and note spacing differed between editors.
+- `NOT_RUN` for other Word versions, institutional acceptance, scientific peer review and external publication.
+
 ## Deep Research & Evidence Development (`DR-P0..DR-P7`) & Researcher Voice Preservation — 2026-12-26
 
 Executed locally from baseline `main @ 40b8b3cf` (`v4.7.0`, working tree clean). See [baseline matrix](DR/DR_P0_BASELINE.json), [closure report](DR/DR_CLOSURE_REPORT_AR.md), and [acceptance receipt](DR/DR_ACCEPTANCE_RECEIPT.json).

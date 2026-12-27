@@ -110,7 +110,12 @@ def format_p(p,profile,role,direction,level=None,style_id=None):
     if role=="title":size=profile["heading_pts"][0]
     # Phase 0 (Microsoft Word 16, compatibilityMode=15) verified:
     # in RTL paragraphs (w:bidi=1), logical right-alignment MUST use "start", never "right".
-    align="center" if role in ("title","caption") else ("start" if rtl else "left") if heading or role in ("table","reference") else ("start" if profile["body_alignment"]=="right" else profile["body_alignment"]) if rtl else "left"
+    if role in ("title","caption"):
+        align="center"
+    elif heading or role in ("table","reference") or rtl!=profile["locale"].startswith("ar"):
+        align="start" if rtl else "left"
+    else:
+        align={"right":"start","left":"end"}.get(profile["body_alignment"],"both") if rtl else profile["body_alignment"]
     setprop(pp,"bidi",{"val":int(rtl)},P_ORDER);setprop(pp,"jc",{"val":align},P_ORDER);setprop(pp,"widowControl",{"val":1},P_ORDER)
     setprop(pp,"spacing",{"before":240 if heading else 0,"after":round(profile["space_after_pt"]*20),"line":round(profile["line_spacing"]*240),"lineRule":"auto"},P_ORDER)
     if heading:
@@ -127,8 +132,9 @@ def format_p(p,profile,role,direction,level=None,style_id=None):
         if rtl and AR.search(t):
             setprop(rp,"rtl",{"val":1},R_ORDER);setprop(rp,"lang",{"bidi":profile["locale"] if profile["locale"].startswith("ar") else "ar-EG"},R_ORDER)
         elif AR.search(t) and not LAT.search(t):
-            setprop(rp,"rtl",{"val":1},R_ORDER);setprop(rp,"lang",{"bidi":profile["locale"]},R_ORDER)
-        elif LAT.search(t) and not AR.search(t):setprop(rp,"rtl",{"val":0},R_ORDER)
+            setprop(rp,"rtl",{"val":1},R_ORDER);setprop(rp,"lang",{"bidi":profile["locale"] if profile["locale"].startswith("ar") else "ar-EG"},R_ORDER)
+        elif LAT.search(t) and not AR.search(t):
+            setprop(rp,"rtl",{"val":0},R_ORDER);setprop(rp,"lang",{"val":profile["locale"] if profile["locale"].startswith("en") else "en-US"},R_ORDER)
         if heading or role=="title":setprop(rp,"b",{"val":1},R_ORDER);setprop(rp,"bCs",{"val":1},R_ORDER)
 
 def format_document(source,target,config):
@@ -169,7 +175,7 @@ def format_document(source,target,config):
                     hdir=_detect_dir(txt_val,doc_dir,d)
                     if doc_dir=="rtl" and txt_val in ("الملخص","ملخص الدراسة","ملخص البحث"):sid="SIRAGAbstractHeadingAR"
                     elif doc_dir=="rtl" and hdir=="ltr" and txt_val.rstrip(":").lower()=="abstract":sid="SIRAGAbstractHeadingEN"
-                    elif doc_dir=="rtl" and hdir=="ltr" and level<=3:sid=f"SIRAGHeadingEN{level}"
+                    elif doc_dir=="rtl" and hdir=="ltr":sid=f"SIRAGHeadingEN{level}"
                     else:sid=f"Heading{level}"
                 else:sid="SIRAGBodyEN" if (doc_dir=="rtl" and d=="ltr") else "Normal"
             format_p(ps[i],p,role,d,level,style_id=sid)

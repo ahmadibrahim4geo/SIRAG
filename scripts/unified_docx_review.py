@@ -14,7 +14,7 @@ from pathlib import Path
 from lxml import etree
 
 from docx_review import NS, tag, safe_members, load_main, digest, parser
-from academic_docx import P_ORDER, R_ORDER, T_ORDER, TR_ORDER, setprop, props
+from academic_docx import P_ORDER, R_ORDER, SECT_ORDER, T_ORDER, TR_ORDER, setprop, props
 from arabic_proofread import CATS, PROTECT, detect as ortho_detect, protect_ranges
 from cross_run_review import apply_spans, run_fragment
 from word_revisions import track as track_revisions, eligible as track_eligible
@@ -28,6 +28,8 @@ from word_native_review import (
     normalize_colored_citations_to_black,
     prepare_comments_parts_safe,
     resolve_review_author,
+    sanitize_researcher_rationale,
+    strip_submission_markup,
     translate_morph_diagnosis_ar,
 )
 import advisory_paragraphs as ap
@@ -62,24 +64,26 @@ SIRAG_REVIEW_BLOCK_MARKERS = (
     "[ملاحظة استكمال بيانات",
     "[تنبيه علمي/دلالي",
     "[مفتاح الألوان",
+    "[Color Legend & Category Summary — SIRAG]",
     "السبب والدليل:",
     "[SIRAG-REVIEW-BLOCK",
 )
+DIAGNOSTIC_LEGEND_BOOKMARK = "SIRAG_DiagnosticColorKey"
 
 CATEGORY_PALETTE = {
-    "spelling": {"color": "C00000", "label_ar": "خطأ إملائي قطعي", "label_en": "Spelling error", "sample_ar": "إلى ← الى", "sample_en": "recieve -> receive", "strike": False},
+    "spelling": {"color": "C00000", "label_ar": "خطأ إملائي", "label_en": "Spelling error", "sample_ar": "إلى ← الى", "sample_en": "recieve -> receive", "strike": False},
     "grammar": {"color": "1D4ED8", "label_ar": "خطأ نحوي/صرفي", "label_en": "Grammar / morphology", "sample_ar": "المؤلفون ← المؤلفين", "sample_en": "data shows -> data show", "strike": False},
     "punctuation": {"color": "4D7C0F", "label_ar": "علامات الترقيم", "label_en": "Punctuation", "sample_ar": "، . ؛", "sample_en": ", . ;", "strike": False},
     "style": {"color": "0E7490", "label_ar": "ركاكة وتحسين أسلوب", "label_en": "Academic style", "sample_ar": "حُلّلت ← تم عمل تحليل", "sample_en": "analyzed -> did an analysis", "strike": False},
     "redundancy": {"color": "7C3AED", "label_ar": "حشو وتكرار يُستغنى عنه", "label_en": "Redundancy / padding", "sample_ar": "الإجمالي الكلي", "sample_en": "total overall sum", "strike": True},
     "padding": {"color": "7C3AED", "label_ar": "حشو يُستغنى عنه", "label_en": "Filler padding", "sample_ar": "ومن الجدير بالذكر أن", "sample_en": "it is worth noting that", "strike": True},
     "digression": {"color": "7C3AED", "label_ar": "استطراد غير وظيفي", "label_en": "Digression", "sample_ar": "استطراد زائد", "sample_en": "off-topic aside", "strike": True},
-    "diacritization": {"color": "0B4D2C", "label_ar": "تشكيل وضبط", "label_en": "Arabic diacritization", "sample_ar": "عِلْم / عَلَم", "sample_en": "vocalized term", "strike": False},
+    "diacritization": {"color": "0B4D2C", "label_ar": "التشكيل والضبط (للعربية)", "label_en": "Diacritization (Arabic text)", "sample_ar": "عِلْم / عَلَم", "sample_en": "Arabic text only", "strike": False},
     "terminology": {"color": "0F766E", "label_ar": "مصطلحات وتوحيد معجمي", "label_en": "Terminology consistency", "sample_ar": "الاستشعار عن بُعد", "sample_en": "remote sensing", "strike": False},
     "methodology": {"color": "334155", "label_ar": "ملاحظة منهجية", "label_en": "Methodology note", "sample_ar": "توضيح حجم العينة", "sample_en": "clarify sample size", "strike": False},
     "scientific_hedging": {"color": "334155", "label_ar": "تحوّط علمي ومعايرة ادعاء", "label_en": "Scientific hedging", "sample_ar": "يرتبط ← يثبت سببيًا", "sample_en": "suggests -> proves", "strike": False},
     "scientific": {"color": "DB2777", "label_ar": "تنبيه علمي/دلالي", "label_en": "Scientific / semantic alert", "sample_ar": "تعارض رقمي/مرجعي", "sample_en": "numeric/source conflict", "strike": False},
-    "citation": {"color": "000000", "label_ar": "تنبيه توثيق ومراجع (يُوحَّد للأسود)", "label_en": "Citation / bibliography alert", "sample_ar": "(الأحمد، 2023)", "sample_en": "(Al-Ahmad, 2023)", "strike": False},
+    "citation": {"color": "A84300", "label_ar": "تنبيه توثيق ومراجع", "label_en": "Citation / bibliography alert", "sample_ar": "(الأحمد، 2023)", "sample_en": "(Al-Ahmad, 2023)", "strike": False},
 }
 
 
@@ -125,7 +129,8 @@ def _detect_document_language(root) -> str:
     return "ar" if _detect_paragraph_direction(full_text, default_dir="rtl") == "rtl" else "en"
 
 
-def _apply_academic_docx_formatting_in_place(root, *, arabic_font: str = "Traditional Arabic", latin_font: str = "Times New Roman") -> dict:
+def _apply_academic_docx_formatting_in_place(root, *, arabic_font: str = "Traditional Arabic",
+                                            latin_font: str = "Times New Roman", paragraph_indices=None) -> dict:
     """Apply academic formatting, per-paragraph RTL/LTR bidi, non-overlapping images, and table headers.
 
     Used strictly for File 2 (`applied-formatted-comments`) and File 3 (`clean-revised-copy` with
@@ -144,9 +149,13 @@ def _apply_academic_docx_formatting_in_place(root, *, arabic_font: str = "Tradit
     ltr_count = 0
     drawings_normalized = 0
     tables_formatted = 0
+    all_paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
+    selected = {all_paragraphs[i] for i in paragraph_indices} if paragraph_indices is not None else None
 
     def _format_paragraph_bidi_and_spacing(p_el, *, in_table: bool = False):
         nonlocal p_count, rtl_count, ltr_count, drawings_normalized
+        if selected is not None and p_el not in selected:
+            return
         # Do not mutate tracked revisions or field/math-heavy paragraphs beyond safe bidi/drawing checks
         if p_el.xpath(".//w:ins|.//w:del|.//w:pPrChange|.//w:rPrChange", namespaces=NS):
             return
@@ -226,35 +235,24 @@ def _apply_academic_docx_formatting_in_place(root, *, arabic_font: str = "Tradit
     for tbl in body.findall(tag("tbl")):
         if tbl.xpath(".//w:tblPrChange|.//w:trPrChange|.//w:tcPrChange|.//w:ins|.//w:del", namespaces=NS):
             continue
+        table_paragraphs = tbl.xpath("./w:tr/w:tc/w:p", namespaces=NS)
+        if selected is not None and not set(table_paragraphs) <= selected:
+            for cp in table_paragraphs:
+                _format_paragraph_bidi_and_spacing(cp, in_table=True)
+            continue
         tbl_txt = "".join(tbl.xpath(".//w:t/text()", namespaces=NS))
         tbl_is_rtl = _detect_paragraph_direction(tbl_txt, default_dir=doc_dir) == "rtl"
         tp = props(tbl, "tblPr")
-        if tbl_is_rtl:
+        if tbl_is_rtl and tp.find(tag("bidiVisual")) is None:
             setprop(tp, "bidiVisual", {"val": "1"}, T_ORDER)
-        else:
-            for bv in list(tp.findall(tag("bidiVisual"))):
-                tp.remove(bv)
         rows = tbl.findall(tag("tr"))
         if rows:
             setprop(props(rows[0], "trPr"), "tblHeader", {"val": "1"}, TR_ORDER)
             for rnode in rows[1:]:
                 setprop(props(rnode, "trPr"), "cantSplit", {"val": "1"}, TR_ORDER)
-        for cp in tbl.xpath("./w:tr/w:tc/w:p", namespaces=NS):
+        for cp in table_paragraphs:
             _format_paragraph_bidi_and_spacing(cp, in_table=True)
         tables_formatted += 1
-
-    # Section-level bidi follows dominant document language (individual paragraphs override via w:bidi)
-    for sec in root.xpath(".//w:sectPr", namespaces=NS):
-        if sec.find(tag("sectPrChange")) is not None:
-            continue
-        existing_bidi = sec.find(tag("bidi"))
-        if doc_dir == "rtl":
-            if existing_bidi is None:
-                etree.SubElement(sec, tag("bidi"), {tag("val"): "1"})
-            else:
-                existing_bidi.set(tag("val"), "1")
-        elif existing_bidi is not None:
-            existing_bidi.set(tag("val"), "0")
 
     return {
         "document_dominant_language": doc_lang,
@@ -266,13 +264,14 @@ def _apply_academic_docx_formatting_in_place(root, *, arabic_font: str = "Tradit
     }
 
 
+def _palette_category(category: str, classification: str = "") -> str:
+    if classification == "SCIENTIFIC_REVIEW" and category not in {"scientific_hedging", "citation", "methodology"}:
+        return "scientific"
+    return category if category in CATEGORY_PALETTE else "style"
+
+
 def _category_style(category: str, classification: str = "", *, color_by_category: bool = False) -> tuple[str, bool, str]:
-    if classification == "SCIENTIFIC_REVIEW" and category != "scientific_hedging":
-        info = CATEGORY_PALETTE["scientific"]
-    else:
-        info = CATEGORY_PALETTE.get(category)
-    if info is None:
-        info = CATEGORY_PALETTE["spelling"]
+    info = CATEGORY_PALETTE[_palette_category(category, classification)]
     if not color_by_category:
         return "C00000", False, info["label_ar"]
     return info["color"], bool(info["strike"]), info["label_ar"]
@@ -369,9 +368,9 @@ def _make_legend_run(
         etree.SubElement(r_pr, tag("bCs"))
     if strike:
         etree.SubElement(r_pr, tag("strike"), {tag("val"): "1"})
+    etree.SubElement(r_pr, tag("noProof"))
     if color_hex:
         etree.SubElement(r_pr, tag("color"), {tag("val"): color_hex.upper()})
-    etree.SubElement(r_pr, tag("noProof"))
     if rtl:
         etree.SubElement(r_pr, tag("rtl"))
         etree.SubElement(r_pr, tag("lang"), {tag("val"): "en-US", tag("bidi"): "ar-SA"})
@@ -381,6 +380,135 @@ def _make_legend_run(
     t_el.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
     t_el.text = text
     return r_el
+
+
+def _key_paragraph(*, rtl, size_pt=11, alignment=None, after=0):
+    paragraph = etree.Element(tag("p"))
+    properties = props(paragraph, "pPr")
+    setprop(properties, "keepNext", {"val": 0}, P_ORDER)
+    setprop(properties, "keepLines", {"val": 1}, P_ORDER)
+    setprop(properties, "pageBreakBefore", {"val": 0}, P_ORDER)
+    setprop(properties, "bidi", {"val": int(rtl)}, P_ORDER)
+    setprop(properties, "jc", {"val": alignment or ("start" if rtl else "left")}, P_ORDER)
+    setprop(properties, "spacing", {"before": 0, "after": after, "line": 240, "lineRule": "auto"}, P_ORDER)
+    setprop(properties, "outlineLvl", {"val": 9}, P_ORDER)
+    mark = setprop(properties, "rPr", {}, P_ORDER)
+    for field in ("sz", "szCs"):
+        setprop(mark, field, {"val": 2 * size_pt}, R_ORDER)
+    return paragraph
+
+
+def _key_run(text, *, rtl, size_pt=11, bold=False, category=None):
+    palette = CATEGORY_PALETTE[category] if category else None
+    run = _make_legend_run(text, rtl=rtl, bold=bold, color_hex=palette["color"] if palette else "17243A",
+                           strike=bool(palette and palette["strike"]))
+    properties = props(run, "rPr")
+    setprop(properties, "rFonts", {"ascii": "Times New Roman", "hAnsi": "Times New Roman", "cs": "Arial"}, R_ORDER)
+    setprop(properties, "rtl", {"val": int(rtl)}, R_ORDER)
+    for field in ("sz", "szCs"):
+        setprop(properties, field, {"val": 2 * size_pt}, R_ORDER)
+    return run
+
+
+def _diagnostic_color_table():
+    table = etree.Element(tag("tbl"))
+    properties = etree.SubElement(table, tag("tblPr"))
+    widths = (4140, 1526, 4140)
+    setprop(properties, "bidiVisual", {"val": 0}, T_ORDER)
+    setprop(properties, "tblW", {"w": sum(widths), "type": "dxa"}, T_ORDER)
+    borders = setprop(properties, "tblBorders", {}, T_ORDER)
+    for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        etree.SubElement(borders, tag(side), {tag("val"): "single", tag("sz"): "4", tag("color"): "CFD8E5"})
+    setprop(properties, "tblLayout", {"type": "fixed"}, T_ORDER)
+    margins = setprop(properties, "tblCellMar", {}, T_ORDER)
+    for side, width in (("top", 108), ("left", 128), ("bottom", 108), ("right", 128)):
+        etree.SubElement(margins, tag(side), {tag("w"): str(width), tag("type"): "dxa"})
+    grid = etree.SubElement(table, tag("tblGrid"))
+    for width in widths:
+        etree.SubElement(grid, tag("gridCol"), {tag("w"): str(width)})
+
+    for category in (None, *CATEGORY_PALETTE):
+        row = etree.SubElement(table, tag("tr"))
+        row_properties = etree.SubElement(row, tag("trPr"))
+        setprop(row_properties, "cantSplit", {"val": 1}, TR_ORDER)
+        if category is None:
+            setprop(row_properties, "tblHeader", {"val": 1}, TR_ORDER)
+            labels = ("Review category", "Color", "فئة المراجعة")
+        else:
+            info = CATEGORY_PALETTE[category]
+            labels = (info["label_en"], f'#{info["color"]}', info["label_ar"])
+        for index, (width, label) in enumerate(zip(widths, labels)):
+            cell = etree.SubElement(row, tag("tc"))
+            cell_properties = etree.SubElement(cell, tag("tcPr"))
+            etree.SubElement(cell_properties, tag("tcW"), {tag("w"): str(width), tag("type"): "dxa"})
+            if category is None:
+                etree.SubElement(cell_properties, tag("shd"), {tag("val"): "clear", tag("fill"): "EDF2F8"})
+            rtl = index == 2
+            paragraph = _key_paragraph(rtl=rtl, size_pt=12, alignment="center" if index == 1 else None)
+            run = _key_run(label, rtl=rtl, size_pt=12, bold=category is None or index == 1,
+                            category=category if index == 1 else None)
+            if index == 1 and category:
+                strike = run.find("w:rPr/w:strike", NS)
+                if strike is not None:
+                    strike.getparent().remove(strike)
+            paragraph.append(run)
+            cell.append(paragraph)
+            if category is None and index == 1:
+                arabic_header = _key_paragraph(rtl=True, size_pt=12, alignment="center")
+                arabic_header.append(_key_run("اللون", rtl=True, size_pt=12, bold=True))
+                cell.append(arabic_header)
+    return table
+
+
+def _prepend_diagnostic_color_key(root):
+    """Insert a fixed bilingual first section and preserve the manuscript's numbering."""
+    body = root.find(tag("body"))
+    title_ar = _key_paragraph(rtl=True, size_pt=18, alignment="center", after=45)
+    title_en = _key_paragraph(rtl=False, size_pt=15, alignment="center", after=175)
+    bookmark_id = str(max((int(node.get(tag("id"))) for node in root.iter(tag("bookmarkStart"))
+                           if (node.get(tag("id")) or "").isdigit()), default=-1) + 1)
+    etree.SubElement(title_ar, tag("bookmarkStart"), {tag("id"): bookmark_id, tag("name"): DIAGNOSTIC_LEGEND_BOOKMARK})
+    title_ar.append(_key_run("مفتاح ألوان المراجعة", rtl=True, size_pt=18, bold=True))
+    etree.SubElement(title_ar, tag("bookmarkEnd"), {tag("id"): bookmark_id})
+    title_en.append(_key_run("Review Color Key", rtl=False, size_pt=15, bold=True))
+
+    example_ar = _key_paragraph(rtl=True, after=65)
+    setprop(props(example_ar, "pPr"), "spacing", {"before": 155}, P_ORDER)
+    example_en = _key_paragraph(rtl=False, after=145)
+    for paragraph, rtl, spans in (
+        (example_ar, True, (("مثال بالعربية  ", None), ("في حقيقة الأمر، ", "padding"), ("إستلم", "spelling"),
+                            (" ", None), ("الباحثين", "grammar"), (" العينة", None), (",", "punctuation"), (" ثم حللوها.", None))),
+        (example_en, False, (("English example  ", None), ("In point of fact, ", "padding"), ("the researchers ", None),
+                             ("recieved", "spelling"), (" the sample", None), (",", "punctuation"),
+                             (" and ", None), ("analyze", "grammar"), (" it.", None))),
+    ):
+        for index, (text, category) in enumerate(spans):
+            paragraph.append(_key_run(text, rtl=rtl, bold=index == 0, category=category))
+
+    guide_ar = _key_paragraph(rtl=True, after=65)
+    guide_en = _key_paragraph(rtl=False)
+    guide_ar.append(_key_run("طريقة الاستخدام  ", rtl=True, bold=True))
+    guide_ar.append(_key_run("افتح تعليق العبارة الملونة لقراءة الأصل والمقترح والسبب. للقبول أو الرفض استخدم تعقّب التغييرات في وورد.", rtl=True))
+    guide_en.append(_key_run("How to use  ", rtl=False, bold=True))
+    guide_en.append(_key_run("Open the marked passage’s comment to read the original wording, suggestion, and reason. Use the tracked Word copy to accept or reject edits.", rtl=False))
+
+    first_section = next(iter(body.xpath("./w:p/w:pPr/w:sectPr | ./w:sectPr", namespaces=NS)), None)
+    if first_section is None:
+        first_section = etree.SubElement(body, tag("sectPr"))
+    setprop(first_section, "type", {"val": "nextPage"}, SECT_ORDER)
+    page_numbering = first_section.find(tag("pgNumType"))
+    if page_numbering is None or page_numbering.get(tag("start")) is None:
+        setprop(first_section, "pgNumType", {"start": 1}, SECT_ORDER)
+
+    cover_section = etree.SubElement(props(guide_en, "pPr"), tag("sectPr"))
+    setprop(cover_section, "type", {"val": "nextPage"}, SECT_ORDER)
+    setprop(cover_section, "pgSz", {"w": 11906, "h": 16838, "orient": "portrait"}, SECT_ORDER)
+    setprop(cover_section, "pgMar", {"top": 1050, "right": 1050, "bottom": 1050, "left": 1050,
+                                     "header": 480, "footer": 480, "gutter": 0}, SECT_ORDER)
+    page = (title_ar, title_en, _diagnostic_color_table(), example_ar, example_en, guide_ar, guide_en)
+    for index, node in enumerate(page):
+        body.insert(index, node)
+    return sum(sum(1 for _ in node.iter(tag("p"))) for node in page)
 
 
 def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = False, legend_language: str = "auto") -> int:
@@ -398,17 +526,8 @@ def _prepend_legend_block(root, findings: list[dict], *, is_track_mode: bool = F
 
     counts: dict[str, int] = {}
     for f in findings:
-        cat_raw = f.get("category", "style")
-        if cat_raw == "scientific_hedging":
-            k = "scientific_hedging"
-        elif f.get("classification") == "SCIENTIFIC_REVIEW":
-            k = "scientific"
-        elif cat_raw in ("padding", "digression"):
-            k = "redundancy"
-        elif cat_raw in CATEGORY_PALETTE:
-            k = cat_raw
-        else:
-            k = "style"
+        category = _palette_category(f.get("category", "style"), f.get("classification", ""))
+        k = "redundancy" if category in ("padding", "digression") else category
         counts[k] = counts.get(k, 0) + 1
 
     ordered_cats = [
@@ -1235,9 +1354,9 @@ def _mark_paragraph_red_spans(
     author="SIRAG",
     author_by_category=False,
     timestamp=None,
+    default_direction="rtl",
+    fallback_reason=None,
 ):
-    for pe in list(p.findall(tag("proofErr"))):
-        p.remove(pe)
     orig_text = "".join(p.xpath("./w:r/w:t/text()", namespaces=NS))
     limit = len(orig_text)
     applied_ids = []
@@ -1267,8 +1386,6 @@ def _mark_paragraph_red_spans(
         cat = str(f.get("category", "spelling") or "spelling")
         cls = str(f.get("classification", "") or "")
         hex_c, strike_flag, lbl_ar = _category_style(cat, cls, color_by_category=color_by_category)
-        # Never color in-text citations red/decorative in diagnostic mode (keep anchored comment only)
-        eff_mark_red = mark_red and not (color_by_category and cat == "citation")
         fragments = []
         first_target_idx = None
         last_target_idx = None
@@ -1278,7 +1395,7 @@ def _mark_paragraph_red_spans(
             if seg_start > 0:
                 fragments.append(_clone_run_slice(rr, v[:seg_start], mark_red=False))
             first_target_idx = len(fragments) if first_target_idx is None else first_target_idx
-            fragments.append(_clone_run_slice(rr, v[seg_start:seg_end], mark_red=eff_mark_red, color_hex=hex_c, strike=strike_flag))
+            fragments.append(_clone_run_slice(rr, v[seg_start:seg_end], mark_red=mark_red, color_hex=hex_c, strike=strike_flag))
             last_target_idx = len(fragments) - 1
             if seg_end < len(v):
                 fragments.append(_clone_run_slice(rr, v[seg_end:], mark_red=False))
@@ -1302,7 +1419,11 @@ def _mark_paragraph_red_spans(
                 eff_author, eff_initials = resolve_review_author(
                     cat, cls, author=author, author_by_category=author_by_category
                 )
-                lines, rtl = format_researcher_comment_lines(f, is_tracked_rationale=False)
+                lines, rtl = format_researcher_comment_lines(
+                    f, is_tracked_rationale=False, fallback_reason=fallback_reason,
+                    rtl=_detect_paragraph_direction(orig_text, default_direction)=="rtl",
+                    english_category=CATEGORY_PALETTE[_palette_category(cat, cls)]["label_en"],
+                )
                 append_structured_comment(
                     clean_bundle,
                     cid=cid_used,
@@ -1311,6 +1432,7 @@ def _mark_paragraph_red_spans(
                     timestamp=timestamp or "2026-01-01T00:00:00Z",
                     lines=lines,
                     rtl=rtl,
+                    accent_color=hex_c if mark_red and color_by_category else None,
                 )
             else:
                 c_el = etree.SubElement(comments_el, tag("comment"), {**k_attr, tag("author"): comment_author})
@@ -1412,6 +1534,55 @@ def _attach_paragraph_comment(p_el: etree._Element, comments_el: etree._Element,
     _populate_comment_paragraph(cp, comment_text)
 
 
+def _write_review_package(z, target, changed, removed=()):
+    with zipfile.ZipFile(target, "x", compression=zipfile.ZIP_DEFLATED) as out:
+        for item in z.infolist():
+            if item.filename not in changed and item.filename not in removed:
+                out.writestr(item, z.read(item.filename))
+        for name, data in changed.items():
+            if name not in removed:
+                out.writestr(name, data)
+    with zipfile.ZipFile(target) as check:
+        safe_members(check)
+        if check.testzip() is not None:
+            raise RuntimeError("Invalid output DOCX package")
+
+
+def _require_manuscript_body(root):
+    if root.xpath(".//w:body//w:bookmarkStart[@w:name=$name]", namespaces=NS, name=DIAGNOSTIC_LEGEND_BOOKMARK):
+        raise ValueError("Use the original manuscript for applying edits or the approved File 2 for finalization")
+    for paragraph in root.xpath(".//w:body//w:p", namespaces=NS):
+        text = "".join(paragraph.xpath(".//w:t/text()", namespaces=NS))
+        if is_sirag_review_block_text(text):
+            raise ValueError("Use the original manuscript for applying edits or the approved File 2 for finalization")
+
+
+def _finalize_applied_docx(source, target, approved, expected_sha256):
+    if approved is not True or not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_sha256):
+        raise ValueError("Finalization requires approval and the SHA-256 of the reviewed File 2")
+    s = Path(source).resolve(strict=True)
+    t = Path(target) if target is not None else None
+    if s.suffix.lower() != ".docx" or t is None or t.suffix.lower() != ".docx" or t.exists() or t.is_symlink():
+        raise ValueError("Reviewed File 2 and new DOCX target required")
+    if digest(s) != expected_sha256.lower():
+        raise ValueError("Source SHA-256 differs from the approved File 2")
+    with zipfile.ZipFile(s) as z:
+        safe_members(z)
+        _require_manuscript_body(load_main(z))
+        changed = {}
+        removed, markers = strip_submission_markup(z, changed)
+        if digest(s) != expected_sha256.lower():
+            raise RuntimeError("File 2 changed during finalization")
+        _write_review_package(z, t, changed, removed)
+    return {
+        "status": "PARTIAL", "mode": "clean-revised-copy", "deliverable_profile": "clean-revised-copy",
+        "workflow_stage": "file_3_clean_final", "finalized_from_applied_copy": True,
+        "source_sha256": expected_sha256.lower(), "output_sha256": digest(t), "output_path": str(t),
+        "applied_count": 0, "review_comment_markers_removed": markers,
+        "pending_revisions": 0, "native_rendering": "NOT_RUN",
+    }
+
+
 def _apply_compound_spans_docx(
     source_path: Path,
     target_path: Path,
@@ -1420,12 +1591,15 @@ def _apply_compound_spans_docx(
     red_mode: bool = False,
     with_comments: bool = False,
     applied_was_now_comments: bool = False,
+    clean_submission: bool = False,
     format_academically: bool = False,
     review_run_id: str = "P14-RUN",
     color_by_category: bool = False,
     author: str = "SIRAG",
     author_by_category: bool = False,
     legend_language: str = "auto",
+    formatting_indices: set[int] | None = None,
+    expected_source_sha256: str | None = None,
 ) -> dict:
     """Apply multi-category approved span edits in a single atomic pass while keeping per-category evidence separated.
 
@@ -1440,9 +1614,11 @@ def _apply_compound_spans_docx(
     with zipfile.ZipFile(source_path) as z:
         safe_members(z)
         root = load_main(z)
+        if applied_was_now_comments or clean_submission:
+            _require_manuscript_body(root)
         paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
         doc_lang = _detect_document_language(root)
-        clean_bundle = prepare_comments_parts_safe(z) if applied_was_now_comments else None
+        clean_bundle = prepare_comments_parts_safe(z) if applied_was_now_comments and findings else None
         if clean_bundle is not None:
             comments_el = None
             next_cid = clean_bundle["next_id"]
@@ -1456,6 +1632,7 @@ def _apply_compound_spans_docx(
             by_para.setdefault(f["location"]["paragraph_index"], []).append(f)
 
         applied_ids = []
+        notes = []
         by_category: dict[str, list[str]] = {}
         for p_idx in sorted(by_para):
             p = paragraphs[p_idx]
@@ -1469,9 +1646,6 @@ def _apply_compound_spans_docx(
                     raise ValueError(f"Span text mismatch for {f['finding_id']}")
                 rep = f["suggestion"]
                 hex_c, strike_flag, lbl_ar = _category_style(f.get("category", "spelling"), f.get("classification", ""), color_by_category=color_by_category)
-                # In color_by_category review markup, deleted padding renders struck-through so text isn't hidden
-                disp_text = f["original"] if (red_mode and color_by_category and strike_flag and rep == "") else rep
-                expected_text = expected_text[:a] + disp_text + expected_text[b:]
                 runs = p.findall(tag("r"))
                 pos = 0
                 overlapping = []
@@ -1487,13 +1661,46 @@ def _apply_compound_spans_docx(
                 if not overlapping:
                     raise ValueError(f"Unable to map runs for {f['finding_id']}")
                 sigs = {signature(rr) for rr, _, _, _ in overlapping}
+                if applied_was_now_comments or clean_submission:
+                    if (not isinstance(rep, str) or rep == f["original"] or f["classification"] == "SCIENTIFIC_REVIEW"
+                            or f["category"] in {"scientific_hedging", "methodology", "citation"}):
+                        deferred_reason = "researcher_review"
+                    elif len(sigs) != 1:
+                        deferred_reason = "mixed_formatting_cross_run"
+                    elif _fact_tokens(expected_text) != _fact_tokens(expected_text[:a] + rep + expected_text[b:]):
+                        deferred_reason = "protected_fact_token_guard"
+                    else:
+                        deferred_reason = None
+                    if deferred_reason:
+                        notes.append({"finding_id": f["finding_id"], "reason": deferred_reason})
+                        if clean_bundle is not None:
+                            _, next_cid = _mark_paragraph_red_spans(
+                                p, [f], next_cid=next_cid, mark_red=False, clean_bundle=clean_bundle,
+                                author=author, author_by_category=author_by_category, timestamp=ts_now,
+                                default_direction="rtl" if doc_lang == "ar" else "ltr", fallback_reason=deferred_reason,
+                            )
+                        continue
                 if len(sigs) != 1:
                     raise ValueError(f"Mixed-formatting cross-run span refused safely for {f['finding_id']}")
+                # In color-by-category review markup a struck-through deletion retains its original text.
+                disp_text = f["original"] if (red_mode and color_by_category and strike_flag and rep == "") else rep
+                expected_text = expected_text[:a] + disp_text + expected_text[b:]
                 first_run = overlapping[0][0]
                 insert_at = p.index(first_run)
                 lo = overlapping[0][2]
                 prefix = overlapping[0][1][: a - lo]
                 suffix = overlapping[-1][1][b - overlapping[-1][2] :]
+                anchor_text, anchor_run = disp_text, first_run
+                if clean_bundle is not None and rep == "":
+                    # Anchor an executed deletion to the nearest surviving word.
+                    following = re.match(r"\s*\S+", suffix)
+                    preceding = re.search(r"\S+\s*$", prefix)
+                    if following:
+                        anchor_text, anchor_run = following.group(), overlapping[-1][0]
+                        suffix = suffix[following.end():]
+                    elif preceding:
+                        anchor_text = preceding.group()
+                        prefix = prefix[:preceding.start()]
                 for rr, _, _, _ in overlapping:
                     p.remove(rr)
                 nodes = []
@@ -1507,8 +1714,8 @@ def _apply_compound_spans_docx(
                     next_cid += 1
                     k_attr = {tag("id"): str(cid)}
                     nodes.append(etree.Element(tag("commentRangeStart"), k_attr))
-                    if disp_text:
-                        nodes.append(run_fragment(first_run, disp_text, mode="clean"))
+                    if anchor_text:
+                        nodes.append(run_fragment(anchor_run, anchor_text, mode="clean"))
                     nodes.append(etree.Element(tag("commentRangeEnd"), k_attr))
                     ref_r = etree.Element(tag("r"))
                     etree.SubElement(ref_r, tag("commentReference"), k_attr)
@@ -1516,19 +1723,19 @@ def _apply_compound_spans_docx(
                     p_is_rtl = _detect_paragraph_direction(orig_text, default_dir="rtl" if doc_lang == "ar" else "ltr") == "rtl"
                     c_author, c_initials = resolve_review_author(f.get("category", "style"), f.get("classification", ""), author=author, author_by_category=author_by_category)
                     if p_is_rtl:
-                        now_disp = "حُذف الحشو" if rep == "" else rep
+                        now_disp = "حُذف" if rep == "" else rep
                         c_lines = [
                             (f"تعديل مُنفَّذ — {lbl_ar}", ""),
                             ("كان ← أصبح: ", f"«{f['original']}» ← «{now_disp}»"),
-                            ("السبب: ", str(f.get("rationale", ""))),
+                            ("السبب: ", sanitize_researcher_rationale(str(f.get("rationale", "")))),
                         ]
                     else:
                         cat_en = CATEGORY_PALETTE.get(f.get("category", "style"), {}).get("label_en", f.get("category", "style"))
-                        now_disp = "[deleted padding]" if rep == "" else rep
+                        now_disp = "[deleted]" if rep == "" else rep
                         c_lines = [
                             (f"Applied Edit — {cat_en}", ""),
                             ("Was -> Now: ", f"\"{f['original']}\" -> \"{now_disp}\""),
-                            ("Reason: ", str(f.get("rationale", ""))),
+                            ("Reason: ", sanitize_researcher_rationale(str(f.get("rationale", "")))),
                         ]
                     append_structured_comment(clean_bundle, cid=cid, author=c_author, initials=c_initials, timestamp=ts_now, lines=c_lines, rtl=p_is_rtl)
                 elif comments_el is not None:
@@ -1570,12 +1777,13 @@ def _apply_compound_spans_docx(
             _prepend_legend_block(root, findings, legend_language=legend_language)
         citations_normalized_count = 0
         if not red_mode:
-            citations_normalized_count, _ = normalize_colored_citations_to_black(root, track_rpr_change=False)
+            citations_normalized_count, _ = normalize_colored_citations_to_black(
+                root, track_rpr_change=False, paragraph_indices=formatting_indices)
         formatting_summary = None
         if format_academically:
-            formatting_summary = _apply_academic_docx_formatting_in_place(root)
+            formatting_summary = _apply_academic_docx_formatting_in_place(root, paragraph_indices=formatting_indices)
         changed = {"word/document.xml": etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True), **extra_parts}
-        if clean_bundle is not None and applied_ids:
+        if clean_bundle is not None and (applied_ids or notes):
             changed["word/comments.xml"] = etree.tostring(clean_bundle["comments"], encoding="UTF-8", xml_declaration=True, standalone=True)
             if clean_bundle["comments_ext"] is not None:
                 changed["word/commentsExtended.xml"] = etree.tostring(clean_bundle["comments_ext"], encoding="UTF-8", xml_declaration=True, standalone=True)
@@ -1584,24 +1792,21 @@ def _apply_compound_spans_docx(
             changed.update(_update_settings_for_native_review(z, enable_track_revisions=False, enable_modern_comment_compat=True))
         elif comments_el is not None:
             changed["word/comments.xml"] = etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True)
-        with zipfile.ZipFile(target_path, "x", compression=zipfile.ZIP_DEFLATED) as out:
-            for item in z.infolist():
-                if item.filename not in changed:
-                    out.writestr(item, z.read(item.filename))
-            for fname, payload in changed.items():
-                out.writestr(fname, payload)
-
-    with zipfile.ZipFile(target_path) as check_z:
-        if check_z.testzip() is not None:
-            raise RuntimeError("Invalid output DOCX package")
+        removed, markers = strip_submission_markup(z, changed) if clean_submission else (set(), 0)
+        source_digest = digest(source_path)
+        if expected_source_sha256 is not None and source_digest != expected_source_sha256:
+            raise RuntimeError("Original manuscript changed during review output assembly")
+        _write_review_package(z, target_path, changed, removed)
 
     return {
         "status": "PARTIAL",
-        "source_sha256": digest(source_path),
+        "source_sha256": source_digest,
         "output_path": str(target_path),
         "output_sha256": digest(target_path),
         "applied_count": len(applied_ids),
         "applied_ids": applied_ids,
+        **({"deferred_findings": notes, "deferred_count": len(notes)} if applied_was_now_comments or clean_submission else {}),
+        **({"review_comment_markers_removed": markers, "pending_revisions": 0} if clean_submission else {}),
         "citations_normalized_to_black_count": citations_normalized_count,
         **({"academic_formatting": formatting_summary} if formatting_summary is not None else {}),
         "category_evidence_summary": {cat: {"count": len(ids), "finding_ids": ids} for cat, ids in sorted(by_category.items())},
@@ -1636,9 +1841,15 @@ def run_unified_review(
     track_categories=None,
     format_academically=False,
     legend_language="auto",
+    finalize_applied=False,
 ):
     if mode not in SUPPORTED_REVIEW_MODES:
         raise ValueError(f"Unsupported review mode: {mode}")
+    if finalize_applied:
+        if mode != "clean-revised-copy" or any((categories, finding_ids, paragraph_indices, skip_paragraph_indices,
+                                                extra_findings, diacritization_mode, format_academically, categorized_report)):
+            raise ValueError("File 2 finalization accepts no new review or formatting instructions")
+        return _finalize_applied_docx(source, target, approved, expected_sha256)
     if mode == "decision-audit":
         if target is not None:
             raise ValueError("decision-audit is read-only and does not accept a target path")
@@ -1700,6 +1911,10 @@ def run_unified_review(
     citation_graph = audit.get("manuscript_citation_graph")
     citation_report = {"manuscript_citation_graph": citation_graph} if citation_graph is not None else {}
     eligible_findings = []
+    formatting_indices = None
+    if paragraph_indices is not None or skip_paragraph_indices:
+        formatting_indices = set(paragraph_indices if paragraph_indices is not None else range(audit["paragraphs_total"]))
+        formatting_indices.difference_update(skip_paragraph_indices or ())
     for f in audit["findings"]:
         if selected_set is not None:
             if f["finding_id"] in selected_set:
@@ -1896,41 +2111,42 @@ def run_unified_review(
     if mode in ("mark-red", "red-comments"):
         if t.suffix.lower() != ".docx":
             raise ValueError("DOCX output path required")
-        use_clean_comments = (mode == "red-comments") and bool(color_by_category or author_by_category)
+        diagnostic = mode == "red-comments"
+        effective_author = "Reviewer" if diagnostic and not (color_by_category or author_by_category) and author == "SIRAG" else author
+        color_by_category = diagnostic or color_by_category
         with zipfile.ZipFile(s) as z:
             safe_members(z)
             root = load_main(z)
+            if diagnostic:
+                _require_manuscript_body(root)
             paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
-            clean_bundle = None
-            comments_el = None
-            extra_parts = {}
-            next_cid = 0
-            if use_clean_comments:
-                clean_bundle = prepare_comments_parts_safe(z)
-                next_cid = clean_bundle["next_id"]
-                extra_parts = dict(clean_bundle["extra_parts"])
-            elif mode == "red-comments":
-                comments_el, next_cid, extra_parts = _prepare_comments_part(z, z.namelist())
+            clean_bundle = prepare_comments_parts_safe(z) if diagnostic and eligible_findings else None
+            next_cid = clean_bundle["next_id"] if clean_bundle else 0
+            extra_parts = clean_bundle["extra_parts"] if clean_bundle else {}
             from datetime import datetime, timezone
             ts_now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             by_para = {}
             for f in eligible_findings:
                 by_para.setdefault(f["location"]["paragraph_index"], []).append(f)
             marked_ids = []
+            default_direction = "rtl" if _detect_document_language(root) == "ar" else "ltr"
             for p_idx in sorted(by_para):
                 ids_done, next_cid = _mark_paragraph_red_spans(
                     paragraphs[p_idx],
                     by_para[p_idx],
-                    comments_el,
-                    next_cid,
+                    next_cid=next_cid,
                     color_by_category=color_by_category,
                     clean_bundle=clean_bundle,
-                    author=author,
+                    author=effective_author,
                     author_by_category=author_by_category,
                     timestamp=ts_now,
+                    default_direction=default_direction,
                 )
                 marked_ids.extend(ids_done)
-            if color_by_category:
+            legend_offset = 0
+            if diagnostic:
+                legend_offset = _prepend_diagnostic_color_key(root)
+            elif color_by_category and marked_ids:
                 _prepend_legend_block(root, eligible_findings, is_track_mode=False, legend_language=legend_language)
             doc_bytes = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
             changed = {"word/document.xml": doc_bytes, **extra_parts}
@@ -1940,22 +2156,15 @@ def run_unified_review(
                     changed["word/commentsExtended.xml"] = etree.tostring(clean_bundle["comments_ext"], encoding="UTF-8", xml_declaration=True, standalone=True)
                 if clean_bundle["comments_ids"] is not None:
                     changed["word/commentsIds.xml"] = etree.tostring(clean_bundle["comments_ids"], encoding="UTF-8", xml_declaration=True, standalone=True)
-                changed.update(_update_settings_for_native_review(z, enable_track_revisions=False, enable_modern_comment_compat=True))
-            elif comments_el is not None:
-                changed["word/comments.xml"] = etree.tostring(comments_el, encoding="UTF-8", xml_declaration=True, standalone=True)
-            with zipfile.ZipFile(t, "x", compression=zipfile.ZIP_DEFLATED) as out:
-                for item in z.infolist():
-                    if item.filename not in changed:
-                        out.writestr(item, z.read(item.filename))
-                for fname, payload in changed.items():
-                    out.writestr(fname, payload)
-        with zipfile.ZipFile(t) as check_z:
-            if check_z.testzip() is not None:
-                raise RuntimeError("Invalid output DOCX package")
+            if digest(s) != audit["source_sha256"]:
+                raise RuntimeError("Original manuscript changed during diagnostic output assembly")
+            _write_review_package(z, t, changed)
         return {
             "status": "PARTIAL",
             "mode": mode,
             "color_by_category": color_by_category,
+            **({"legend_language": "ar-en", "legend_categories": list(CATEGORY_PALETTE),
+                "legend_paragraph_offset": legend_offset} if diagnostic else {}),
             **({"categorized_report_path": categorized_report_written} if categorized_report_written else {}),
             "source_sha256": audit["source_sha256"],
             "output_path": str(t),
@@ -1968,19 +2177,17 @@ def run_unified_review(
             "paragraphs_excluded": audit["paragraphs_excluded"],
             "native_rendering": "NOT_RUN",
             "word_actionability_note": "Passive visual/comment mode: clicking Reply or Resolve in Microsoft Word does not edit manuscript text. Use mode='track-and-comments' for native Word Accept/Reject Track Changes.",
-            "limitations": "Original text unchanged; #C00000 marking applied cleanly on copy. Visual rendering in Microsoft Word/LibreOffice requires separate inspection.",
+            "limitations": ("The fixed bilingual diagnostic key precedes the manuscript. Review annotations preserve original wording. Verify pagination in the intended editor."
+                            if diagnostic else "Visual marks preserve original wording. Verify pagination in the intended editor."),
         }
 
     if mode == "applied-formatted-comments":
         if approved is not True or t.suffix.lower() != ".docx":
             raise ValueError("Explicit approved=True and new DOCX target required for applied-formatted-comments")
-        replaceable = [f for f in eligible_findings if isinstance(f.get("suggestion"), str) and f["suggestion"] != f["original"]]
-        if not replaceable:
-            raise ValueError("No eligible replacement edits found within requested selection")
         res = _apply_compound_spans_docx(
             s,
             t,
-            replaceable,
+            eligible_findings,
             red_mode=False,
             with_comments=False,
             applied_was_now_comments=True,
@@ -1990,6 +2197,8 @@ def run_unified_review(
             author=author,
             author_by_category=author_by_category,
             legend_language=legend_language,
+            formatting_indices=formatting_indices,
+            expected_source_sha256=audit["source_sha256"],
         )
         if categorized_report_written:
             res["categorized_report_path"] = categorized_report_written
@@ -2009,7 +2218,7 @@ def run_unified_review(
         if approved is not True or t.suffix.lower() != ".docx":
             raise ValueError(f"Explicit approved=True and new DOCX target required for {mode}")
         replaceable = [f for f in eligible_findings if isinstance(f.get("suggestion"), str) and f["suggestion"] != f["original"]]
-        if not replaceable:
+        if not replaceable and mode != "clean-revised-copy":
             raise ValueError("No eligible replacement edits found within requested selection")
         distinct_cats = sorted({f["category"] for f in replaceable})
         if mode == "corrected-copy" and not format_academically and len(distinct_cats) == 1 and distinct_cats[0] in CATS:
@@ -2043,13 +2252,16 @@ def run_unified_review(
         res = _apply_compound_spans_docx(
             s,
             t,
-            replaceable,
+            eligible_findings if mode == "clean-revised-copy" else replaceable,
             red_mode=(mode == "red-corrected-copy"),
             with_comments=(mode == "red-corrected-copy"),
+            clean_submission=(mode == "clean-revised-copy"),
             format_academically=bool(format_academically and mode != "red-corrected-copy"),
             review_run_id=review_run_id,
             color_by_category=color_by_category,
             legend_language=legend_language,
+            formatting_indices=formatting_indices,
+            expected_source_sha256=audit["source_sha256"],
         )
         if categorized_report_written:
             res["categorized_report_path"] = categorized_report_written
@@ -2081,6 +2293,9 @@ def run_unified_review(
             color_by_category=color_by_category,
             category_palette=CATEGORY_PALETTE,
             legend_builder=_prepend_legend_block,
+            format_document=(lambda root: _apply_academic_docx_formatting_in_place(root, paragraph_indices=formatting_indices))
+            if format_academically else None,
+            paragraph_indices=formatting_indices,
         )
         if categorized_report_written:
             res["categorized_report_path"] = categorized_report_written
@@ -2108,6 +2323,7 @@ def run_unified_review(
             color_by_category=color_by_category,
             category_palette=CATEGORY_PALETTE,
             legend_builder=_prepend_legend_block,
+            paragraph_indices=formatting_indices,
         )
         if res["tracked_count"] == 0:
             raise ValueError("No eligible edits available for Track Changes")
@@ -2338,6 +2554,7 @@ def main():
     p.add_argument("--review-manifest", help="Path to write (track/track-and-comments) or read (decision-audit) review_manifest.json")
     p.add_argument("--track-categories", nargs="+", help="Optional subset of direct categories allowed for Track Changes (others stay comments)")
     p.add_argument("--format-academically", action="store_true", help="Apply full academic DOCX formatting & per-paragraph RTL/LTR (File 2 / File 3)")
+    p.add_argument("--finalize-applied", action="store_true", help="Create File 3 from the exact approved File 2 without running review again")
     p.add_argument("--legend-language", choices=("auto", "ar", "en"), default="auto", help="Language/direction for File 1 color legend page")
     p.add_argument("--benchmark", action="store_true", help="Evaluate a local JSON corpus of annotated text spans")
     p.add_argument("--m2-benchmark", action="store_true", help="Compare exact suggestions with local single-annotator M2 edits")
@@ -2369,7 +2586,7 @@ def main():
     if a.source == "-":
         if a.diacritization_mode is not None or "diacritization" in (a.categories or ()):
             p.error("Diacritization manuscript review requires a DOCX source")
-        if a.mode != "audit" or a.target or a.findings or a.finding_ids or a.paragraph_indices is not None or a.expected_sha256 is not None:
+        if a.mode != "audit" or a.target or a.findings or a.finding_ids or a.paragraph_indices is not None or a.expected_sha256 is not None or a.finalize_applied:
             p.error("Stdin supports read-only text audit")
         import sys
         text = sys.stdin.read(1_000_001)
@@ -2404,6 +2621,7 @@ def main():
         track_categories=a.track_categories,
         format_academically=a.format_academically,
         legend_language=a.legend_language,
+        finalize_applied=a.finalize_applied,
     )
     print(json.dumps(out, ensure_ascii=False, indent=2))
 

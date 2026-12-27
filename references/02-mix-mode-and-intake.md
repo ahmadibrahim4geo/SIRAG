@@ -78,16 +78,15 @@ SIRAG **cannot** declare review complete while any of these 10 items lacks an ex
 6. **File 2 revision display** *(before File 2)*: Applied & formatted with no inline colors + `'كان ← أصبح'` (`'Was -> Now'`) margin comments (Recommended) OR optional interactive Word Track Changes (`track-and-comments`).
 
 #### C. The 3-File Non-Destructive Pipeline (Original Never Touched)
-1. **File 1 — Diagnostic Color-Coded Copy (`red-comments` + `color_by_category=true`):**
-   - Original text and original layout (alignment, spacing, image positions) stay **100% untouched**.
-   - High-contrast category colors + margin comments (`الأصل ← المقترح + السبب` / `Original -> Suggestion + Reason`).
-   - Cover-sheet color legend page with a **colored example for every category** + page break; language & direction automatically match the manuscript's dominant language (Arabic RTL or English LTR).
+1. **File 1 — Diagnostic Color-Coded Copy (`red-comments`):**
+   - Start every diagnostic DOCX with the same separate Arabic–English color key, even when no issues are found. Include the complete palette, parallel examples, and instructions in both languages. Set Arabic RTL and English LTR within the page. Keep the original wording and layout behind the key.
+   - Use the category color as the font color on the exact word or phrase and inside its anchored comment heading. Use purple strikethrough for filler and redundancy, burnt orange `#A84300` for citation and bibliography, and slate `#334155` for methodology and scientific hedging. Label diacritization as applying to Arabic text. Comments name the issue, proposed change and reason.
+   - In Word, Reply and Resolve manage a comment. Use Accept and Reject on the native Track Changes in the interactive File 2.
 2. **File 2 — Applied & Academically Formatted Copy With Margin Comments (`applied-formatted-comments`; optional `track-and-comments`):**
-   - Approved edits applied directly; **zero inline category colors** and no legend page.
-   - Margin comments show **`كان ← أصبح + السبب`** (`Was -> Now + Reason`) using classic `word/comments.xml` + Modern Comments support.
-   - **Full Academic Formatting applied:** real Word Heading styles, uniform spacing & `widowControl`, non-overlapping inline/top-bottom images with `keepNext` (no text hidden under images), repeating table headers (`tblHeader`) & `cantSplit`, real captions, black citations (`#000000`), and **per-paragraph RTL/LTR bidi** (Arabic abstract/body = RTL; English abstract/body = LTR even in the same file; mixed-script Latin tokens preserved).
-3. **File 3 — Final Clean Formatted Copy (`clean-revised-copy` with `format_academically=true`):**
-   - Zero colors, zero comments, full academic formatting & per-paragraph RTL/LTR preserved, ready for submission.
+   - Apply approved language corrections directly. Show `كان ← أصبح + السبب` or `Was → Now + Reason` for executed edits. Scientific decisions and corrections spanning incompatible styles stay visible as review notes. Keep existing author graphics and styles and apply the agreed formatting and paragraph-level RTL/LTR in scope.
+   - If the researcher wants to accept or reject changes, generate `track-and-comments` with `format_academically=true`. In Word open Review and choose All Markup. Use Accept/Reject on the revision in the body. A replacement has a deletion and an insertion. Include both parts of the marked replacement when deciding on it as one edit. Read-only scientific notes have their own Reply/Resolve controls.
+3. **File 3 — Final Clean Formatted Copy (`clean-revised-copy` with `finalize_applied=true`):**
+   - Pass the approved File 2 as `source_path` with its exact `expected_sha256`, `write_approved=true`, `edits_approved=true`, and a new `target_path`. Finalization removes review comments from every part and carries forward the exact approved prose and formatting. Finish Word Accept/Reject decisions before finalizing an interactive File 2. Verify the final layout and pending scientific decisions before submission.
 - **Office / LibreOffice Compatibility Matrix:** Classic `word/comments.xml` + explicit paragraph/run bidi (`w:bidi` / `w:rtl`). Verification targets: `Word 2016`, `Word 2019 / 2021`, `Microsoft 365`, `LibreOffice Writer (latest stable)`. Any host not actually tested on the current build MUST be disclosed as `NOT_RUN`.
 
 ---

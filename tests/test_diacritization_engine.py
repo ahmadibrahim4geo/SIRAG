@@ -154,8 +154,15 @@ class TestDiacritizationEngine(unittest.TestCase):
         # Cold cache must fail gracefully to [] without crashing
         import os
         import tempfile
-        from unittest.mock import patch
-        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"SIRAG_CACHE_DIR": tmp}):
+        cache_var = "SIRAG_CACHE_DIR"
+        previous_cache = os.environ.get(cache_var)
+        if previous_cache is None:
+            self.addCleanup(os.environ.pop, cache_var, None)
+        else:
+            self.addCleanup(os.environ.__setitem__, cache_var, previous_cache)
+        # Restoring the entire environment can drop empty values used by Git on Windows.
+        with tempfile.TemporaryDirectory() as tmp:
+            os.environ[cache_var] = tmp
             self.assertEqual(find_unmarked_quran_spans(sent), [])
             self.assertIsInstance(find_protected_ranges(sent, protect_quotes=True), list)
 

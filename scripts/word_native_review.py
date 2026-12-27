@@ -18,12 +18,14 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import posixpath
 import re
 import secrets
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 from lxml import etree
 
@@ -41,6 +43,83 @@ XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 W_REL_COMMENTS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments"
 W_REL_COMMENTS_EXT = "http://schemas.microsoft.com/office/2011/relationships/commentsExtended"
 W_REL_SETTINGS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings"
+
+COMMENT_PART_KINDS = frozenset(("comments", "commentsExtended", "commentsIds", "commentsExtensible", "people"))
+COMMENT_MARKERS = {tag(name) for name in ("commentRangeStart", "commentRangeEnd", "commentReference", "annotationRef")}
+PENDING_REVISION_NAMES = (
+    "ins", "del", "moveFrom", "moveTo", "moveFromRangeStart", "moveFromRangeEnd",
+    "moveToRangeStart", "moveToRangeEnd", "cellIns", "cellDel", "cellMerge", "numberingChange",
+    "customXmlInsRangeStart", "customXmlInsRangeEnd", "customXmlDelRangeStart", "customXmlDelRangeEnd",
+    "customXmlMoveFromRangeStart", "customXmlMoveFromRangeEnd", "customXmlMoveToRangeStart", "customXmlMoveToRangeEnd",
+    "rPrChange", "pPrChange", "sectPrChange", "tblPrChange", "tblGridChange", "tblPrExChange", "trPrChange", "tcPrChange",
+)
+PENDING_REVISION_TAGS = {tag(name) for name in PENDING_REVISION_NAMES}
+PENDING_REVISION_TAGS.update(f"{{{W14_NS}}}{name}" for name in ("conflictIns", "conflictDel"))
+
+
+def strip_submission_markup(z: zipfile.ZipFile, changed: dict[str, bytes]) -> tuple[set[str], int]:
+    """Strip Word review comments across the package. Require explicit resolution of tracked edits."""
+    names = set(z.namelist())
+    removed = {f"word/{kind}.xml" for kind in COMMENT_PART_KINDS} & names
+    marker_count = 0
+
+    def load_part(name):
+        raw = changed[name] if name in changed else z.read(name)
+        if b"<!DOCTYPE" in raw.upper():
+            raise ValueError("DTD not allowed in DOCX review parts")
+        return etree.fromstring(raw, parser())
+
+    def save_part(name, root):
+        changed[name] = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
+
+    for name in z.namelist():
+        if not name.endswith(".rels"):
+            continue
+        root = load_part(name)
+        relationships = [node for node in root if node.get("Type", "").rsplit("/", 1)[-1] in COMMENT_PART_KINDS]
+        for node in relationships:
+            if node.get("TargetMode") != "External":
+                target = unquote(node.get("Target", ""))
+                owner_dir = posixpath.dirname(posixpath.dirname(name))
+                part = posixpath.normpath(posixpath.join(owner_dir, target)).lstrip("/")
+                if part in names and part not in removed:
+                    kind = node.get("Type").rsplit("/", 1)[-1]
+                    expected_root = "commentsEx" if kind == "commentsExtended" else kind
+                    if etree.QName(load_part(part)).localname != expected_root:
+                        raise ValueError("Unsupported comment relationship target in submission copy")
+                    removed.add(part)
+            root.remove(node)
+        if relationships:
+            save_part(name, root)
+    removed &= names
+    removed.update(posixpath.join(posixpath.dirname(name), "_rels", posixpath.basename(name) + ".rels")
+                   for name in tuple(removed))
+    types = load_part("[Content_Types].xml")
+    overrides = [node for node in types if unquote(node.get("PartName", "")).lstrip("/") in removed]
+    for node in overrides:
+        types.remove(node)
+    if overrides:
+        save_part("[Content_Types].xml", types)
+
+    for name in z.namelist():
+        if name in removed or not name.startswith("word/") or not name.endswith(".xml"):
+            continue
+        root = load_part(name)
+        if any(el.tag in PENDING_REVISION_TAGS for el in root.iter()):
+            raise ValueError("Resolve existing tracked revisions before creating a clean submission copy")
+        markers = [el for el in root.iter() if el.tag in COMMENT_MARKERS]
+        marker_count += len(markers)
+        for el in markers:
+            parent = el.getparent()
+            parent.remove(el)
+            if parent.tag == tag("r") and all(child.tag == tag("rPr") for child in parent):
+                parent.getparent().remove(parent)
+        tracking = root.find(tag("trackRevisions")) if root.tag == tag("settings") else None
+        if tracking is not None:
+            root.remove(tracking)
+        if markers or tracking is not None:
+            save_part(name, root)
+    return removed, marker_count
 
 EXT_NS = {
     "w": W_NS,
@@ -205,10 +284,14 @@ def find_colored_citation_spans(p: etree._Element) -> list[dict[str, Any]]:
         return []
     plain_runs: list[tuple[etree._Element, str, int, int]] = []
     pos = 0
+    if p.xpath("ancestor::w:sdt|.//w:fldChar|.//w:instrText|.//w:fldSimple|.//w:hyperlink", namespaces=NS):
+        return []
     for r in p.findall(tag("r")):
         t_el = r.find(tag("t"))
         if t_el is None or t_el.text is None:
             continue
+        if len(r.findall(tag("t"))) != 1 or any(child.tag not in (tag("rPr"), tag("t")) for child in r):
+            return []
         v = t_el.text
         plain_runs.append((r, v, pos, pos + len(v)))
         pos += len(v)
@@ -238,6 +321,7 @@ def normalize_colored_citations_to_black(
     author: str = "SIRAG",
     timestamp: str | None = None,
     next_id: int = 1,
+    paragraph_indices: set[int] | None = None,
 ) -> tuple[int, int]:
     """Normalize non-black (e.g., red/green) in-text citations across single or split runs to academic black (#000000).
 
@@ -247,7 +331,9 @@ def normalize_colored_citations_to_black(
     """
     ts = timestamp or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     normalized = 0
-    for p in root.xpath(".//w:body//w:p", namespaces=NS):
+    for index, p in enumerate(root.xpath(".//w:body//w:p", namespaces=NS)):
+        if paragraph_indices is not None and index not in paragraph_indices:
+            continue
         hits = find_colored_citation_spans(p)
         if not hits:
             continue
@@ -387,6 +473,7 @@ def _make_comment_paragraph(
     *,
     rtl: bool,
     para_id: str | None = None,
+    accent_color: str | None = None,
 ) -> list[etree._Element]:
     """Build clean multi-paragraph OOXML comment content with proper RTL/bidi and language tags."""
     paragraphs: list[etree._Element] = []
@@ -396,13 +483,14 @@ def _make_comment_paragraph(
             p_el.set(f"{{{W14_NS}}}paraId", para_id)
             p_el.set(f"{{{W14_NS}}}textId", "77777777")
         p_pr = etree.SubElement(p_el, tag("pPr"))
-        if rtl:
-            etree.SubElement(p_pr, tag("bidi"), {tag("val"): "1"})
+        etree.SubElement(p_pr, tag("bidi"), {tag("val"): "1" if rtl else "0"})
         if label:
             r_lbl = etree.SubElement(p_el, tag("r"))
             r_pr_l = etree.SubElement(r_lbl, tag("rPr"))
             etree.SubElement(r_pr_l, tag("b"))
             etree.SubElement(r_pr_l, tag("bCs"))
+            if idx == 0 and accent_color is not None:
+                etree.SubElement(r_pr_l, tag("color"), {tag("val"): accent_color})
             if rtl:
                 etree.SubElement(r_pr_l, tag("rtl"))
                 etree.SubElement(r_pr_l, tag("lang"), {tag("val"): "en-US", tag("bidi"): "ar-SA"})
@@ -431,6 +519,8 @@ def format_researcher_comment_lines(
     *,
     is_tracked_rationale: bool,
     fallback_reason: str | None = None,
+    rtl: bool = True,
+    english_category: str = "Review note",
 ) -> tuple[list[tuple[str, str]], bool]:
     """Return structured, human-readable (label, text) lines and rtl flag for a Word comment."""
     cat = str(finding.get("category", "style") or "style")
@@ -442,9 +532,18 @@ def format_researcher_comment_lines(
     dd = finding.get("diacritic_diff")
     diff_summary = dd.get("summary_ar") if isinstance(dd, dict) and dd.get("summary_ar") else ""
 
-    rtl = _is_rtl_text(rationale) or _is_rtl_text(original) or _is_rtl_text(str(suggestion or "")) or True
-
     lines: list[tuple[str, str]] = []
+    if not rtl:
+        heading = "Proposed edit" if is_tracked_rationale else "Review note"
+        lines.append((f"{heading} — {english_category}", ""))
+        if isinstance(suggestion, str) and suggestion != original:
+            lines.append(("Original → Suggestion: ", f"“{original}” → “{suggestion}”" if suggestion else f"Delete “{original}”"))
+        else:
+            lines.append(("Action: ", "Review with the researcher."))
+        lines.append(("Reason: ", rationale))
+        if fallback_reason == "mixed_formatting_cross_run":
+            lines.append(("Formatting: ", "Review the proposed change across differently formatted runs."))
+        return lines, False
     if is_tracked_rationale:
         lines.append((f"تعديل مقترح — {lbl_ar}", ""))
         if suggestion == "":
@@ -503,7 +602,9 @@ def _collect_existing_ids(z: zipfile.ZipFile) -> tuple[int, set[str]]:
 def prepare_comments_parts_safe(z: zipfile.ZipFile) -> dict[str, Any]:
     """Load or create word/comments.xml while safely preserving existing and Modern Comments parts."""
     namelist = set(z.namelist())
-    rels = etree.fromstring(z.read("word/_rels/document.xml.rels"), parser())
+    rel_path = "word/_rels/document.xml.rels"
+    rels = (etree.fromstring(z.read(rel_path), parser()) if rel_path in namelist else
+            etree.Element(f"{{{R_NS}}}Relationships", nsmap={None: R_NS}))
     types = etree.fromstring(z.read("[Content_Types].xml"), parser())
     rel_existing = [x for x in rels if x.get("Type") == W_REL_COMMENTS]
     extra_parts: dict[str, bytes] = {}
@@ -584,6 +685,7 @@ def append_structured_comment(
     timestamp: str,
     lines: list[tuple[str, str]],
     rtl: bool,
+    accent_color: str | None = None,
 ) -> str:
     """Append a structured RTL/LTR comment and synchronize Modern Comments parts if present."""
     comments_el = bundle["comments"]
@@ -598,7 +700,7 @@ def append_structured_comment(
             tag("date"): timestamp,
         },
     )
-    for p_el in _make_comment_paragraph(lines, rtl=rtl, para_id=para_id):
+    for p_el in _make_comment_paragraph(lines, rtl=rtl, para_id=para_id, accent_color=accent_color):
         c_el.append(p_el)
 
     if bundle["comments_ext"] is not None:
@@ -629,8 +731,19 @@ def _update_settings_for_native_review(
     settings = etree.fromstring(z.read("word/settings.xml"), parser())
     modified = False
     if enable_track_revisions:
-        if settings.find(tag("trackRevisions")) is None:
-            settings.insert(0, etree.Element(tag("trackRevisions")))
+        following = {tag(name) for name in (
+            "doNotTrackMoves", "doNotTrackFormatting", "documentProtection", "autoFormatOverride", "styleLockTheme",
+            "styleLockQFSet", "defaultTabStop", "autoHyphenation", "characterSpacingControl", "savePreviewPicture",
+            "updateFields", "footnotePr", "endnotePr", "compat", "docVars", "rsids", "mathPr", "themeFontLang",
+        )}
+        tracking = settings.find(tag("trackRevisions"))
+        if tracking is None:
+            item = etree.Element(tag("trackRevisions"))
+            successor = next((child for child in settings if child.tag in following), None)
+            settings.insert(settings.index(successor) if successor is not None else len(settings), item)
+            modified = True
+        elif tracking.get(tag("val")) in ("0", "false", "off"):
+            tracking.set(tag("val"), "1")
             modified = True
         rev_view = settings.find(tag("revisionView"))
         if rev_view is None:
@@ -638,7 +751,7 @@ def _update_settings_for_native_review(
                 tag("revisionView"),
                 {tag("markup"): "1", tag("comments"): "1", tag("insDel"): "1", tag("formatting"): "1"},
             )
-            settings.insert(0, rev_view)
+            settings.insert(settings.index(settings.find(tag("trackRevisions"))), rev_view)
             modified = True
         else:
             for attr in ("markup", "comments", "insDel"):
@@ -749,6 +862,8 @@ def apply_native_word_review(
     category_palette: dict[str, dict[str, Any]] | None = None,
     legend_builder: Any = None,
     normalize_citation_colors: bool = True,
+    format_document=None,
+    paragraph_indices: set[int] | None = None,
 ) -> dict[str, Any]:
     """Generate a native Microsoft Word review copy with span-level Track Changes + RTL Comments."""
     s = Path(source_path).resolve(strict=True)
@@ -794,6 +909,7 @@ def apply_native_word_review(
     with zipfile.ZipFile(s) as z:
         safe_members(z)
         root = load_main(z)
+        formatting_summary = format_document(root) if format_document is not None else None
         paragraphs = root.xpath(".//w:body//w:p", namespaces=NS)
         bundle = prepare_comments_parts_safe(z)
         next_id = bundle["next_id"]
@@ -858,6 +974,8 @@ def apply_native_word_review(
 
                 cat = str(f.get("category", "style") or "style")
                 classification = str(f.get("classification", "") or "")
+                comment_rtl = len(_ARABIC_RE.findall(orig_text)) >= len(re.findall(r"[A-Za-z]", orig_text))
+                english_category = (category_palette or {}).get(cat, {}).get("label_en", "Review note")
                 eff_author, eff_initials = resolve_review_author(
                     cat, classification, author=author, author_by_category=author_by_category
                 )
@@ -936,7 +1054,8 @@ def apply_native_word_review(
                         ref_r = etree.Element(tag("r"))
                         etree.SubElement(ref_r, tag("commentReference"), k_attr)
                         nodes.append(ref_r)
-                        lines, rtl = format_researcher_comment_lines(f, is_tracked_rationale=True)
+                        lines, rtl = format_researcher_comment_lines(f, is_tracked_rationale=True, rtl=comment_rtl,
+                                                                     english_category=english_category)
                         para_id_used = append_structured_comment(
                             bundle,
                             cid=cid_used,
@@ -1020,7 +1139,8 @@ def apply_native_word_review(
                             nodes_c.append(ref_r)
 
                     lines, rtl = format_researcher_comment_lines(
-                        f, is_tracked_rationale=False, fallback_reason=fallback_reason
+                        f, is_tracked_rationale=False, fallback_reason=fallback_reason, rtl=comment_rtl,
+                        english_category=english_category,
                     )
                     para_id_used = append_structured_comment(
                         bundle,
@@ -1138,6 +1258,7 @@ def apply_native_word_review(
                 author=cit_norm_author,
                 timestamp=timestamp,
                 next_id=next_id,
+                paragraph_indices=paragraph_indices,
             )
 
         # Optional top RTL color-legend mini-table + one-time Word usage guide (never repeated in comments)
@@ -1193,6 +1314,7 @@ def apply_native_word_review(
         "review_run_id": review_run_id,
         "generated_at": timestamp,
         "mode": "track-and-comments" if hybrid else "track",
+        **({"academic_formatting": formatting_summary} if formatting_summary is not None else {}),
         "source_path": str(s),
         "source_sha256": before_sha,
         "output_path": str(t),
@@ -1223,6 +1345,7 @@ def apply_native_word_review(
         "status": "PARTIAL",
         "mode": "track-and-comments" if hybrid else "track",
         "deliverable_profile": "native-word-hybrid-review" if hybrid else "native-word-track-changes",
+        **({"academic_formatting": formatting_summary} if formatting_summary is not None else {}),
         "review_run_id": review_run_id,
         "source_sha256": before_sha,
         "output_path": str(t),

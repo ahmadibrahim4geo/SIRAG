@@ -654,7 +654,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "sirag_review_manuscript",
-    description: "Review raw text or an authorized .docx manuscript via SIRAG's unified two-stage spelling/grammar/rhetoric/redline engine. File output modes require write_approved=true and an explicit new target_path. TWO-STAGE WORKFLOW: (1) Stage 1 Clean Diagnostic Copy (recommended first whenever the researcher wants to inspect errors in color before modifying text): mode='red-comments' with color_by_category=true and author_by_category=true — keeps 100% untouched original wording (zero word duplication/table distortion), renders exact high-contrast category colors + dedicated cover-sheet page break, attaches clean Arabic RTL comments ('الأصل ← المقترح' + 'السبب') with Modern Comments support, and flags non-black colored in-text citations (CITATION-COLOR-NONSTANDARD) without editing them. (2) Stage 2 After Researcher Approval — ALWAYS explicitly offer the researcher a choice between: (a) mode='clean-revised-copy' (clean final revised copy with zero colors/comments and all colored in-text citations normalized to academic black #000000), OR (b) mode='track-and-comments' with author_by_category=true (interactive Microsoft Word Track Changes w:del/w:ins with native Accept/Reject buttons + RTL comments + citations normalized to #000000). Note: in Microsoft Word, Stage 1 comments only show Reply/Resolve and never auto-edit document text.",
+    description: "Review an authorized DOCX or audit raw text. File 1 uses red-comments with category colors and original body text. File 2 uses applied-formatted-comments for applied edits with Was → Now notes, or track-and-comments for native Word Accept/Reject decisions and separate explanatory comments. File 3 uses clean-revised-copy with finalize_applied=true and the approved File 2 hash. Resolve any pending Word revisions before finalization. File outputs require write_approved=true and a new target_path.",
     inputSchema: {
       type: "object",
       properties: {
@@ -664,10 +664,11 @@ export const MCP_TOOLS = [
         mode: {
           type: "string",
           enum: ["audit", "applied-formatted-comments", "track-and-comments", "track", "decision-audit", "annotated-full-copy", "clean-revised-copy", "corrected-copy", "red-corrected-copy", "corrected-paragraphs", "mark-red", "red-comments", "comments-only"],
-          description: "Output mode. 3-File Reviewer Pipeline: File 1 Diagnostic ('red-comments' + color_by_category=true & author_by_category=true: untouched original text & layout + category colors + RTL/LTR legend cover page + clean proposal comments); File 2 Applied & Formatted ('applied-formatted-comments' with write_approved=true & edits_approved=true: edits applied, NO inline colors, full academic formatting & per-paragraph RTL/LTR, 'Was -> Now' margin comments; optional 'track-and-comments' for Word Accept/Reject); File 3 Final Clean ('clean-revised-copy' with format_academically=true: clean final formatted copy, zero colors, zero comments, citations normalized to #000000)."
+          description: "Reviewer outputs: red-comments always adds the fixed bilingual first-page key and matches the exact text color to each comment title. Use applied-formatted-comments for direct edits, track-and-comments for pending native Word revisions, and clean-revised-copy with finalize_applied for submission cleanup."
         },
+        finalize_applied: { type: "boolean", description: "For clean-revised-copy, use the approved File 2 as source_path with expected_sha256 and edits_approved=true. Remove comments while preserving the body and layout. Pending tracked revisions block this operation." },
         format_academically: { type: "boolean", description: "Apply full academic DOCX formatting (per-paragraph RTL/LTR bidi, heading styles, inline non-overlapping images, repeating table headers, black citations) in File 2 ('applied-formatted-comments') and File 3 ('clean-revised-copy')." },
-        legend_language: { type: "string", enum: ["auto", "ar", "en"], description: "Language/direction for the File 1 color legend page ('auto' detects manuscript dominant language)." },
+        legend_language: { type: "string", enum: ["auto", "ar", "en"], description: "Language override for optional legacy review legends. The red-comments first page always includes Arabic and English." },
         target_path: { type: "string" },
         categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_SUPPORTED_CATEGORIES } },
         track_categories: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string", enum: REVIEW_SUPPORTED_CATEGORIES } },
@@ -700,7 +701,7 @@ export const MCP_TOOLS = [
       properties: {
         spec: {
           type: "object",
-          description: "Formatted DOCX assembly spec. Supports preset (research_paper|geography_thesis), title_en, caption_scheme (modern_unified|thesis_separated|legacy), caption_placement (modern_default|apa7_top_caption|traditional_source_above), caption_labels, index_layout (classic_toc|table|per-list map), abstract_en_in_toc, merge_photos_into_figures, reference_list_layout (arabic_then_foreign|single_apa), reference_grouping (none|by_type), reference_title_emphasis (none|bold|italic), embed_fonts_on_save, workflow_mode (create_new|guide_format|surgical_repair), proofread_headings_and_sources, override_template_approved.",
+          description: "Formatted DOCX assembly spec. target_editor (word|libreoffice|cross-editor) selects the default index layout, and explicit index_layout (classic_toc|table|per-list map) takes precedence. Supports preset (research_paper|geography_thesis), title_en, caption_scheme (modern_unified|thesis_separated|legacy), caption_placement (modern_default|apa7_top_caption|traditional_source_above), caption_labels, abstract_en_in_toc, merge_photos_into_figures, reference_list_layout (arabic_then_foreign|single_apa), reference_grouping (none|by_type), reference_title_emphasis (none|bold|italic), embed_fonts_on_save, workflow_mode (create_new|guide_format|surgical_repair), proofread_headings_and_sources, override_template_approved.",
           additionalProperties: true,
         },
         session_state: { type: "object" },
@@ -1202,6 +1203,23 @@ function handleAdvisorySession(args) {
 
 function handleReviewManuscript(args) {
   const mode = args.mode || "audit";
+  if (args.finalize_applied === true) {
+    if (mode !== "clean-revised-copy" || !args.source_path || !args.target_path ||
+        args.write_approved !== true || args.edits_approved !== true ||
+        typeof args.expected_sha256 !== "string" || !/^[0-9a-f]{64}$/iu.test(args.expected_sha256)) {
+      throw Error("Finalization requires approved File 2, its exact SHA-256 and a new DOCX target");
+    }
+    if (["text", "categories", "finding_ids", "extra_findings_path", "paragraph_indices", "diacritization_mode",
+         "diacritization_backend", "categorized_report_path", "dia_proposed_paragraphs_path"].some(key => args[key] !== undefined) ||
+        args.format_academically === true) {
+      throw Error("File 2 finalization accepts no new review or formatting instructions");
+    }
+    const allowTemp = args.allow_temp === true;
+    const source = resolveContainedPath(args.source_path, { mustExist: true, allowTemp });
+    const target = resolveContainedPath(args.target_path, { mustExist: false, allowTemp });
+    return runPythonScript("unified_docx_review.py", [source, "--mode", mode, "--target", target, "--approved",
+      "--expected-sha256", args.expected_sha256, "--finalize-applied"]);
+  }
   const categories = args.categories ?? REVIEW_CATEGORIES;
   if (!Array.isArray(categories) || !categories.length || categories.some(category => !REVIEW_SUPPORTED_CATEGORIES.includes(category)) || new Set(categories).size !== categories.length) {
     throw Error("Supply unique supported review categories");

@@ -19,12 +19,6 @@ from docx.oxml.ns import qn
 
 THEME_ATTRS = ("asciiTheme", "hAnsiTheme", "cstheme", "csTheme", "eastAsiaTheme")
 
-EN_HEADING_AUTO_RE = re.compile(
-    r"^\s*(?:abstract|keywords?|references?|bibliography|table\s+of\s+contents|"
-    r"list\s+of\s+(?:tables|figures|maps|photos|charts|plates|equations|appendices|satellite\s+images)|"
-    r"acknowledgements?|appendices|appendix\s+[a-z0-9]+)\s*[:\-–]?\s*$",
-    re.I,
-)
 URL_DOI_RE = re.compile(
     r"(https?://\S+|www\.\S+|doi:\s*10\.\S+|10\.\d{4,9}/[-._;()/:A-Za-z0-9]+)",
     re.I,
@@ -34,7 +28,6 @@ URL_DOI_NUM_RE = re.compile(
     re.I,
 )
 AR_CHAR_RE = re.compile(r"[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff]")
-LAT_CHAR_RE = re.compile(r"[A-Za-z]")
 DIACRITICS_RE = re.compile(r"[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06dc\u06df-\u06e8\u06ea-\u06ed\u0640]")
 _HAMZA_RE = re.compile(r"[أإآٱ]")
 _LEADING_AL_RE = re.compile(r"(^|\s)ال(?!له(?:\s|$))(?=\S)")
@@ -221,15 +214,21 @@ def jc_for_direction(direction: str, logical_align: str) -> str:
     return logical_align
 
 
-def detect_heading_direction(title: str, doc_dir: str, explicit_dir: str | None = None) -> str:
+def detect_text_direction(text: str, fallback: str, explicit_dir: str | None = None) -> str:
     if explicit_dir in ("rtl", "ltr"):
         return explicit_dir
-    if doc_dir == "rtl":
-        if EN_HEADING_AUTO_RE.match(title or ""):
-            return "ltr"
-        if LAT_CHAR_RE.search(title or "") and not AR_CHAR_RE.search(title or ""):
-            return "ltr"
-    return doc_dir
+    strong = {unicodedata.bidirectional(char) for char in text}
+    rtl = bool(strong & {"R", "AL"})
+    ltr = "L" in strong
+    return fallback if rtl == ltr else "rtl" if rtl else "ltr"
+
+
+def detect_heading_direction(title: str, doc_dir: str, explicit_dir: str | None = None) -> str:
+    return detect_text_direction(title, doc_dir, explicit_dir)
+
+
+def language_locales(locale: str) -> tuple[str, str]:
+    return (locale if locale.startswith("ar") else "ar-EG", locale if locale.startswith("en") else "en-US")
 
 
 def resolve_caption_target(
@@ -314,7 +313,7 @@ def set_section_bidi(section, is_rtl: bool) -> None:
     if is_rtl:
         if bidi is None:
             bidi = OxmlElement("w:bidi")
-            sect_pr.append(bidi)
+            sect_pr.insert_element_before(bidi, "w:rtlGutter", "w:docGrid", "w:printerSettings", "w:sectPrChange")
         bidi.set(qn("w:val"), "1")
     elif bidi is not None:
         sect_pr.remove(bidi)
@@ -456,10 +455,9 @@ def _set_style_props(
     if lang is None:
         lang = OxmlElement("w:lang")
         rpr.append(lang)
-    if direction == "rtl":
-        lang.set(qn("w:bidi"), locale)
-    else:
-        lang.set(qn("w:val"), "en-US")
+    ar_locale, en_locale = language_locales(locale)
+    lang.set(qn("w:bidi"), ar_locale)
+    lang.set(qn("w:val"), en_locale)
 
 
 def apply_styles_to_xml_element(
@@ -476,6 +474,7 @@ def apply_styles_to_xml_element(
     ar_font = profile["arabic_font"]
     lat_font = profile["latin_font"]
     locale = profile["locale"]
+    ar_locale, en_locale = language_locales(locale)
     body_pt = profile["body_pt"]
     heading_pts = profile["heading_pts"]
     caption_pt = profile["caption_pt"]
@@ -516,7 +515,7 @@ def apply_styles_to_xml_element(
         latin_font=lat_font,
         arabic_font=ar_font,
         size_pt=body_pt,
-        locale="en-US",
+        locale=en_locale,
         space_after_pt=after_pt,
         line_spacing=line_sp,
     )
@@ -548,7 +547,7 @@ def apply_styles_to_xml_element(
         latin_font=lat_font,
         arabic_font=ar_font,
         size_pt=heading_pts[0],
-        locale="en-US",
+        locale=en_locale,
         bold=True,
         color_hex="000000",
         space_after_pt=after_pt,
@@ -600,9 +599,9 @@ def apply_styles_to_xml_element(
         )
         style_map[f"heading_{lvl}"] = sid
 
-    for lvl in (1, 2, 3):
+    for lvl in range(1, 10):
         sid = f"SIRAGHeadingEN{lvl}"
-        he_el = _upsert_style_el(styles_root, sid, STYLE_NAMES[f"heading_en_{lvl}"], based_on=f"Heading{lvl}")
+        he_el = _upsert_style_el(styles_root, sid, f"SIRAG Heading EN {lvl}", based_on=f"Heading{lvl}")
         _set_style_props(
             he_el,
             direction="ltr",
@@ -610,7 +609,7 @@ def apply_styles_to_xml_element(
             latin_font=lat_font,
             arabic_font=ar_font,
             size_pt=heading_pts[lvl - 1],
-            locale="en-US",
+            locale=en_locale,
             bold=True,
             color_hex="000000",
             space_before_pt=12 if lvl == 1 else 8,
@@ -630,7 +629,7 @@ def apply_styles_to_xml_element(
         latin_font=lat_font,
         arabic_font=ar_font,
         size_pt=heading_pts[0],
-        locale="ar-EG" if not locale.startswith("ar") else locale,
+        locale=ar_locale,
         bold=True,
         color_hex="000000",
         space_before_pt=12,
@@ -653,7 +652,7 @@ def apply_styles_to_xml_element(
         latin_font=lat_font,
         arabic_font=ar_font,
         size_pt=heading_pts[0],
-        locale="en-US",
+        locale=en_locale,
         bold=True,
         color_hex="000000",
         space_before_pt=12,
@@ -722,8 +721,8 @@ def apply_styles_to_xml_element(
     style_map["visual_source"] = "SIRAGVisualSource"
 
     for lang_key, direction, loc, align in (
-        ("ar", "rtl", locale if locale.startswith("ar") else "ar-EG", "right"),
-        ("en", "ltr", "en-US", "left"),
+        ("ar", "rtl", ar_locale, "right"),
+        ("en", "ltr", en_locale, "left"),
     ):
         rsid = f"SIRAGReference{lang_key.upper()}"
         r_el = _upsert_style_el(styles_root, rsid, STYLE_NAMES[f"ref_{lang_key}"], based_on="Normal")
@@ -1144,6 +1143,17 @@ def sort_and_group_references(
             return entries
         return sorted(entries, key=_entry_sort_key)
 
+    def _output_entries(entries: list[dict]) -> list[dict]:
+        output = []
+        for index, entry in enumerate(entries, start=1):
+            record = {key: entry.get(key) for key in ("text", "title_text", "lang", "year_suffix")}
+            record["index"] = index
+            raw = entry["raw"]
+            if isinstance(raw, dict) and "source_id" in raw:
+                record["source_id"] = raw["source_id"]
+            output.append(record)
+        return output
+
     def _build_lang_sections(items: list[dict], lang: str, section_heading: str | None) -> list[dict]:
         if not items:
             return []
@@ -1163,7 +1173,7 @@ def sort_and_group_references(
                     "group": g,
                     "section_heading": section_heading if first else None,
                     "heading": titles[g],
-                    "entries": [{"text": e["text"], "title_text": e.get("title_text"), "lang": lang, "index": i + 1, "year_suffix": e.get("year_suffix")} for i, e in enumerate(grp_items)],
+                    "entries": _output_entries(grp_items),
                 })
                 first = False
         else:
@@ -1173,7 +1183,7 @@ def sort_and_group_references(
                 "group": None,
                 "section_heading": section_heading,
                 "heading": None,
-                "entries": [{"text": e["text"], "title_text": e.get("title_text"), "lang": lang, "index": i + 1, "year_suffix": e.get("year_suffix")} for i, e in enumerate(sorted_items)],
+                "entries": _output_entries(sorted_items),
             })
         return out
 
@@ -1186,7 +1196,7 @@ def sort_and_group_references(
             "group": None,
             "section_heading": None,
             "heading": None,
-            "entries": [{"text": e["text"], "title_text": e.get("title_text"), "lang": e["lang"], "index": i + 1, "year_suffix": e.get("year_suffix")} for i, e in enumerate(all_sorted)],
+            "entries": _output_entries(all_sorted),
         })
     else:
         ar_items = [e for e in normalized if e["lang"] == "ar" and not e["is_web"]]
@@ -1215,7 +1225,7 @@ def sort_and_group_references(
                 "group": "websites",
                 "section_heading": _sec_title("المواقع الإلكترونية", "Websites and Online Resources"),
                 "heading": None,
-                "entries": [{"text": e["text"], "title_text": e.get("title_text"), "lang": e["lang"], "index": i + 1, "year_suffix": e.get("year_suffix")} for i, e in enumerate(web_sorted)],
+                "entries": _output_entries(web_sorted),
             })
     return {
         "sections": sections,
@@ -1471,7 +1481,9 @@ class FootnoteManager:
 
         # Content run
         fn_sz = max(16, round((self.profile["body_pt"] - 2) * 2))
-        for seg, is_url in split_ltr_tokens(" " + text_val):
+        ar_locale, en_locale = language_locales(self.profile["locale"])
+        for seg, is_ltr_token in split_ltr_tokens(" " + text_val, include_numeric_tokens=True):
+            run_dir = "ltr" if is_ltr_token else detect_text_direction(seg, direction)
             r_txt = self._etree.SubElement(fp, f"{{{self.W_NS}}}r")
             rpr = self._etree.SubElement(r_txt, f"{{{self.W_NS}}}rPr")
             rf = self._etree.SubElement(rpr, f"{{{self.W_NS}}}rFonts")
@@ -1482,13 +1494,10 @@ class FootnoteManager:
                 sz = self._etree.SubElement(rpr, f"{{{self.W_NS}}}{sname}")
                 sz.set(f"{{{self.W_NS}}}val", str(fn_sz))
             rtl_el = self._etree.SubElement(rpr, f"{{{self.W_NS}}}rtl")
-            rtl_el.set(f"{{{self.W_NS}}}val", "0" if (is_url or direction == "ltr") else "1")
+            rtl_el.set(f"{{{self.W_NS}}}val", "1" if run_dir == "rtl" else "0")
             lang_el = self._etree.SubElement(rpr, f"{{{self.W_NS}}}lang")
-            if is_url or direction == "ltr":
-                lang_el.set(f"{{{self.W_NS}}}val", "en-US")
-            else:
-                loc = self.profile.get("locale", "ar-EG")
-                lang_el.set(f"{{{self.W_NS}}}bidi", loc if loc.startswith("ar") else "ar-EG")
+            lang_el.set(f"{{{self.W_NS}}}val", en_locale)
+            lang_el.set(f"{{{self.W_NS}}}bidi", ar_locale)
             t_el = self._etree.SubElement(r_txt, f"{{{self.W_NS}}}t")
             t_el.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
             t_el.text = seg

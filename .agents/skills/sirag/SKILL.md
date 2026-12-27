@@ -41,6 +41,9 @@ metadata:
 - [07 — Capability Limits & Runtime Disclosure](references/07-capability-limits-and-tools.md): Standalone vs local MCP runtime (`61` specialist modes, `128` methods, `44` MCP tools when installed locally) and honest **SIRAG Geographic Dictionary (SGD)** coverage (`23,261` concepts with Arabic equivalents, `0` unresolved, `30` ambiguous held as `draft`, all `review: pending`).
 
 ## Operating Contract / عقد التشغيل
+
+For academic Word output, follow the [DOCX production and delivery workflow](references/07-capability-limits-and-tools.md#academic-docx-production-and-delivery), including bilingual typography, evidence-gated assembly and checks in the intended editor.
+For reviewed manuscripts, follow the [three-copy Reviewer workflow](references/02-mix-mode-and-intake.md#ready-made-presets--two-stage-word-review-policy). Start the diagnostic copy with the mandatory bilingual color key, match span and comment colors, and finalize from the approved second copy.
 1. Identify the requested mode, allowed and forbidden operations, files, output destination, locale, citation policy, and network/data boundaries once. Default to `LOCAL_ONLY` and no unapproved changes; never ask for details already supplied.
 2. **Scope lock:** Spelling-only means spelling only; report-only means zero file edits. Preserve original sources and `SHA-256` hashes; write to a new copy only when authorized. Never silently overwrite, download, upload, or disclose research data.
 3. Check actual tools, versions, licenses, permissions, and input readiness before running. Report execution honestly using `PASS`, `PARTIAL`, `FAIL`, `NOT_RUN`, `BLOCKED_EXTERNAL`, `DEFERRED_ROADMAP`, `NOT_APPLICABLE`, or `SUPERSEDED` across evidence tiers `E-T0..E-T5`; never present instructions as executed work.

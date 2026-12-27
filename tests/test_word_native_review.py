@@ -552,10 +552,10 @@ class TestWordNativeReview(unittest.TestCase):
                 # Zero Track Changes mutations in Stage 1 (original wording 100% untouched)
                 self.assertEqual(doc_xml.xpath(".//w:del", namespaces=NS), [])
                 self.assertEqual(doc_xml.xpath(".//w:ins", namespaces=NS), [])
-                # Dedicated cover-sheet page break after legend table
-                self.assertTrue(doc_xml.xpath(".//w:body/w:p/w:r/w:br[@w:type='page']", namespaces=NS))
-                self.assertIn("بطاقة مراجعة تمهيدية", doc_text)
-                self.assertIn("نسخة التشخيص الملونة (المرحلة الأولى)", doc_text)
+                # The bilingual key is the first section and has its own page.
+                self.assertTrue(doc_xml.xpath(".//w:body/w:p/w:pPr/w:sectPr/w:type[@w:val='nextPage']", namespaces=NS))
+                self.assertIn("مفتاح ألوان المراجعة", doc_text)
+                self.assertIn("Review Color Key", doc_text)
                 self.assertIn("تنبيه توثيق ومراجع", doc_text)
                 # Exact category colors preserved in Stage 1
                 sp_colors = doc_xml.xpath(".//w:body//w:p/w:r[contains(w:t, 'إستخدام')]/w:rPr/w:color/@w:val", namespaces=NS)
@@ -570,11 +570,15 @@ class TestWordNativeReview(unittest.TestCase):
                 self.assertNotIn("CONFIRMED_ERROR", c_raw)
                 self.assertNotIn("SCIENTIFIC_REVIEW", c_raw)
                 self.assertIn("word/commentsExtended.xml", z.namelist())
-                self.assertIn('w:val="15"', settings_raw)
-                # Stage 1 flags colored citations in comments WITHOUT mutating their color yet
+                with zipfile.ZipFile(src) as original_package:
+                    self.assertEqual(settings_raw, original_package.read("word/settings.xml").decode("utf-8"))
+                # Stage 1 uses the same orange font on the exact citation and the comment label.
                 self.assertIn("التوثيق داخل المتن مكتوب بلون غير الأسود القياسي", c_raw)
                 inst_colors_s1 = doc_xml.xpath(".//w:body//w:p/w:r[contains(w:t, 'الهيئة العامة للاستعلامات')]/w:rPr/w:color/@w:val", namespaces=NS)
-                self.assertIn("008000", inst_colors_s1)
+                self.assertIn("A84300", inst_colors_s1)
+                self.assertIn('w:val="A84300"', c_raw)
+                self.assertNotEqual("A84300", udr.CATEGORY_PALETTE["methodology"]["color"])
+                self.assertNotEqual("A84300", udr.CATEGORY_PALETTE["scientific_hedging"]["color"])
 
             # Stage 2 Option A: clean-revised-copy normalizes ALL 3 colored citations (cross-run, Arabic-Indic, institutional) to #000000
             r2 = udr.run_unified_review(
@@ -641,7 +645,7 @@ class TestWordNativeReview(unittest.TestCase):
             r_keep.font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
             d.save(src)
 
-            # Stage 1 flags all 3 colored international/bracketed citations without mutating their color
+            # Stage 1 flags and recolors all three international/bracketed citation spans on the copy.
             r1 = udr.run_unified_review(
                 src,
                 mode="red-comments",

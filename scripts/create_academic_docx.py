@@ -2,7 +2,7 @@
 This is a document assembler, not a source verifier or scientific author."""
 import argparse,json,math,zipfile,hashlib,tempfile,shutil
 from pathlib import Path
-from academic_docx import validate_profile,audit,AR,LAT,norm,P_ORDER,R_ORDER,T_ORDER,TR_ORDER,local
+from academic_docx import validate_profile,audit,P_ORDER,R_ORDER,T_ORDER,TR_ORDER
 from docx_review import digest,safe_members,load_main,NS
 from academic_docx_styles import (
     BASE_LABELS_AR,
@@ -14,8 +14,10 @@ from academic_docx_styles import (
     SUPPORTED_CAPTION_SCHEMES,
     SUPPORTED_REF_TITLE_EMPHASIS,
     detect_heading_direction,
+    detect_text_direction,
     ensure_academic_styles,
     jc_for_direction,
+    language_locales,
     resolve_caption_target,
     resolve_index_layout,
     set_section_bidi,
@@ -76,11 +78,16 @@ def create_document(target,c):
     if title_en is not None:title_en=require_text(title_en,"title_en",500)
     reference_title_emphasis=c.get("reference_title_emphasis","none")
     if reference_title_emphasis not in SUPPORTED_REF_TITLE_EMPHASIS:raise ValueError("Unsupported reference_title_emphasis")
-    index_layout=c.get("index_layout","classic_toc")
+    target_editor=c.get("target_editor","word")
+    if target_editor not in ("word","libreoffice","cross-editor"):
+        raise ValueError("Unsupported target_editor")
+    default_index_layout="classic_toc" if target_editor=="word" else "table"
+    index_layout=c.get("index_layout",default_index_layout)
     if isinstance(index_layout,str):
         resolve_index_layout("contents",index_layout)
     elif isinstance(index_layout,dict):
-        for lk,lv in index_layout.items():resolve_index_layout(lk,index_layout)
+        index_layout={**dict.fromkeys(("contents",*LIST_TYPES),default_index_layout),**index_layout}
+        for lk in index_layout:resolve_index_layout(lk,index_layout)
     else:raise ValueError("index_layout must be a string or dict")
     ids=[];outline=[];outline_meta={}
     for row in expected:
@@ -94,7 +101,7 @@ def create_document(target,c):
     seen={}
     for row in sections:
         if not isinstance(row,dict) or row.get("id") not in ids or row["id"] in seen or row.get("status") not in ("COMPLETE","PARTIAL","MISSING") or not isinstance(row.get("blocks"),list):raise ValueError("Explicit section status and unique approved ID required")
-        seen[row["id"]]=row
+        seen[row["id"]]={**row,"blocks":[dict(b) if isinstance(b,dict) else b for b in row["blocks"]]}
     if [r["id"] for r in sections]!=[i for i in ids if i in seen]:raise ValueError("Section content order does not match approved outline")
     sources=c.get("source_ids",[])
     if not isinstance(sources,list) or any(not isinstance(i,str) or not i for i in sources) or len(set(sources))!=len(sources):raise ValueError("Explicit unique source IDs required")
@@ -117,7 +124,7 @@ def create_document(target,c):
     visual_kinds=("figure","map","photo","chart","plate","satellite")
     targets={i:"heading" for i in ids}
     auto_id_seq=0
-    for row in sections:
+    for row in seen.values():
         for b in row["blocks"]:
             if isinstance(b,dict) and (b.get("kind") in keys or b.get("kind")=="visual_placeholder"):
                 if "id" in b:
@@ -145,6 +152,8 @@ def create_document(target,c):
         for b in blocks:
             if not isinstance(b,dict):raise ValueError("Invalid content block")
             kind=b.get("kind")
+            if "caption_direction" in b and b["caption_direction"] not in ("rtl", "ltr"):
+                raise ValueError("Invalid caption direction")
             if kind=="paragraph":
                 require_text(b.get("text"),"paragraph")
                 if b.get("direction") not in ("rtl","ltr"):raise ValueError("Explicit paragraph direction required")
@@ -186,8 +195,12 @@ def create_document(target,c):
     d.core_properties.author="" if author is None else require_text(author,"author",255)
     d.core_properties.last_modified_by=""
     d.core_properties.comments=""
-    doc_dir="ltr" if c.get("direction")=="ltr" or p["locale"].startswith("en") else "rtl"
+    doc_dir=c.get("direction", "ltr" if p["locale"].startswith("en") else "rtl")
+    if doc_dir not in ("rtl", "ltr"):raise ValueError("Invalid document direction")
     style_map=ensure_academic_styles(d,p,doc_dir,abstract_en_in_toc=abstract_en_in_toc,compatibility_mode=15,embed_fonts_on_save=embed_fonts_on_save)
+    # The bundled Word template adds a decorative bottom rule to Title.
+    for border in d.styles["Title"].element.xpath("./w:pPr/w:pBdr"):
+        border.getparent().remove(border)
     sec=d.sections[0];sec.page_width=Cm(p["page_size_cm"][0]);sec.page_height=Cm(p["page_size_cm"][1])
     for k,v in p["page_margins_cm"].items():setattr(sec,k+"_margin",Cm(v))
     set_section_bidi(sec,doc_dir=="rtl")
@@ -222,10 +235,8 @@ def create_document(target,c):
             else:parent.append(q)
         for k,v in attrs.items():q.set(_wtag(k),str(v))
         return q
-    _LAT_FONT=p["latin_font"];_AR_FONT=p["arabic_font"];_AR_LOCALE=p["locale"] if p["locale"].startswith("ar") else "ar-EG"
+    _LAT_FONT=p["latin_font"];_AR_FONT=p["arabic_font"];_AR_LOCALE,_EN_LOCALE=language_locales(p["locale"])
     _W_RPR=_wtag("rPr");_W_RFONTS=_wtag("rFonts");_W_ASCII=_wtag("ascii");_W_HANSI=_wtag("hAnsi");_W_CS=_wtag("cs")
-    _W_SZ=_wtag("sz");_W_SZCS=_wtag("szCs");_W_VAL=_wtag("val");_W_B=_wtag("b");_W_BCS=_wtag("bCs");_W_I=_wtag("i");_W_ICS=_wtag("iCs")
-    _W_RTL=_wtag("rtl");_W_LANG=_wtag("lang");_W_BIDI=_wtag("bidi")
     def run_style(run,size,bold=False,italic=False,direction=None,force_ltr=False):
         r_el=run._r
         rp=r_el.find(_W_RPR)
@@ -241,17 +252,10 @@ def create_document(target,c):
         elem(rp,"sz",{"val":hp});elem(rp,"szCs",{"val":hp})
         if bold:elem(rp,"b",{"val":1});elem(rp,"bCs",{"val":1})
         if italic:elem(rp,"i",{"val":1});elem(rp,"iCs",{"val":1})
-        if force_ltr:
-            elem(rp,"rtl",{"val":0});elem(rp,"lang",{"val":"en-US"})
-        else:
-            rtxt=run.text or ""
-            has_ar=bool(AR.search(rtxt))
-            if direction=="rtl" and has_ar:
-                elem(rp,"rtl",{"val":1});elem(rp,"lang",{"bidi":_AR_LOCALE})
-            elif has_ar and not LAT.search(rtxt):
-                elem(rp,"rtl",{"val":1});elem(rp,"lang",{"bidi":_AR_LOCALE})
-            elif not has_ar and LAT.search(rtxt):
-                elem(rp,"rtl",{"val":0});elem(rp,"lang",{"val":"en-US"})
+        if run.text:
+            run_dir="ltr" if force_ltr else detect_text_direction(run.text,direction or doc_dir)
+            elem(rp,"rtl",{"val":int(run_dir=="rtl")})
+            elem(rp,"lang",{"val":_EN_LOCALE,"bidi":_AR_LOCALE})
     def add_text_runs(q,text_val,direction,size,bold=False,italic=False,include_numeric_tokens=False):
         for seg,is_ltr_tok in split_ltr_tokens(text_val,include_numeric_tokens=include_numeric_tokens):
             r=q.add_run(seg);run_style(r,size,bold=bold,italic=italic,direction=direction,force_ltr=is_ltr_tok)
@@ -290,22 +294,16 @@ def create_document(target,c):
         if align is not None:
             logical_align={WD_ALIGN_PARAGRAPH.CENTER:"center",WD_ALIGN_PARAGRAPH.RIGHT:"right",WD_ALIGN_PARAGRAPH.LEFT:"left",WD_ALIGN_PARAGRAPH.JUSTIFY:"both"}.get(align,"right" if direction=="rtl" else "left")
             q.alignment=align
-        elif direction=="rtl" and p["body_alignment"]=="both" and not heading:
-            logical_align="both";q.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
-        elif direction=="rtl":
-            logical_align="right";q.alignment=WD_ALIGN_PARAGRAPH.RIGHT
         else:
-            logical_align="both" if p["body_alignment"]=="both" and not heading else "left"
-            q.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY if logical_align=="both" else WD_ALIGN_PARAGRAPH.LEFT
+            leading="right" if direction=="rtl" else "left"
+            logical_align=p["body_alignment"] if direction==doc_dir and not heading else leading
         pp=q._p.get_or_add_pPr();elem(pp,"bidi",{"val":int(direction=="rtl")})
         elem(pp,"jc",{"val":jc_for_direction(direction,logical_align)})
         for run in q.runs:
             rp=run._r.find(qn("w:rPr"))
             existing_rtl=rp.find(qn("w:rtl")) if rp is not None else None
-            if existing_rtl is not None and existing_rtl.get(qn("w:val"))=="0":
-                run_style(run,size,heading if bold_runs is None else bold_runs,direction=direction,force_ltr=True)
-            else:
-                run_style(run,size,heading if bold_runs is None else bold_runs,direction=direction)
+            run_style(run,size,heading if bold_runs is None else bold_runs,direction=direction,
+                      force_ltr=existing_rtl is not None and existing_rtl.get(qn("w:val"))=="0")
     def apply_pstyle(q,style_id):
         if style_id:
             pp=q._p.get_or_add_pPr()
@@ -316,8 +314,8 @@ def create_document(target,c):
     def paragraph(s,dir="rtl",size=None,style=None,align=None,keep_next=None,split_urls=False):
         if style is None:
             style=style_map["body_en"] if (dir=="ltr" and doc_dir=="rtl") else style_map["normal"]
-        if split_urls and dir=="rtl" and s:
-            q=d.add_paragraph("");apply_pstyle(q,style);add_text_runs(q,s,dir,size or p["body_pt"],bold=False)
+        if split_urls and s:
+            q=d.add_paragraph("");apply_pstyle(q,style);add_text_runs(q,s,dir,size or p["body_pt"],include_numeric_tokens=True)
             para_style(q,dir,size or p["body_pt"],align,keep_next=keep_next,bold_runs=False)
             return q
         q=d.add_paragraph(s);apply_pstyle(q,style);para_style(q,dir,size or p["body_pt"],align,keep_next=keep_next);return q
@@ -344,47 +342,48 @@ def create_document(target,c):
         return bookmark_counter
     def end_bookmark(q,bid):
         e=OxmlElement("w:bookmarkEnd");e.set(qn("w:id"),str(bid));q._p.append(e)
-    def heading_numbering(target_dir=None,bind_pstyle=True):
-        use_dir=target_dir or doc_dir
+    def heading_numbering():
         n=d.part.numbering_part.element
         aid=max([int(x.get(qn("w:abstractNumId"))) for x in n.findall(qn("w:abstractNum"))]+[-1])+1
         nid=max([int(x.get(qn("w:numId"))) for x in n.findall(qn("w:num"))]+[0])+1
         a=OxmlElement("w:abstractNum");a.set(qn("w:abstractNumId"),str(aid))
         elem(a,"multiLevelType",{"val":"multilevel"})
-        lvl_jc="start" if use_dir=="rtl" else "left"
         for level in range(9):
             l=OxmlElement("w:lvl");l.set(qn("w:ilvl"),str(level));a.append(l)
             elem(l,"start",{"val":1});elem(l,"numFmt",{"val":"decimal"})
-            if bind_pstyle:elem(l,"pStyle",{"val":"Heading"+str(level+1)})
+            elem(l,"pStyle",{"val":"Heading"+str(level+1)})
             elem(l,"suff",{"val":"space"})
             elem(l,"lvlText",{"val":".".join("%"+str(i+1) for i in range(level+1))})
-            elem(l,"lvlJc",{"val":lvl_jc})
+            elem(l,"lvlJc",{"val":"start"})
         first=n.find(qn("w:num"))
         if first is None:n.append(a)
         else:n.insert(n.index(first),a)
         num=OxmlElement("w:num");num.set(qn("w:numId"),str(nid));elem(num,"abstractNumId",{"val":aid});n.append(num)
         return nid
-    heading_num_id=heading_numbering(doc_dir,bind_pstyle=True) if numbering.get("headings") else None
-    heading_num_id_ltr=heading_numbering("ltr",bind_pstyle=False) if (numbering.get("headings") and doc_dir=="rtl") else heading_num_id
+    heading_num_id=heading_numbering() if numbering.get("headings") else None
+    def caption_dir(b):
+        return detect_text_direction(b["caption"],doc_dir,b.get("caption_direction"))
     def source_line_for(b,kind,keep_next=False):
+        line_dir=detect_text_direction(b["source"],caption_dir(b))
         tier_notes={
-            "AI_CONCEPTUAL_ILLUSTRATION":("Note: AI-generated conceptual illustration for explanation only — not measured data." if doc_dir=="ltr" else "ملاحظة: رسم توضيحي مفاهيمي مولَّد للشرح فقط — غير قياسي ولا يُعد دليلًا ميدانيًا."),
-            "SCHEMATIC_DIAGRAM":("Note: Conceptual/schematic diagram — not measured geographic data." if doc_dir=="ltr" else "ملاحظة: مخطط منهجي/مفاهيمي توضيحي — ليس بيانات جغرافية مقيسة."),
-            "LICENSED_PHOTO":("Visual classification: Licensed documentary photo (see source & license)." if doc_dir=="ltr" else "التصنيف البصري: صورة توثيقية مرخّصة (انظر المصدر والرخصة)."),
+            "AI_CONCEPTUAL_ILLUSTRATION":("Note. AI-generated conceptual illustration for explanation only." if line_dir=="ltr" else "ملاحظة: رسم توضيحي مفاهيمي مولَّد للشرح فقط."),
+            "SCHEMATIC_DIAGRAM":("Note. Conceptual schematic for explanation only." if line_dir=="ltr" else "ملاحظة: مخطط مفاهيمي توضيحي لأغراض الشرح فقط."),
+            "LICENSED_PHOTO":("Licensed documentary photo. See source and license." if line_dir=="ltr" else "صورة توثيقية مرخّصة (انظر المصدر والرخصة)."),
         }
         if caption_placement=="apa7_top_caption":
-            prefix="Note. " if doc_dir=="ltr" else "ملاحظة/المصدر: "
+            prefix="Note. " if line_dir=="ltr" else "ملاحظة/المصدر: "
         else:
-            prefix="Source: " if doc_dir=="ltr" else "المصدر: "
+            prefix="Source: " if line_dir=="ltr" else "المصدر: "
         src_line=prefix+b["source"]
         if b.get("visual_tier") in tier_notes:
-            src_line=src_line+" | "+tier_notes[b["visual_tier"]]
-        return paragraph(src_line,dir=doc_dir,size=max(8,p["caption_pt"]-1),style=style_map["visual_source"],align=WD_ALIGN_PARAGRAPH.CENTER,keep_next=keep_next,split_urls=True)
+            src_line=src_line+"\n"+tier_notes[b["visual_tier"]]
+        return paragraph(src_line,dir=line_dir,size=max(8,p["caption_pt"]-1),style=style_map["visual_source"],align=WD_ALIGN_PARAGRAPH.CENTER,keep_next=keep_next,split_urls=True)
     def caption(b,kind,keep_next=False):
-        label,seq_key,cap_style=resolve_caption_target(kind,doc_dir,caption_scheme=caption_scheme,caption_labels=caption_labels,merge_photos_into_figures=merge_photos_into_figures)
-        rtl_cap=doc_dir=="rtl"
+        direction=caption_dir(b)
+        label,seq_key,_=resolve_caption_target(kind,direction,caption_scheme=caption_scheme,caption_labels=caption_labels,merge_photos_into_figures=merge_photos_into_figures)
+        rtl_cap=direction=="rtl"
         cap_style_id=style_map.get(f"caption_{kind}",style_map["caption"])
-        q=paragraph(label+" (",dir=doc_dir,size=p["caption_pt"],style=cap_style_id,align=WD_ALIGN_PARAGRAPH.CENTER,keep_next=keep_next)
+        q=paragraph(label+" (",dir=direction,size=p["caption_pt"],style=cap_style_id,align=WD_ALIGN_PARAGRAPH.CENTER,keep_next=keep_next)
         bid=begin_bookmark(q,b["id"]) if "id" in b else None
         if chapter_captions:
             field(q,"STYLEREF 1 \\s")
@@ -392,10 +391,10 @@ def create_document(target,c):
             # wrapping "-" with matching RLM (\u200f-\u200f) prevents "-21" BiDi reordering
             # without legacy LRE/PDF controls.
             r_sep=q.add_run("\u200f-\u200f" if rtl_cap else "-")
-            run_style(r_sep,p["caption_pt"],bold=True,direction=doc_dir)
+            run_style(r_sep,p["caption_pt"],bold=True,direction=direction)
         field(q,"SEQ "+seq_key+" \\* ARABIC"+(" \\s 1" if chapter_captions else ""))
         if bid is not None:end_bookmark(q,bid)
-        r=q.add_run(("): " if not rtl_cap else "): ")+b["caption"]);run_style(r,p["caption_pt"],bold=True,direction=doc_dir)
+        add_text_runs(q,"): "+b["caption"],direction,p["caption_pt"],bold=True,include_numeric_tokens=True)
         q.paragraph_format.keep_with_next=keep_next
         return q
     def apply_page_number(section,fmt,start,hide_first=False):
@@ -409,7 +408,7 @@ def create_document(target,c):
         pg.set(qn("w:fmt"),fmt);pg.set(qn("w:start"),str(start))
         q=section.footer.paragraphs[0];para_style(q,doc_dir,p["caption_pt"],WD_ALIGN_PARAGRAPH.CENTER);field(q,"PAGE")
     if show_title:
-        q=d.add_paragraph(title,style="Title");para_style(q,doc_dir,p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
+        q=d.add_paragraph(title,style="Title");para_style(q,detect_text_direction(title,doc_dir),p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
         if title_en is not None:
             q_en=d.add_paragraph(title_en);apply_pstyle(q_en,style_map["title_en"])
             para_style(q_en,"ltr",p["heading_pts"][0],WD_ALIGN_PARAGRAPH.CENTER,True)
@@ -428,7 +427,6 @@ def create_document(target,c):
     def numbered_section(fmt,start):
         d.add_section(WD_SECTION_START.NEW_PAGE)
         apply_page_number(d.sections[-1],fmt,start)
-    if page_sections is not None and requested_lists:numbered_section(page_sections["preliminary_format"],1)
     def _collect_list_entries(list_key):
         entries=[]
         if list_key=="contents":
@@ -448,7 +446,7 @@ def create_document(target,c):
                 if bkind not in keys:continue
                 _,b_seq,_=resolve_caption_target(bkind,doc_dir,caption_scheme=caption_scheme,caption_labels=caption_labels,merge_photos_into_figures=merge_photos_into_figures)
                 if b_seq==want_seq:
-                    entries.append({"id":b["id"],"title":b["caption"],"kind":bkind})
+                    entries.append({"id":b["id"],"title":b["caption"],"kind":bkind,"direction":caption_dir(b)})
         return entries
     def _style_index_cell_bg(cell,fill_hex):
         tcPr=cell._tc.get_or_add_tcPr()
@@ -522,17 +520,19 @@ def create_document(target,c):
                 q0.paragraph_format.space_after=Pt(2);q0.paragraph_format.line_spacing=1.15
                 c1=rcells[1];_set_cell_width_cm(c1,widths[1])
                 q1=c1.paragraphs[0];q1.text=""
-                add_text_runs(q1,ent["title"],doc_dir,p["table_pt"],bold=False)
-                para_style(q1,doc_dir,p["table_pt"],WD_ALIGN_PARAGRAPH.RIGHT if is_rtl else WD_ALIGN_PARAGRAPH.LEFT,bold_runs=False)
+                entry_dir=ent["direction"]
+                add_text_runs(q1,ent["title"],entry_dir,p["table_pt"],bold=False)
+                para_style(q1,entry_dir,p["table_pt"],WD_ALIGN_PARAGRAPH.RIGHT if entry_dir=="rtl" else WD_ALIGN_PARAGRAPH.LEFT,bold_runs=False)
                 q1.paragraph_format.space_after=Pt(2);q1.paragraph_format.line_spacing=1.15
                 c2=rcells[2];_set_cell_width_cm(c2,widths[2])
                 q2=c2.paragraphs[0];q2.text=""
                 field(q2,"PAGEREF "+bookmark_name(ent["id"])+" \\h")
                 para_style(q2,doc_dir,p["table_pt"],WD_ALIGN_PARAGRAPH.CENTER,bold_runs=False)
                 q2.paragraph_format.space_after=Pt(2);q2.paragraph_format.line_spacing=1.15
+    if omit_empty_lists:
+        requested_lists=[k for k in requested_lists if k=="contents" or _collect_list_entries(k)]
+    if page_sections is not None and requested_lists:numbered_section(page_sections["preliminary_format"],1)
     for k in requested_lists:
-        if omit_empty_lists and k!="contents" and not _collect_list_entries(k):
-            continue
         label_map={"contents":"Table of Contents","tables":"List of Tables","figures":"List of Figures","maps":"List of Maps","photos":"List of Photos","charts":"List of Charts","plates":"List of Plates","equations":"List of Equations","appendices":"List of Appendices","satellites":"List of Satellite Images"} if doc_dir=="ltr" else {"contents":"فهرس المحتويات","tables":"قائمة الجداول","figures":"قائمة الأشكال","maps":"قائمة الخرائط","photos":"قائمة الصور","charts":"قائمة الرسوم البيانية","plates":"قائمة اللوحات","equations":"قائمة المعادلات","appendices":"قائمة الملاحق","satellites":"قائمة المرئيات الفضائية"}
         label=label_map[k]
         paragraph(label,dir=doc_dir,size=p["heading_pts"][0],style=style_map["front_heading"],align=WD_ALIGN_PARAGRAPH.CENTER,keep_next=True)
@@ -556,32 +556,42 @@ def create_document(target,c):
         if fn_mgr is None:fn_mgr=FootnoteManager(d,p)
         return fn_mgr
     active_sec_dir=doc_dir
+    def change_section_direction(direction):
+        # Word clones the section properties. Preserve the format and footer,
+        # but consume the explicit reset and cover-only settings just once.
+        old_last=d.paragraphs[-1] if d.paragraphs else None
+        if old_last is not None and old_last._p.xpath('./w:pPr/w:sectPr'):
+            set_section_bidi(d.sections[-1],direction=="rtl")
+            return
+        new_sec=d.add_section(WD_SECTION_START.NEW_PAGE)
+        if old_last is not None and old_last._p.xpath('./w:r/w:br[@w:type="page"]') and not old_last.text.strip():
+            old_last._p.getparent().remove(old_last._p)
+        pg=new_sec._sectPr.find(qn("w:pgNumType"))
+        if pg is not None:pg.attrib.pop(qn("w:start"),None)
+        new_sec.different_first_page_header_footer=False
+        set_section_bidi(new_sec,direction=="rtl")
     for s_idx,item in enumerate(expected):
         row=seen.get(item["id"],{"status":"MISSING","blocks":[]});level=item["level"]
         meta=outline_meta.get(item["id"],{})
         h_role=meta.get("role")
         h_dir=detect_heading_direction(item["title"],doc_dir,meta.get("direction"))
+        if h_role in ("abstract_ar","abstract_en"):
+            h_dir="rtl" if h_role=="abstract_ar" else "ltr"
         has_prior_content=s_idx>0 or show_title or c.get("title_page") is True or bool(requested_lists)
         if meta.get("section_break") and has_prior_content:
-            new_sec=d.add_section(WD_SECTION_START.NEW_PAGE)
-            new_sec.page_width=Cm(p["page_size_cm"][0]);new_sec.page_height=Cm(p["page_size_cm"][1])
-            for mk,mv in p["page_margins_cm"].items():setattr(new_sec,mk+"_margin",Cm(mv))
-            set_section_bidi(new_sec,h_dir=="rtl")
+            change_section_direction(h_dir)
             active_sec_dir=h_dir
         elif meta.get("section_break") and not has_prior_content:
             set_section_bidi(d.sections[0],h_dir=="rtl")
             active_sec_dir=h_dir
         elif h_dir==doc_dir and active_sec_dir!=doc_dir:
-            new_sec=d.add_section(WD_SECTION_START.NEW_PAGE)
-            new_sec.page_width=Cm(p["page_size_cm"][0]);new_sec.page_height=Cm(p["page_size_cm"][1])
-            for mk,mv in p["page_margins_cm"].items():setattr(new_sec,mk+"_margin",Cm(mv))
-            set_section_bidi(new_sec,doc_dir=="rtl")
+            change_section_direction(doc_dir)
             active_sec_dir=doc_dir
         if h_role=="abstract_ar" or (doc_dir=="rtl" and item["title"].strip() in ("الملخص","ملخص الدراسة","ملخص البحث")):
             h_style=style_map["abstract_heading_ar"];h_dir="rtl"
         elif h_role=="abstract_en" or (doc_dir=="rtl" and h_dir=="ltr" and item["title"].strip().rstrip(":").lower()=="abstract"):
             h_style=style_map["abstract_heading_en"];h_dir="ltr"
-        elif doc_dir=="rtl" and h_dir=="ltr" and level<=3:
+        elif doc_dir=="rtl" and h_dir=="ltr":
             h_style=style_map[f"heading_en_{level}"]
         else:
             h_style=style_map[f"heading_{level}"]
@@ -592,7 +602,7 @@ def create_document(target,c):
             expected_in_toc.append({"title":item["title"],"level":level})
         if heading_num_id is not None and not is_excluded:
             numpr=q._p.get_or_add_pPr().get_or_add_numPr()
-            numpr.get_or_add_ilvl().val=level-1;numpr.get_or_add_numId().val=heading_num_id_ltr if h_dir=="ltr" else heading_num_id
+            numpr.get_or_add_ilvl().val=level-1;numpr.get_or_add_numId().val=heading_num_id
         bid=begin_bookmark(q,item["id"],True);end_bookmark(q,bid)
         if row["status"]!="COMPLETE":
             message="This section is incomplete according to the coverage record." if doc_dir=="ltr" else "تنبيه: هذا القسم غير مكتمل وفق سجل التغطية المعتمد."
@@ -602,7 +612,8 @@ def create_document(target,c):
             if kind=="paragraph":
                 qp=paragraph(b["text"],b["direction"],split_urls=True)
                 for fn in (b.get("footnotes") or []):
-                    ensure_fn_mgr().add_footnote(qp,fn["text"],direction=fn.get("direction",b["direction"]))
+                    fn_dir=detect_text_direction(fn["text"],b["direction"],fn.get("direction"))
+                    ensure_fn_mgr().add_footnote(qp,fn["text"],direction=fn_dir)
             elif kind=="ref_heading":
                 rstyle=style_map["ref_section_en"] if b["direction"]=="ltr" else style_map["ref_section_ar"]
                 q=d.add_paragraph(b["text"]);apply_pstyle(q,rstyle)
@@ -638,8 +649,12 @@ def create_document(target,c):
                     is_hdr=(i==0)
                     for j,value in enumerate(rowvals):
                         cell=rcells[j];cell.text=value;q=cell.paragraphs[0]
-                        cdir="rtl" if AR.search(value) else "ltr"
-                        para_style(q,cdir,p["table_pt"],keep_next=is_hdr,bold_runs=is_hdr)
+                        cdir=detect_text_direction(value,"rtl" if b["rtl"] else "ltr")
+                        numeric_value=bool(value.strip()) and not detect_text_direction(value,"")
+                        align=WD_ALIGN_PARAGRAPH.RIGHT if numeric_value or cdir=="rtl" else WD_ALIGN_PARAGRAPH.LEFT
+                        if numeric_value:cdir="ltr"
+                        q.clear();add_text_runs(q,value,cdir,p["table_pt"],bold=is_hdr,include_numeric_tokens=True)
+                        para_style(q,cdir,p["table_pt"],align,keep_next=is_hdr,bold_runs=is_hdr)
                 source_line_for(b,kind,keep_next=False)
             elif kind=="equation":
                 if b.get("omml") is True:
@@ -690,20 +705,19 @@ def create_document(target,c):
                 else:
                     caption(b,vkind,keep_next=True);source_line_for(b,vkind,keep_next=False)
             else:
-                if caption_placement=="apa7_top_caption":
-                    caption(b,kind,keep_next=True)
-                    q=paragraph("",dir=doc_dir,align=WD_ALIGN_PARAGRAPH.CENTER,keep_next=True)
-                    q.add_run().add_picture(str(assets[b["asset_id"]][0]),width=Cm(b["width_cm"]))
-                    source_line_for(b,kind,keep_next=False)
-                elif caption_placement=="traditional_source_above":
-                    q=paragraph("",dir=doc_dir,align=WD_ALIGN_PARAGRAPH.CENTER,keep_next=True)
-                    q.add_run().add_picture(str(assets[b["asset_id"]][0]),width=Cm(b["width_cm"]))
-                    source_line_for(b,kind,keep_next=True)
-                    caption(b,kind,keep_next=False)
+                top_caption=caption_placement=="apa7_top_caption"
+                if top_caption:caption(b,kind,keep_next=True)
+                q=paragraph("",dir=caption_dir(b),align=WD_ALIGN_PARAGRAPH.CENTER,keep_next=True)
+                path=assets[b["asset_id"]][0]
+                with Image.open(path) as im:
+                    page_height=p["page_size_cm"][1]-p["page_margins_cm"]["top"]-p["page_margins_cm"]["bottom"]
+                    width=min(b["width_cm"],page_height*0.75*im.width/im.height)
+                picture=q.add_run().add_picture(str(path),width=Cm(width))
+                picture._inline.docPr.set("descr",b["caption"])
+                if caption_placement=="traditional_source_above":
+                    source_line_for(b,kind,keep_next=True);caption(b,kind,keep_next=False)
                 else:
-                    q=paragraph("",dir=doc_dir,align=WD_ALIGN_PARAGRAPH.CENTER,keep_next=True)
-                    q.add_run().add_picture(str(assets[b["asset_id"]][0]),width=Cm(b["width_cm"]))
-                    caption(b,kind,keep_next=True)
+                    if not top_caption:caption(b,kind,keep_next=True)
                     source_line_for(b,kind,keep_next=False)
     if any(digest(path)!=sha for path,sha in assets.values()):raise RuntimeError("Asset changed")
     with tempfile.TemporaryDirectory(dir=t.parent) as tmp:
@@ -714,7 +728,11 @@ def create_document(target,c):
             safe_members(z)
             if z.testzip() is not None:raise RuntimeError("Invalid output package")
         with t.open("xb") as out,staged.open("rb") as src:shutil.copyfileobj(src,out)
-    return {"status":"PARTIAL","document_type":c["document_type"],"output_sha256":digest(t),"coverage":coverage,"missing_or_partial":incomplete,"all_declared_sections_complete":not incomplete,"outline":check,"field_refresh":"REQUIRED_IN_WORD" if requested_lists or c.get("page_number_footer") is True or any(b.get("kind") in keys or b.get("kind")=="cross_reference" for row in sections for b in row["blocks"]) else "NOT_REQUESTED","embed_fonts_flag_set":embed_fonts_on_save,"font_embedding_note":"OOXML embedTrueTypeFonts/saveSubsetFonts flags written; actual font bytes are embedded when saved/exported via Word." if embed_fonts_on_save else "Font embedding flag not requested.","native_rendering":"NOT_RUN","scientific_review":"NOT_RUN","limitations":"Assembled explicitly supplied content only; declarations and source IDs do not prove factual support. Actual fonts, page count, layout, lists and field results need Word/renderer verification."}
+    requires_fields=bool(requested_lists) or c.get("page_number_footer") is True or any(
+        block.get("kind") in (*keys,"visual_placeholder","cross_reference")
+        for row in sections for block in row["blocks"])
+    field_refresh=("REQUIRED_IN_WORD" if target_editor=="word" else "REQUIRED_IN_TARGET_EDITOR") if requires_fields else "NOT_REQUESTED"
+    return {"status":"PARTIAL","document_type":c["document_type"],"output_sha256":digest(t),"coverage":coverage,"missing_or_partial":incomplete,"all_declared_sections_complete":not incomplete,"outline":check,"target_editor":target_editor,"index_layout":{k:resolve_index_layout(k,index_layout) for k in requested_lists},"field_refresh":field_refresh,"embed_fonts_flag_set":embed_fonts_on_save,"font_embedding_note":"OOXML embedTrueTypeFonts/saveSubsetFonts flags written; actual font bytes are embedded when saved/exported via Word." if embed_fonts_on_save else "Font embedding flag not requested.","native_rendering":"NOT_RUN","scientific_review":"NOT_RUN","limitations":"Assembled explicitly supplied content only; declarations and source IDs do not prove factual support. Verify actual fonts, page count, layout, lists and field results in the target editor."}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("config");p.add_argument("target");p.add_argument("--v10-contract");a=p.parse_args()
     if a.v10_contract:

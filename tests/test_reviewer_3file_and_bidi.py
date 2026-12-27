@@ -1,4 +1,4 @@
-"""Tests for SIRAG Reviewer 3-File Pipeline, per-paragraph RTL/LTR bidi, language-matched legend,
+"""Tests for SIRAG Reviewer 3-File Pipeline, per-paragraph RTL/LTR bidi, fixed bilingual legend,
 non-overlapping drawing normalization, repeating table headers, and Was->Now margin comments."""
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from docx_review import NS, digest, load_main, tag  # noqa: E402
-from unified_docx_review import run_unified_review  # noqa: E402
+from unified_docx_review import CATEGORY_PALETTE, run_unified_review  # noqa: E402
 
 
 CONTENT_TYPES = b"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -47,6 +47,53 @@ def _write_docx(path: Path, body_xml: str) -> None:
 
 
 class TestReviewerThreeFilePipelineAndBidi(unittest.TestCase):
+    def test_diagnostic_color_matches_comment_label_and_exact_anchor(self):
+        from docx import Document
+        from lxml import etree
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, diagnostic = root / "source.docx", root / "diagnostic.docx"
+            text = "ومن الجدير بالذكر أن التحليل يهدف الى وصف البيانات."
+            document = Document()
+            document.add_paragraph(text)
+            document.save(source)
+            report = run_unified_review(source, mode="red-comments", target=diagnostic,
+                                        color_by_category=True, categories=["spelling", "padding"])
+            self.assertEqual(report["marked_count"], 2)
+            with zipfile.ZipFile(diagnostic) as package:
+                body = load_main(package).find(tag("body"))
+                para = body.findall(tag("p"))[-1]
+                self.assertEqual("".join(para.xpath(".//w:t/text()", namespaces=NS)), text)
+                comments = etree.fromstring(package.read("word/comments.xml"))
+                spans = []
+                for start in para.findall(tag("commentRangeStart")):
+                    cid = start.get(tag("id"))
+                    runs = []
+                    for sibling in start.itersiblings():
+                        if sibling.tag == tag("commentRangeEnd") and sibling.get(tag("id")) == cid:
+                            break
+                        if sibling.tag == tag("r"):
+                            runs.append(sibling)
+                    note_color = comments.xpath("./w:comment[@w:id=$cid]/w:p[1]/w:r[1]/w:rPr/w:color/@w:val",
+                                               namespaces=NS, cid=cid)
+                    self.assertEqual(len(note_color), 1)
+                    for run in runs:
+                        self.assertEqual(run.find("w:rPr/w:color", NS).get(tag("val")), note_color[0])
+                    anchor = "".join(run.findtext(tag("t"), "") for run in runs)
+                    spans.append((anchor, note_color[0], all(run.find("w:rPr/w:strike", NS) is not None for run in runs)))
+                self.assertCountEqual(spans, [("الى", "C00000", False), ("ومن الجدير بالذكر أن ", "7C3AED", True)])
+            applied = root / "applied.docx"
+            run_unified_review(source, mode="applied-formatted-comments", target=applied,
+                               approved=True, categories=["spelling", "padding"])
+            with zipfile.ZipFile(applied) as package:
+                body = load_main(package).find(tag("body"))
+                para = body.findall(tag("p"))[0]
+                comments = etree.fromstring(package.read("word/comments.xml"))
+                deletion = next(c for c in comments if "حُذف" in "".join(c.xpath(".//w:t/text()", namespaces=NS)))
+                start = next(el for el in para.findall(tag("commentRangeStart")) if el.get(tag("id")) == deletion.get(tag("id")))
+                self.assertEqual(start.getnext().findtext(tag("t")), "التحليل")
+
     def test_three_file_pipeline_bilingual_abstracts_tables_drawings_and_was_now_comments(self):
         body_xml = (
             '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>الملخص</w:t></w:r></w:p>'
@@ -81,8 +128,8 @@ class TestReviewerThreeFilePipelineAndBidi(unittest.TestCase):
             with zipfile.ZipFile(f1) as z1:
                 root1 = load_main(z1)
                 doc1_txt = "".join(root1.xpath(".//w:t/text()", namespaces=NS))
-                self.assertIn("مفتاح الألوان", doc1_txt)
-                self.assertIn("مثال:", doc1_txt)
+                self.assertIn("مفتاح ألوان المراجعة", doc1_txt)
+                self.assertIn("مثال بالعربية", doc1_txt)
                 self.assertIn("الى", doc1_txt)  # Original wording untouched
                 self.assertIn("word/comments.xml", z1.namelist())
                 # File 1 MUST NOT modify original drawing wrap (layout untouched)
@@ -110,7 +157,7 @@ class TestReviewerThreeFilePipelineAndBidi(unittest.TestCase):
             with zipfile.ZipFile(f2) as z2:
                 root2 = load_main(z2)
                 doc2_txt = "".join(root2.xpath(".//w:t/text()", namespaces=NS))
-                self.assertNotIn("مفتاح الألوان", doc2_txt)
+                self.assertNotIn("مفتاح ألوان المراجعة", doc2_txt)
                 self.assertIn("إلى", doc2_txt)
                 self.assertNotIn("الى", doc2_txt)
                 # Classic word/comments.xml contains 'كان ← أصبح'
@@ -160,7 +207,7 @@ class TestReviewerThreeFilePipelineAndBidi(unittest.TestCase):
             # Original file untouched
             self.assertEqual(digest(src), src_sha)
 
-    def test_english_manuscript_produces_english_ltr_legend_cover_page(self):
+    def test_english_manuscript_gets_the_same_bilingual_first_page(self):
         body_xml = (
             '<w:p><w:r><w:t>This paper evaluates coastal erosion using satellite imagery.</w:t></w:r></w:p>'
         )
@@ -181,27 +228,127 @@ class TestReviewerThreeFilePipelineAndBidi(unittest.TestCase):
                     "location": {"paragraph_index": 0, "start": 11, "end": 20},
                 }
             ]
-            run_unified_review(
+            result = run_unified_review(
                 src,
                 mode="red-comments",
                 target=f1,
                 categories=["spelling"],
                 extra_findings=extra,
-                color_by_category=True,
                 author_by_category=True,
-                legend_language="auto",
+                legend_language="en",
             )
+            self.assertEqual(result["legend_language"], "ar-en")
+            self.assertEqual(result["legend_categories"], list(CATEGORY_PALETTE))
             with zipfile.ZipFile(f1) as z1:
                 root1 = load_main(z1)
                 doc_txt = "".join(root1.xpath(".//w:t/text()", namespaces=NS))
-                self.assertIn("Color Legend & Category Summary", doc_txt)
-                self.assertIn("Example:", doc_txt)
-                self.assertNotIn("مفتاح الألوان", doc_txt)
-                # Legend header & table must be LTR (bidi=0, no bidiVisual)
-                first_p = root1.find(tag("body")).findall(tag("p"))[0]
-                self.assertEqual(first_p.find("w:pPr/w:bidi", NS).get(tag("val")), "0")
-                legend_tbl = root1.find(tag("body")).findall(tag("tbl"))[0]
-                self.assertIsNone(legend_tbl.find("w:tblPr/w:bidiVisual", NS))
+                self.assertIn("Review Color Key", doc_txt)
+                self.assertIn("مفتاح ألوان المراجعة", doc_txt)
+                self.assertIn("English example", doc_txt)
+                self.assertIn("مثال بالعربية", doc_txt)
+                body = root1.find(tag("body"))
+                legend_tbl = body.find(tag("tbl"))
+                rows = legend_tbl.findall(tag("tr"))
+                self.assertEqual(len(rows), len(CATEGORY_PALETTE) + 1)
+                for row, info in zip(rows[1:], CATEGORY_PALETTE.values()):
+                    english, swatch, arabic = row.findall(tag("tc"))
+                    self.assertEqual(english.xpath("string(w:p/w:pPr/w:bidi/@w:val)", namespaces=NS), "0")
+                    self.assertEqual(arabic.xpath("string(w:p/w:pPr/w:bidi/@w:val)", namespaces=NS), "1")
+                    self.assertEqual(english.xpath("string(w:p/w:r/w:t)", namespaces=NS), info["label_en"])
+                    self.assertEqual(arabic.xpath("string(w:p/w:r/w:t)", namespaces=NS), info["label_ar"])
+                    self.assertEqual(swatch.xpath("string(.//w:color/@w:val)", namespaces=NS), info["color"])
+                cover_end = body.xpath("./w:p[w:pPr/w:sectPr]", namespaces=NS)[0]
+                self.assertEqual(cover_end.xpath("string(./w:pPr/w:sectPr/w:type/@w:val)", namespaces=NS), "nextPage")
+                self.assertEqual(cover_end.getnext().xpath("string(./w:r[1]/w:t)", namespaces=NS), "This paper ")
+                anchors = cover_end.getnext().xpath("./w:r[w:t='evaluates']/w:rPr/w:color/@w:val", namespaces=NS)
+                self.assertEqual(anchors, ["C00000"])
+                comments = z1.read("word/comments.xml").decode("utf-8")
+                self.assertIn("Original → Suggestion", comments)
+                self.assertIn("Preferred disciplinary verb.", comments)
+
+    def test_finalizes_exact_file_two_and_removes_comment_stories(self):
+        from docx import Document
+        from lxml import etree
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original = root / "original.docx"
+            diagnostic, applied, clean = (root / f"stage{i}.docx" for i in range(1, 4))
+            document = Document()
+            document.add_paragraph("تهدف الدراسة الى التحليل وفق بيانات 2024.")
+            claim = "تثبت النتائج وجود علاقة سببية في منطقة الدراسة."
+            document.add_paragraph(claim)
+            header = document.sections[0].header.paragraphs[0]
+            header.style = "Header"
+            header_run = header.add_run("Header text preserved")
+            document.add_comment(header_run, "Earlier reviewer note in a separate story.", author="Supervisor")
+            document.save(original)
+            original_hash = digest(original)
+            arguments = {
+                "categories": ["spelling", "methodology"],
+                "extra_findings": [{
+                    "location": {"paragraph_index": 1, "start": 0, "end": len(claim)},
+                    "category": "methodology", "classification": "SCIENTIFIC_REVIEW", "original": claim,
+                    "suggestion": "ارتبط المتغيران في المنطقة المدروسة.", "rationale": "راجع سند الاستدلال السببي.",
+                    "rule_id": "FIXTURE-METHOD", "detector": "fixture",
+                }],
+            }
+            run_unified_review(original, mode="red-comments", target=diagnostic, color_by_category=True, **arguments)
+            result = run_unified_review(original, mode="applied-formatted-comments", target=applied, approved=True, **arguments)
+            self.assertEqual(result["applied_count"], 1)
+            self.assertEqual(result["deferred_count"], 1)
+            applied_hash = digest(applied)
+            with self.assertRaisesRegex(ValueError, "SHA-256 differs"):
+                run_unified_review(applied, mode="clean-revised-copy", target=clean, approved=True,
+                                   expected_sha256=original_hash, finalize_applied=True)
+            with self.assertRaisesRegex(ValueError, "File 2"):
+                run_unified_review(diagnostic, mode="clean-revised-copy", target=clean, approved=True,
+                                   expected_sha256=digest(diagnostic), finalize_applied=True)
+            result = run_unified_review(applied, mode="clean-revised-copy", target=clean, approved=True,
+                                        expected_sha256=applied_hash, finalize_applied=True)
+            self.assertGreaterEqual(result["review_comment_markers_removed"], 9)
+            with zipfile.ZipFile(applied) as source, zipfile.ZipFile(clean) as target:
+                comments = source.read("word/comments.xml").decode("utf-8")
+                self.assertEqual(comments.count("كان ← أصبح"), 1)
+                self.assertIn("راجع سند الاستدلال السببي", comments)
+                self.assertFalse(any("comments" in name.lower() for name in target.namelist()))
+                for name in ("word/document.xml", "word/header1.xml"):
+                    markup = etree.fromstring(target.read(name))
+                    self.assertFalse(markup.xpath(".//w:commentReference|.//w:commentRangeStart|.//w:commentRangeEnd", namespaces=NS))
+                    self.assertEqual(markup.xpath(".//w:t/text()", namespaces=NS),
+                                     etree.fromstring(source.read(name)).xpath(".//w:t/text()", namespaces=NS))
+                self.assertEqual(target.read("word/styles.xml"), source.read("word/styles.xml"))
+            self.assertEqual([p.text for p in Document(clean).paragraphs], ["تهدف الدراسة إلى التحليل وفق بيانات 2024.", claim])
+            self.assertEqual(digest(original), original_hash)
+            self.assertEqual(digest(applied), applied_hash)
+
+    def test_pending_native_revisions_block_finalization_and_empty_review_stays_valid(self):
+        from docx import Document
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original = root / "original.docx"
+            document = Document()
+            document.add_paragraph("تهدف الدراسة الى التحليل.")
+            document.save(original)
+            interactive = root / "tracked.docx"
+            receipt = run_unified_review(original, mode="track-and-comments", target=interactive, categories=["spelling"])
+            final = root / "submission.docx"
+            with self.assertRaisesRegex(ValueError, "Resolve existing tracked revisions"):
+                run_unified_review(interactive, mode="clean-revised-copy", target=final, approved=True,
+                                   expected_sha256=receipt["output_sha256"], finalize_applied=True)
+            self.assertFalse(final.exists())
+            no_findings = root / "no-findings.docx"
+            result = run_unified_review(original, mode="red-comments", target=no_findings,
+                                        categories=["methodology"], color_by_category=True)
+            self.assertEqual(result["marked_count"], 0)
+            with zipfile.ZipFile(no_findings) as package:
+                self.assertFalse(any("comments" in name.lower() for name in package.namelist()))
+                self.assertNotIn(b"comments", package.read("word/_rels/document.xml.rels"))
+                output = load_main(package)
+                cover_end = output.xpath("./w:body/w:p[w:pPr/w:sectPr]", namespaces=NS)[0]
+                self.assertEqual(len(output.xpath("./w:body/w:tbl[1]/w:tr", namespaces=NS)), len(CATEGORY_PALETTE) + 1)
+                self.assertEqual("".join(cover_end.getnext().xpath("./w:r/w:t/text()", namespaces=NS)), "تهدف الدراسة الى التحليل.")
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,6 +98,7 @@ def verify_word_native_review_com(receipt_path: Path | None = None) -> dict:
             extra_findings=extra,
             author_by_category=True,
             review_manifest=manifest,
+            format_academically=True,
         )
 
         # Copy hybrid for each isolated Word COM test case
@@ -116,7 +118,9 @@ try {{
   $word = New-Object -ComObject Word.Application
   $word.Visible = $false
   $word.DisplayAlerts = 0
+  $word.AutomationSecurity = 3
   $ver = [string]$word.Version
+  $build = [string]$word.Build
 
   # Initial inspection + PDF export
   $d0 = $word.Documents.Open('{str(hybrid).replace("'", "''")}', $false, $true)
@@ -129,9 +133,10 @@ try {{
   $dA = $word.Documents.Open('{str(case_accept).replace("'", "''")}')
   $beforeRevA = [int]$dA.Revisions.Count
   $beforeComA = [int]$dA.Comments.Count
-  # Accept del + ins pair belonging to the first replacement
-  $dA.Revisions.Item(1).Accept()
-  $dA.Revisions.Item(1).Accept()
+  # The attached comment's scope spans both Word revisions in this replacement.
+  $acceptScope = $dA.Comments.Item(1).Scope
+  $scopeCountA = [int]$acceptScope.Revisions.Count
+  $acceptScope.Revisions.AcceptAll()
   $afterRevA = [int]$dA.Revisions.Count
   $afterComA = [int]$dA.Comments.Count
   $p0A = $dA.Paragraphs.Item(1).Range.Text
@@ -142,8 +147,9 @@ try {{
   $dB = $word.Documents.Open('{str(case_reject).replace("'", "''")}')
   $beforeRevB = [int]$dB.Revisions.Count
   $beforeComB = [int]$dB.Comments.Count
-  $dB.Revisions.Item(1).Reject()
-  $dB.Revisions.Item(1).Reject()
+  $rejectScope = $dB.Comments.Item(1).Scope
+  $scopeCountB = [int]$rejectScope.Revisions.Count
+  $rejectScope.Revisions.RejectAll()
   $afterRevB = [int]$dB.Revisions.Count
   $afterComB = [int]$dB.Comments.Count
   $p0B = $dB.Paragraphs.Item(1).Range.Text
@@ -186,10 +192,11 @@ try {{
   $obj = @{{
     word_available = $true
     word_version = $ver
+    word_build = $build
     initial_revisions = $initRevCount
     initial_comments = $initComCount
-    case_accept = @{{ before_rev = $beforeRevA; after_rev = $afterRevA; before_com = $beforeComA; after_com = $afterComA; p0_text = $p0A }}
-    case_reject = @{{ before_rev = $beforeRevB; after_rev = $afterRevB; before_com = $beforeComB; after_com = $afterComB; p0_text = $p0B }}
+    case_accept = @{{ before_rev = $beforeRevA; after_rev = $afterRevA; before_com = $beforeComA; after_com = $afterComA; p0_text = $p0A; scope_count = $scopeCountA }}
+    case_reject = @{{ before_rev = $beforeRevB; after_rev = $afterRevB; before_com = $beforeComB; after_com = $afterComB; p0_text = $p0B; scope_count = $scopeCountB }}
     case_resolve = @{{ before_rev = $beforeRevC; after_rev = $afterRevC; before_com = $beforeComC; after_com = $afterComC; resolved_index = $resolvedIdx; done_flag = $doneFlagC; p2_unchanged = ($p2BeforeC -eq $p2AfterC); p2_text = $p2AfterC }}
     case_accept_all = @{{ remaining_revisions = $afterRevD; remaining_comments = $afterComD; p0_text = $p0D; p1_text = $p1D; p2_text = $p2D; table_text = $tblD }}
   }}
@@ -217,6 +224,13 @@ try {{
         rt_reject = udr.run_unified_review(case_reject, mode="decision-audit", review_manifest=manifest)
         rt_resolve = udr.run_unified_review(case_resolve, mode="decision-audit", review_manifest=manifest)
         rt_accept_all = udr.run_unified_review(case_accept_all, mode="decision-audit", review_manifest=manifest)
+        submission = work / "submission.docx"
+        submission_receipt = udr.run_unified_review(case_accept_all, mode="clean-revised-copy", target=submission,
+                                                   approved=True, expected_sha256=sha256(case_accept_all), finalize_applied=True)
+        before_text = [p.text for p in Document(case_accept_all).paragraphs]
+        after_text = [p.text for p in Document(submission).paragraphs]
+        with zipfile.ZipFile(submission) as package:
+            submission_without_comments = not any("comments" in name.lower() and name.startswith("word/") for name in package.namelist())
 
         cA = com["case_accept"]
         cB = com["case_reject"]
@@ -226,9 +240,9 @@ try {{
         checks = {
             "original_unchanged_sha256": sha256(src) == orig_sha,
             "pdf_exported_nonempty": out_pdf.is_file() and out_pdf.stat().st_size > 2000,
-            "accept_one_reduces_only_targeted_pair": (cA["after_rev"] == cA["before_rev"] - 2) and (cA["after_com"] == cA["before_com"]),
+            "accept_one_reduces_only_targeted_pair": cA["scope_count"] == 2 and cA["after_rev"] == cA["before_rev"] - 2 and cA["after_com"] == cA["before_com"],
             "accept_one_roundtrip_detected_accepted": len(rt_accept["accepted_finding_ids"]) == 1 and len(rt_accept["pending_finding_ids"]) == gen["tracked_count"] - 1,
-            "reject_one_reduces_only_targeted_pair": (cB["after_rev"] == cB["before_rev"] - 2) and (cB["after_com"] == cB["before_com"]),
+            "reject_one_reduces_only_targeted_pair": cB["scope_count"] == 2 and cB["after_rev"] == cB["before_rev"] - 2 and cB["after_com"] == cB["before_com"],
             "reject_one_roundtrip_detected_rejected": len(rt_reject["rejected_finding_ids"]) == 1 and len(rt_reject["pending_finding_ids"]) == gen["tracked_count"] - 1,
             "resolve_comment_keeps_text_and_other_items": (
                 cC["done_flag"] is True
@@ -244,12 +258,14 @@ try {{
                 and "2025" in cD["p0_text"]
                 and "2.4" in cD["p0_text"]
                 and "باستخدام" in cD["p1_text"]
-                and "ندرة" not in cD["p2_text"] or "نادرة" in cD["p2_text"]
             ) and (p2_claim in cD["p2_text"]) and ("ارتفاع" in cD["table_text"]) and ("45" in cD["table_text"]),
             "accept_all_still_blocks_submission_until_comments_resolved": (
                 rt_accept_all["pending_revisions_count"] == 0
                 and rt_accept_all["unresolved_comments_count"] >= 1
                 and rt_accept_all["submission_ready"] is False
+            ),
+            "submission_strips_comments_after_native_acceptance": (
+                before_text == after_text and submission_without_comments and submission_receipt["pending_revisions"] == 0
             ),
         }
 
@@ -260,6 +276,7 @@ try {{
             "executed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
             "os": platform.platform(),
             "word_version": com["word_version"],
+            "word_build": com["word_build"],
             "status": "PASS" if all_pass else "FAIL",
             "original_sha256": orig_sha,
             "hybrid_output_sha256": gen["output_sha256"],

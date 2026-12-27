@@ -1279,7 +1279,7 @@
 
             <label class="checkbox-row">
               <input type="checkbox" id="wbColorByCategory" checked onchange="buildPrompt()">
-              <span data-i18n="lblColorByCategory">تمييز الألوان حسب الفئة وجدول مفتاح الألوان (إملاء #C00000 · نحو #1D4ED8 · ترقيم #4D7C0F · ركاكة #0E7490 · حشو #7C3AED · تشكيل #0B4D2C · تنبيه علمي #DB2777 · تحوّط #334155)</span>
+              <span data-i18n="lblColorByCategory">تلوين موضع الملاحظة حسب الفئة وإضافة جدول الدلالات بالعربية والإنجليزية</span>
             </label>
             <label class="checkbox-row">
               <input type="checkbox" id="wbPreserveVoice" checked onchange="buildPrompt()">
@@ -1858,7 +1858,7 @@ const I18N = {
     lblConnectivity: "وضع الاتصال والشبكة",
     lblDeliveryBundle: "حزمة وتنظيم المخرجات",
     lblDiaDiffMode: "عرض فروق التشكيل (DIA Diff)",
-    lblColorByCategory: "تمييز الألوان حسب الفئة وجدول مفتاح الألوان (إملاء #C00000 · نحو #1D4ED8 · ترقيم #4D7C0F · ركاكة #0E7490 · حشو #7C3AED · تشكيل #0B4D2C · تنبيه علمي #DB2777 · تحوّط #334155)",
+    lblColorByCategory: "تلوين موضع الملاحظة حسب الفئة وإضافة جدول الدلالات بالعربية والإنجليزية",
     lblPreserveVoice: "الحفاظ على صوت الباحث وأسلوبه العلمي قدر الإمكان",
     btnAlkpSave: "حفظ التفضيلات محليًا",
     btnAlkpReset: "استعادة الافتراضي",
@@ -1946,7 +1946,7 @@ const I18N = {
     lblConnectivity: "Connectivity & Privacy Mode",
     lblDeliveryBundle: "Output Delivery Bundle",
     lblDiaDiffMode: "Diacritization Diff Display (DIA)",
-    lblColorByCategory: "Color-code categories & RTL legend table (Spelling #C00000 · Grammar #1D4ED8 · Punctuation #4D7C0F · Style #0E7490 · Padding #7C3AED · DIA #0B4D2C · Scientific #DB2777 · Hedging #334155)",
+    lblColorByCategory: "Color the affected text by category and include the Arabic–English color key",
     lblPreserveVoice: "Preserve author voice and valid stylistic variants",
     btnAlkpSave: "Save Preferences Locally",
     btnAlkpReset: "Reset Defaults",
@@ -3011,8 +3011,8 @@ const DRAWER_MODE_CARDS = [
     badge: "2 · /سراج مراجع",
     tAr: "سِراج المراجِع (/سراج مراجع · /SIRAG review) — فحص 10 بنود + 3 ملفات منسّقة",
     tEn: "SIRAG Reviewer (/SIRAG review) — Flagship 10-Item Review & 3-File Pipeline",
-    dAr: "يفحص إلزاميًا 10 بنود (اللغة، الحشو، التحوّط، المنهج، الأرقام، التوثيق، الفهارس، الجداول، الخرائط، التشكيل) بأسئلة متسلسلة، ويُخرج 3 ملفات: (1) ملوّن بتعليقات على تنسيقك الأصلي، (2) معدَّل ومنسَّق (RTL/LTR لكل فقرة) بتعليقات «كان ← أصبح»، (3) نهائي نظيف، مع حفظ أسلوب الباحث 100%.",
-    dEn: "Runs all 10 mandatory items with sequential questions and outputs 3 non-destructive copies preserving author voice 100%: File 1 colored+comments on original layout -> File 2 applied & formatted (per-paragraph RTL/LTR) with 'Was -> Now' comments -> File 3 clean final.",
+    dAr: "يفحص 10 بنود بأسئلة متسلسلة. يبدأ الملف الأول بصفحة دلالات ثابتة بالعربية والإنجليزية، ثم يلوّن مواضع الملاحظات في النص الأصلي ويربطها بتعليقات الاقتراح. ينفّذ الملف الثاني التعديلات المعتمدة وينسّق اتجاه الفقرات ويضيف تعليقات «قبل وبعد»، مع خيار تتبّع التغييرات للقبول والرفض في Word. يُنتج الملف الثالث من النسخة المنفَّذة المعتمدة بعد حسم التغييرات المتعقّبة وإزالة التعليقات.",
+    dEn: "Reviews all 10 items with sequential questions. File 1 starts with a fixed Arabic–English color key, then colors the affected text and attaches proposal comments. File 2 applies approved edits, sets paragraph direction, and adds before/after comments. An optional tracked copy supports Word Accept/Reject. File 3 uses the approved applied copy after tracked changes are resolved and removes review comments.",
     rAr: "10 بنود إلزامية ← أسئلة متسلسلة ← ملف 1 تشخيصي ← ملف 2 معدَّل ومنسَّق ← ملف 3 نهائي",
     rEn: "10 Mandatory Items → Sequential Wizard → File 1 → File 2 Formatted → File 3 Clean",
     pAr: "/سراج مراجع: راجع الملف (paper.docx) مراجعة شاملة، اعرض الأسئلة المطلوبة واحدًا تلو الآخر، وابدأ بالملف 1 الملون بالتعليقات مع الحفاظ على أسلوبي.",

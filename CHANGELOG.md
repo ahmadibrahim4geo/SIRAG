@@ -2,6 +2,13 @@
 
 **Current release version:** `4.8.0`.
 
+## [Unreleased]
+
+- Added a fixed Arabic–English diagnostic cover with matching examples. The review copy colors exact text and corresponding comment headings, strikes through padding, and distinguishes burnt-orange citations from slate methodology and hedging.
+- Added a clean-copy finalizer that uses the approved applied document and its SHA-256, retains its text and formatting, and removes review comments after tracked decisions are resolved.
+- Added editor profiles for Word and LibreOffice Writer, including cross-editor table indexes and native field-refresh checks. Recorded fixture results in the [execution tracker](execution/EXECUTION_TRACKER.md).
+- Synchronized the Arabic and English README files, landing page, and reviewer guide with the development workflow.
+
 ## [4.8.0] — 5 Clear Personas, Bilingual Skill Shortcuts, Reviewer 3-File Pipeline, Deep Research Engine (LRA v1.1.0) & Researcher Voice Preservation — 2026-12-27
 
 - **5 Clear Personas, 10 Bilingual Direct Skill Shortcuts & Invisible Guided Behavior (`core/role-router/{skill-control-plane,router,mix-planner}.mjs`, `scripts/sirag_mcp.mjs`, `SKILL.md`, `standalone/SKILL.md`, `references/02-mix-mode-and-intake.md`, `index.html`, `guide.html`, `plugins/`):**

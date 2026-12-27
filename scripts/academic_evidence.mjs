@@ -115,6 +115,14 @@ export function academicEvidenceAudit(spec,approvedProjectOutline=null){
  }
  for(const [id,e] of outline){if(!nonempty(e.title)||!Number.isInteger(e.level)||e.level<1||e.level>9)throw Error("Invalid approved heading");const s=sections.get(id);let before=issues.length;if(!s){add("MISSING_SECTION",id,"No content inventory");coverage.push({id,status:"MISSING"});continue}
  if(s.title!==e.title||s.level!==e.level)add("HEADING_MISMATCH",id,"Title/level differs");
+ if(s.role==="bibliography"){
+  if(s.content_reviewed!==true||!Array.isArray(s.paragraphs)||s.paragraphs.length||
+     !locationsExist(s.reference_ids,key=>sources.has(key))||new Set(s.reference_ids).size!==s.reference_ids.length){
+   add("BIBLIOGRAPHY_REVIEW",id,"Review the actual bibliography entries and identify their sources");
+  }
+  coverage.push({id,status:issues.length===before?"DECLARED_EVIDENCE_COMPLETE":"PARTIAL"});
+  continue;
+ }
  if(!Array.isArray(s.paragraphs)||!s.paragraphs.length||s.paragraphs.some(p=>!nonempty(p.text)||!nonempty(p.id)))add("EMPTY_OR_INVALID_SECTION",id,"Actual paragraphs required");
  if(s.content_reviewed!==true)add("CONTENT_NOT_REVIEWED",id,"Section content review missing");
  const paras=new Map();for(const p of s.paragraphs??[]){if(paras.has(p.id))throw Error("Duplicate paragraph ID");paras.set(p.id,p);if(!Array.isArray(p.claim_ids)||!Array.isArray(p.citation_ids)||p.claim_inventory_reviewed!==true){add("CLAIM_INVENTORY",id,"Paragraph claim/citation inventory missing");continue}for(const cid of p.citation_ids){cited.add(cid);if(!sources.has(cid))add("MISSING_REFERENCE",cid,"Citation has no bibliography record")}for(const k of p.claim_ids){linkedClaims.add(k);const cl=claims.get(k);if(!cl||cl.section_id!==id||cl.paragraph_id!==p.id||!nonempty(cl.text)||!p.text.includes(cl.text)){add("CLAIM_LOCATOR",k,"Claim missing or not present verbatim at declared paragraph");continue}
@@ -127,7 +135,7 @@ export function academicEvidenceAudit(spec,approvedProjectOutline=null){
  for(const id of sections.keys())if(!outline.has(id))add("UNAPPROVED_SECTION",id,"Not in approved outline");
  for(const id of claims.keys())if(!linkedClaims.has(id))add("ORPHAN_CLAIM",id,"Not linked to actual paragraph");
  for(const id of sources.keys())if(!cited.has(id))add("UNUSED_REFERENCE",id,"Not cited in paragraph inventory");
- const projectLocations=id=>sections.has(id)||external.has(id);
+ const projectLocations=id=>(sections.has(id)&&sections.get(id).role!=="bibliography")||external.has(id);
  const objectiveHandoffs=[];
  for(const [id,o] of objectives){
   const exposition=expositionTypes.has(spec.document_type);
