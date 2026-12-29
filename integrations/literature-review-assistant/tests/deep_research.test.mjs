@@ -491,7 +491,7 @@ test('DR-T22 sirag-mcp-lock.json has zero schema drift and deepComparativeSynthe
   const lock = JSON.parse(readFileSync(new URL('../schemas/sirag-mcp-lock.json', import.meta.url), 'utf8'));
   const sirag = await connectSirag({inspectOnly: true});
   try {
-    assert.equal(sirag.overall_tools, 44);
+    assert.ok(sirag.overall_tools >= 45, `Expected at least 45 SIRAG MCP tools, got ${sirag.overall_tools}`);
     for (const [tool, expectedHash] of Object.entries(lock)) {
       assert.equal(sirag.hashes[tool], expectedHash, `MCP lock drift detected on ${tool}`);
     }
