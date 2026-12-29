@@ -39,3 +39,9 @@ Consult `knowledge/disciplinary-guides/academic-formats-and-scientific-rigor.md`
 2. **Classify every source into 3 access tiers**: `FREE_OPEN` (completely free & open license), `FREEMIUM_CONDITIONAL` (free quota, registration, or non-commercial/academic conditional access), or `PAID_RESTRICTED` (enterprise/authority subscription; never present as free).
 3. **Separate roles**: **Original Producer** vs. **Metadata Catalog/Aggregator** vs. **Community/Research Repository**.
 4. Provide structured evaluation tables (Official URL, Producer, Layer, Coverage & Update Cycle, Data Nature, Formats & API, License, Verification Status `VERIFIED_LIVE` / `DOCUMENTATION_REVIEWED` / `CATALOG_RECORD` / `UNVERIFIED_IN_SESSION`) plus formal critical caveats and a transparent search ledger. Optional validator: `node scripts/sirag.mjs auditSourceReport <report.json>`.
+
+## Unified EO Discovery & PreflightGate (P17.02 — PyGeoFetch)
+When authorized to search Earth Observation archives via `adapters/geospatial/pygeofetch_adapter.py` (`geo.eo.federated_search`, `geo.eo.preflight_screen`):
+1. Prioritize key-free open providers first (`planetary_computer`, `element84`, `aws_earth`, `noaa_big_data`) and decouple metadata discovery into `scenes.geojson`.
+2. Block retired/unimplemented providers (`esa_scihub`, `google_earth_engine`) automatically and refuse commercial providers (`airbus_oneatlas`, `maxar_gbdx`, `planet`) without explicit `commercial_authorized=true` and positive `cost_ceiling_usd`.
+3. Enforce `PreflightGate` (cloud threshold, AOI overlap, required bands, credentials, and `max_download_mb` budget) before any asset fetch.

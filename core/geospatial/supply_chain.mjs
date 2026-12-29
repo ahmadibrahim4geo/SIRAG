@@ -14,8 +14,17 @@ const PROMOTION_STAGES = Object.freeze([
   "PROMOTED",
 ]);
 
-const UNSAFE_LICENSES = new Set(["UNKNOWN", "UNDECLARED", "PROPRIETARY_UNLICENSED"]);
-const COPYLEFT_MIT_INCOMPATIBLE_BUNDLE = new Set(["GPL-2.0", "GPL-3.0", "AGPL-3.0", "GPL-2.0-or-later", "GPL-3.0-or-later"]);
+const UNSAFE_LICENSES = new Set(["UNKNOWN", "UNDECLARED", "PROPRIETARY_UNLICENSED", "MISSING_ROOT_LICENSE"]);
+const COPYLEFT_MIT_INCOMPATIBLE_BUNDLE = new Set([
+  "GPL-2.0",
+  "GPL-3.0",
+  "AGPL-3.0",
+  "AGPL-3.0-only",
+  "AGPL-3.0-or-later",
+  "GPL-2.0-or-later",
+  "GPL-3.0-or-later",
+]);
+const LOCALHOST_ENDPOINT_RE = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d{1,5})?(?:\/.*)?$/i;
 
 export function evaluateProviderSupplyChain(provider = {}) {
   const reasons = [];
@@ -33,8 +42,15 @@ export function evaluateProviderSupplyChain(provider = {}) {
   if (UNSAFE_LICENSES.has(lic)) {
     reasons.push("UNVERIFIED_LICENSE");
   }
+  const externalUserHosted = provider.external_user_hosted_mcp === true;
   if (provider.bundle_into_mit === true && COPYLEFT_MIT_INCOMPATIBLE_BUNDLE.has(lic)) {
     reasons.push(`COPYLEFT_BUNDLE_INCOMPATIBLE_WITH_MIT:${lic}`);
+  }
+  if (provider.bundle_into_mit === true && externalUserHosted) {
+    reasons.push("EXTERNAL_USER_HOSTED_MCP_CANNOT_BUNDLE_INTO_MIT");
+  }
+  if (externalUserHosted && provider.endpoint && !LOCALHOST_ENDPOINT_RE.test(String(provider.endpoint))) {
+    reasons.push("EXTERNAL_USER_HOSTED_MCP_NON_LOCALHOST_ENDPOINT");
   }
   if (provider.security_scan_passed !== true) {
     reasons.push("SECURITY_STATIC_AND_SANDBOX_SCAN_REQUIRED");
@@ -43,11 +59,15 @@ export function evaluateProviderSupplyChain(provider = {}) {
     reasons.push("KNOWN_ANSWER_PARITY_REQUIRED");
   }
 
+  const eligible = reasons.length === 0;
   return {
     provider_id: provider.provider_id || null,
-    eligible_for_promotion: reasons.length === 0,
-    status: reasons.length === 0 ? "PROMOTED" : "QUARANTINED",
-    stage: reasons.length === 0 ? "PROMOTED" : "ISOLATED_SANDBOX",
+    eligible_for_promotion: eligible,
+    status: eligible ? (externalUserHosted ? "PROMOTED_EXTERNAL_USER_HOSTED" : "PROMOTED") : "QUARANTINED",
+    stage: eligible ? "PROMOTED" : "ISOLATED_SANDBOX",
+    deployment_mode: externalUserHosted ? "EXTERNAL_USER_HOSTED_MCP" : "BUNDLED_OR_ADAPTER",
+    external_user_hosted_mcp: externalUserHosted,
+    bundled_in_mit: provider.bundle_into_mit === true,
     auto_promote: false,
     reasons,
     stages_supported: PROMOTION_STAGES,

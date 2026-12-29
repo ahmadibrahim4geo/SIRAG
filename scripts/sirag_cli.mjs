@@ -2,7 +2,7 @@
 /**
  * SIRAG Unified Full-Parity CLI (`scripts/sirag_cli.mjs`).
  *
- * Exposes the exact same 44 local tools from `scripts/sirag_mcp.mjs` over the
+ * Exposes the exact same canonical local tools from `scripts/sirag_mcp.mjs` over the
  * command line so that SIRAG runs at 100% identical capability whether mounted
  * as a native MCP Plugin, a Global Skill, or a Project-Level Skill.
  */
@@ -205,7 +205,7 @@ export async function runCli(argv, { stdinText = "" } = {}) {
     return {
       ok: true,
       runtime_mode: "UNIFIED_CLI_PARITY",
-      parity_status: "FULL_44_TOOL_PARITY",
+      parity_status: `FULL_${MCP_TOOLS.length}_TOOL_PARITY`,
       sirag_home: SIRAG_HOME,
       workspace_root: workspace,
       tools_count: MCP_TOOLS.length,

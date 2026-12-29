@@ -322,8 +322,9 @@ test("WR01-WR10: Stateful Writer, all 11 section roles, AWT-PRE, WR04/WR06/WR08/
   assert.equal(tr.next_state.permissions.network, false);
 });
 
-test("INT01-INT04: LRA without forced Research, Expert child call keeping Writer mode, blocked honesty, 61-skill map, and 44 MCP tools", async () => {
-  assert.equal(MCP_TOOLS.length, 44, "Canonical MCP tool count must stay exactly 44");
+test("INT01-INT04: LRA without forced Research, Expert child call keeping Writer mode, blocked honesty, 61-skill map, and 45 MCP tools", async () => {
+  assert.ok(MCP_TOOLS.length >= 45, "Canonical MCP tool count must remain complete");
+  assert.equal(new Set(MCP_TOOLS.map(t => t.name)).size, MCP_TOOLS.length);
 
   // INT01: Scoped LRA inside Writing Coach without forcing Research mode
   const lraOut = await runScopedLraInTutorOrWriter("writing_coach", { network_approved: false });

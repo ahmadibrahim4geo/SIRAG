@@ -28,3 +28,15 @@ Use `spatialValidation` for supplied block overlap and `validationErrors` for he
 See [analysis extensions](../../docs/ANALYSIS_EXTENSIONS.md), [method index](../../docs/METHOD_INDEX.md), [scientific native](../../docs/SCIENTIFIC_NATIVE.md), [equations](../../docs/EQUATION_LIBRARY.md), and [provider adapters](../../docs/PROVIDER_ADAPTERS.md).
 
 For predictive/interpolation studies, use [spatial validation](../../docs/SPATIAL_VALIDATION.md); compare fixed-model blocked holdout metrics to a training-only baseline and record extrapolation limitations.
+
+## Mandatory 5-Axis Post-Run Spatial Validation & DC-xxx Linkage (P17.04)
+A geoprocessing tool exiting without runtime error is NOT scientific proof of a valid output. Run `sirag_geo_post_run_validate` (`evaluatePostRunSpatialValidation()` / `scripts/geospatial_post_run_validator.py`) across all 5 quantitative axes:
+1. `count_delta` (zero output, join fan-out explosion, unexpected growth/collapse)
+2. `extent_and_crs` (CRS drift, unit drift, disjoint/collapsed bounding box)
+3. `null_and_id_spikes` (NULL spike > 30% fail / > 10% warn, duplicate key growth)
+4. `geometry_sanity` (empty/invalid/self-intersecting geometries, sliver polygon ratio)
+5. `schema_and_domain_drift` (missing required fields, field type changes, lost coded domains)
+
+Link the result directly to `buildDataCitationCardAndRunReceipt()`:
+- Verdict `FAIL` strictly blocks `VERIFIED_REPRODUCIBLE_RUN` on the `DC-xxx` card.
+- Verdict `WARN` automatically appends all quantitative caveats to `limitations`.

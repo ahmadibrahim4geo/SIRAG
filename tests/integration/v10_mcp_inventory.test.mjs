@@ -24,6 +24,7 @@ const expected = [
   "sirag_geo_capabilities",
   "sirag_geo_execute",
   "sirag_geo_plan",
+  "sirag_geo_post_run_validate",
   "sirag_geolex_lookup",
   "sirag_lookup_knowledge",
   "sirag_multi_layer_review",

@@ -11,6 +11,7 @@ import path from "node:path";
 import readline from "node:readline";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { MCP_TOOLS } from "../scripts/sirag_mcp.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MCP_SCRIPT = path.join(ROOT, "scripts", "sirag_mcp.mjs");
@@ -118,8 +119,8 @@ test("AUD-10: parallel MCP sessions remain isolated, survive malformed input, bl
     const mapA = new Map(resA.messages.filter((m) => m.id !== undefined).map((m) => [m.id, m]));
     const mapB = new Map(resB.messages.filter((m) => m.id !== undefined).map((m) => [m.id, m]));
 
-    // 1. Server survived malformed JSON and listed all 44 tools
-    assert.equal(mapA.get(2)?.result?.tools?.length, 44);
+    // 1. Server survived malformed JSON and listed all canonical tools
+    assert.equal(mapA.get(2)?.result?.tools?.length, MCP_TOOLS.length);
 
     // 2. Parallel workspace isolation (A sees only secret_a, B sees only secret_b)
     const invA = JSON.parse(mapA.get(3).result.content[0].text);

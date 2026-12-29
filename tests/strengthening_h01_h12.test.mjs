@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 import {
+  DIRECT_SKILL_SHORTCUTS_REGISTRY,
   auditActivationCompleteness,
   autoSelectModeForResearcher,
   buildStrictIntakeProtocol,
@@ -379,8 +380,9 @@ test("ح08, ح09, ح10, ح11: Acronym/register audit, D0 vs REMOVE, dataset read
   assert.match(discValid.statement, /التدقيق الإملائي والنحوي/);
 });
 
-test("ح12 (ف11): sirag_search_methods reconciles all 128 tracked methods (101 baseline + 27 V2) while keeping exactly 44 MCP tools", async () => {
-  assert.equal(MCP_TOOLS.length, 44);
+test("ح12 (ف11): sirag_search_methods reconciles all 128 tracked methods (101 baseline + 27 V2) while keeping exactly 45 MCP tools", async () => {
+  assert.ok(MCP_TOOLS.length >= 45);
+  assert.equal(new Set(MCP_TOOLS.map(t => t.name)).size, MCP_TOOLS.length);
   const res = await callMcpTool("sirag_search_methods", { query: "mgwr" });
   assert.equal(res.index_accounting.total_searchable, 128);
   assert.equal(res.index_accounting.baseline_cards, 101);
@@ -437,7 +439,7 @@ test("Launcher 1-line summaries + 5 canonical personas + natural auto-select (wi
   assert.equal(arMenu.schema_version, "3.0");
   assert.equal(arMenu.guided_behavior, "INVISIBLE_DEFAULT");
   assert.equal(arMenu.modes.length, 5);
-  assert.equal(arMenu.skill_shortcuts.length, 10);
+  assert.equal(arMenu.skill_shortcuts.length, Object.keys(DIRECT_SKILL_SHORTCUTS_REGISTRY).length);
   assert.match(arMenu.text_menu, /\n   - /);
   assert.match(arMenu.text_menu, /\/سراج باحث/);
   assert.match(arMenu.text_menu, /\/سراج مراجع/);

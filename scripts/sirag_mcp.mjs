@@ -14,6 +14,7 @@ import { ACADEMIC_GENRES, auditSourceReport, auditAcademicText, detectRhetoricAn
 import { queryAcademicAndGeoKnowledge } from "../core/knowledge-router/lookup.mjs";
 import { extractTaskContract } from "../core/role-router/router.mjs";
 import {
+  UNIFIED_GEO_DATA_WORKBENCH,
   auditActivationCompleteness,
   auditReviewerChecklistCompleteness,
   autoSelectModeForResearcher,
@@ -21,6 +22,7 @@ import {
   compileActivationLedger,
   renderModeLauncher,
   renderSkillMenu,
+  resolveUnifiedGeoDataWorkbench,
 } from "../core/role-router/skill-control-plane.mjs";
 import {
   buildWriterSectionCard,
@@ -62,8 +64,8 @@ import { addSupervisionRound, auditRevisionBeforeAuthorLetter, decomposeReviewer
 import { fetchCrossref } from "./crossref.mjs";
 import { searchMethods } from "./method_index.mjs";
 import { safeEquation } from "./equations.mjs";
-import { discoverCapabilities, authorizeGeoExecution, negotiateMcpTasksCapability } from "../core/geospatial/broker.mjs";
-import { validateGeospatialRegistry } from "../core/geospatial/registry.mjs";
+import { negotiateMcpTasksCapability } from "../core/geospatial/broker.mjs";
+import { handleGeoMcpTool } from "./mcp/geo_handlers.mjs";
 import {
   startSession,
   setAcademicProduct,
@@ -641,7 +643,7 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        action: { type: "string", enum: ["start", "summary", "mode_launcher", "skill_menu", "reviewer_wizard", "reviewer_checklist_audit", "create_blueprint", "revise_blueprint", "approve_blueprint", "handoff_to_research", "draft_methodology", "audit_activation", "awt_pre_draft", "awt_review", "awt_verify_edit", "tutor_start", "tutor_step", "tutor_resume", "writer_section_card", "writer_session_start", "writer_session_step", "writer_session_resume", "writer_review_paragraph", "writer_decision", "writer_expert_critique", "scoped_lra_lookup", "probe_capability", "transition_mode", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "record_issue", "decision", "approved_edits"] },
+        action: { type: "string", enum: ["start", "summary", "mode_launcher", "skill_menu", "geo_data_workbench", "reviewer_wizard", "reviewer_checklist_audit", "create_blueprint", "revise_blueprint", "approve_blueprint", "handoff_to_research", "draft_methodology", "audit_activation", "awt_pre_draft", "awt_review", "awt_verify_edit", "tutor_start", "tutor_step", "tutor_resume", "writer_section_card", "writer_session_start", "writer_session_step", "writer_session_resume", "writer_review_paragraph", "writer_decision", "writer_expert_critique", "scoped_lra_lookup", "probe_capability", "transition_mode", "academic_product", "propose_outline", "decide_outline", "record_role", "scope", "attach_document", "mark_intake_asked", "dialogue_mode", "goal_card", "answer", "delegate", "propose_question", "mark_asked", "answer_dialogue", "font_profile", "user_turn", "viewpoint", "record_issue", "decision", "approved_edits"] },
         session_state: { type: "object" },
         session_dir: { type: "string", description: "Optional authorized private session dir outside Git (requires consent=true)." },
         revision: { type: "integer", minimum: 0 },
@@ -996,6 +998,22 @@ export const MCP_TOOLS = [
       },
       required: ["action"]
     }
+  },
+  {
+    name: "sirag_geo_post_run_validate",
+    description: "Run P17.04 pre-run spatial data smells audit (dry-run preflight receipt) and/or 5-axis quantitative post-run spatial validation (count_delta, extent_and_crs, null_and_id_spikes, geometry_sanity, schema_and_domain_drift) with optional DC-xxx citation card linkage.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        mode: { type: "string", enum: ["post_run", "data_smells", "preflight", "full"] },
+        engine: { type: "string", enum: ["node", "python"] },
+        layer_summary: { type: "object" },
+        before_summary: { type: "object" },
+        after_summary: { type: "object" },
+        operation_spec: { type: "object" },
+        citation_card_spec: { type: "object" }
+      }
+    }
   }
 ];
 
@@ -1017,6 +1035,16 @@ function handleAdvisorySession(args) {
   }
   if (action === "skill_menu") {
     return renderSkillMenu(payload || {});
+  }
+  if (action === "geo_data_workbench") {
+    if (payload?.describe === true) return UNIFIED_GEO_DATA_WORKBENCH;
+    return resolveUnifiedGeoDataWorkbench(payload?.prompt || "", {
+      persona: payload?.persona || "skill",
+      locale: payload?.locale || "ar",
+      files: payload?.files || [],
+      requested_engine: payload?.requested_engine || null,
+      focus_hint: payload?.focus_hint || null,
+    });
   }
   if (action === "reviewer_wizard") {
     return buildReviewerQuestionWizard(payload || {});
@@ -1971,105 +1999,11 @@ export async function callMcpTool(name, args = {}) {
       if (typeof args.quote_cap === "number") cliArgs.push("--quote-cap", String(args.quote_cap));
       return runPythonScript("similarity_engine.py", cliArgs);
     }
-    case "sirag_geo_capabilities": {
-      if (args.validate_registry === true) {
-        return validateGeospatialRegistry();
-      }
-      if (typeof args.query !== "string" || !args.query.trim()) {
-        throw Error("query string or validate_registry=true required");
-      }
-      return discoverCapabilities(args.query, {
-        limit: args.limit ?? 5,
-        domain: args.domain ?? null,
-        offline_only: args.offline_only === true,
-        allow_network: args.allow_network === true,
-      });
-    }
-    case "sirag_geo_plan": {
-      if (!args.plan || typeof args.plan !== "object" || Array.isArray(args.plan)) {
-        throw Error("Explicit GeoResearchPlan object required");
-      }
-      return runPythonScript("geo_research_plan.py", [], JSON.stringify({ ...args.plan, _compiler_mode: "compile" }));
-    }
-    case "sirag_geo_execute": {
-      const act = args.action;
-      if (act === "authorize") {
-        return authorizeGeoExecution(args.request ?? {}, {
-          contract: args.contract ?? null,
-          scope_v10: args.scope_v10 ?? null,
-          delegation: args.delegation ?? null,
-        });
-      }
-      if (act === "execute_probe") {
-        return runPythonScript("geospatial_capabilities.py", []);
-      }
-      if (act === "validate_crs") {
-        const req = args.request ?? {};
-        const auth = authorizeGeoExecution({ ...req, required_capability_id: "geo.crs.reproject" }, {
-          contract: args.contract ?? null,
-          scope_v10: args.scope_v10 ?? null,
-        });
-        if (!auth.authorized) return auth;
-        const payload = JSON.stringify({
-          source_crs: req.source_crs,
-          target_crs: req.target_crs,
-          required_accuracy_m: req.required_accuracy_m ?? null,
-          allow_ballpark: req.allow_ballpark === true,
-        });
-        return runPythonScript("geodesy_precision.py", ["--inspect-stdin"], payload);
-      }
-      if (act === "run_status") {
-        if (!args.workspace_root || !args.run_id) throw Error("workspace_root and run_id required");
-        const ws = resolveContainedPath(args.workspace_root, { mustExist: true, directory: true, allowTemp: args.allow_temp === true });
-        return runPythonScript("geospatial_run_store.py", ["--workspace", ws, "--run-id", String(args.run_id)]);
-      }
-      if (act === "execute_recipe") {
-        if (!args.recipe_id || !args.workspace_root) throw Error("recipe_id and workspace_root required");
-        const ws = resolveContainedPath(args.workspace_root, { mustExist: true, directory: true, allowTemp: args.allow_temp === true });
-        const req = args.request ?? {};
-        const auth = authorizeGeoExecution({ ...req, required_capability_id: req.required_capability_id || "geo.hydrology.watershed" }, {
-          contract: args.contract ?? null,
-          scope_v10: args.scope_v10 ?? null,
-          delegation: args.delegation ?? null,
-        });
-        if (!auth.authorized) return auth;
-        return runPythonScript("geo_recipes.py", ["--execute-stdin"], JSON.stringify({
-          recipe_id: String(args.recipe_id),
-          workspace_root: ws,
-          aoi_name: req.aoi_name || "AOI",
-          crs: req.crs || "EPSG:32636",
-          vertical_datum: req.vertical_datum || "EGM2008",
-          parameters: req.parameters || {},
-          run_id: args.run_id || null,
-        }));
-      }
-      if (act === "execute_plan") {
-        if (!args.plan || typeof args.plan !== "object" || Array.isArray(args.plan)) {
-          throw Error("Explicit GeoResearchPlan object required");
-        }
-        const compiled = runPythonScript("geo_research_plan.py", [], JSON.stringify({ ...args.plan, _compiler_mode: "compile" }));
-        if (!compiled.execution_allowed) {
-          return { status: compiled.status || "BLOCKED", execution_allowed: false, compiled };
-        }
-        const auth = authorizeGeoExecution({ ...(args.request ?? {}), required_capability_id: compiled.compiled_steps?.[0]?.capability_id || "geo.basic_operations.buffer" }, {
-          contract: args.contract ?? null,
-          scope_v10: args.scope_v10 ?? null,
-          delegation: args.delegation ?? null,
-        });
-        if (!auth.authorized) return auth;
-        return { status: "PLAN_AUTHORIZED_FOR_EXECUTION", execution_allowed: true, compiled, authorization: auth };
-      }
-      if (act === "crs_measurement_guard") {
-        return runPythonScript("crs_measurement_guard.py", ["--stdin-json"], JSON.stringify(args.request ?? {}));
-      }
-      if (act === "eo_calibration_detection") {
-        return runPythonScript("eo_calibration_and_detection.py", ["--stdin-json"], JSON.stringify(args.request ?? {}));
-      }
-      if (act === "ecmwf_climate") {
-        return runPythonScript("ecmwf_climate_adapter.py", ["--stdin-json"], JSON.stringify(args.request ?? {}));
-      }
-      throw Error(`Unsupported sirag_geo_execute action: ${act}`);
-    }
+    case "sirag_geo_capabilities":
+    case "sirag_geo_plan":
+    case "sirag_geo_execute":
+    case "sirag_geo_post_run_validate":
+      return handleGeoMcpTool(name, args, { runPythonScript, resolveContainedPath });
     default:
       throw Object.assign(new Error(`Unknown tool: ${name}`), { code: -32601 });
   }

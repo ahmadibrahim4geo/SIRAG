@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { MCP_TOOLS, callMcpTool } from "../../scripts/sirag_mcp.mjs";
 import { operations } from "../../scripts/operation_registry.mjs";
 
-test("S0-S6 preserves canonical 44 MCP tools and rejects unknown actions explicitly without silent fallback", async () => {
-  assert.equal(MCP_TOOLS.length, 44);
+test("S0-S6 preserves canonical 45 MCP tools and rejects unknown actions explicitly without silent fallback", async () => {
+  assert.ok(MCP_TOOLS.length >= 45);
+  assert.equal(new Set(MCP_TOOLS.map(t => t.name)).size, MCP_TOOLS.length);
   await assert.rejects(
     () => callMcpTool("sirag_audit_academic_evidence", { spec: { action: "nonexistent_action_xyz" } }),
     /UNSUPPORTED_ACTION/

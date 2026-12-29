@@ -17,7 +17,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f766e.svg" alt="MIT License"></a>
   <a href="https://github.com/ahmadibrahim4geo/SIRAG/releases/tag/v4.8.0"><img src="https://img.shields.io/badge/Release-v4.8.0-1e3a5f.svg" alt="Release v4.8.0"></a>
   <img src="https://img.shields.io/badge/Skills-61%20Specialists-2b6cb0.svg" alt="61 Skills">
-  <img src="https://img.shields.io/badge/MCP%20Tools-44%20Local%20Stdio-0d9488.svg" alt="44 MCP Tools">
+  <img src="https://img.shields.io/badge/MCP%20Tools-45%20Local%20Stdio-0d9488.svg" alt="45 MCP Tools">
   <img src="https://img.shields.io/badge/Methods-128%20Tracked-b45309.svg" alt="128 Methods">
   <img src="https://img.shields.io/badge/Platforms-10%20Agent%20Hosts-4338ca.svg" alt="10 Platforms">
 </p>
@@ -39,10 +39,10 @@
 > **ابدأ من هنا — 5 أوضاع واضحة، مسار الملفات الثلاثة للمراجِع، اختصارات الاستدعاء (`/سراج` / `/SIRAG`)، وكفاءة 100% موحّدة (`v4.8.0`):**
 > - **سِراج المراجِع** يغطي **10 بنود مراجعة إلزامية** ويطرح سؤالًا واحدًا عند الحاجة. في النسخة التطويرية، يبدأ **الملف الأول** (`red-comments`) بصفحة مستقلة فيها جدول ثابت لدلالات الألوان وأمثلة متوازية بالعربية والإنجليزية، مع حفظ نص البحث وتنسيقه. يتلوّن موضع الخطأ نفسه ويطابق لون عنوان التعليق الذي يوضح المقترح والسبب. التوثيق والمراجع بالبرتقالي المحروق (`#A84300`)، والمنهجية والتحوّط بالرمادي الأردوازي (`#334155`). ينفّذ **الملف الثاني** (`applied-formatted-comments`) التعديلات المعتمدة، وينسّق كل فقرة باتجاه لغتها، ويسجّل تعليقات «قبل وبعد». اختر `track-and-comments` للقبول والرفض داخل Word. ينتج **الملف الثالث** (`clean-revised-copy` مع `finalize_applied: true`) نسخة تقديم نظيفة من الملف الثاني المعتمد وبصمة SHA-256 الخاصة به بعد حسم التغييرات المتعقّبة. [مسار المراجعة والتحقق](docs/RESEARCH_PRODUCTION_ROUTES.md)
 > - **5 شخصيات واضحة + 10 اختصارات مهارات مباشرة + هيئة بحثية شاملة (مع إخفاء `Guided` كسلوك تلقائي):** عند كتابة `/سراج` أو `/SIRAG`، يفحص سِراج ملفاتك وطبقات GIS أولًا (سلوك موجَّه تلقائي لا يظهر كوضع في القائمة)، ويؤكد فهمه وما يمكنه تنفيذه فعليًا، ثم يعرض لك **الأوضاع الخمسة** (`/سراج باحث`، `/سراج مراجع`، `/سراج محكم` قراءة فقط، `/سراج معلم` و`/سراج كاتب`، `/سراج مهارة`) بالإضافة إلى **10 اختصارات مهارات مباشرة** بالعربي والإنجليزي (`ترجمة`، `تشكيل`، `تدقيق`، `حشو`، `أدبيات / LRA` بمساره ذي الخطوات الثماني، `توثيق` تمييزًا له عن `/سراج مراجع`، `بيانات`، `خرائط`، `إحصاء`، `تنسيق`) — كل وضع وكل مهارة تُفعّل هيئة بحثية داخلية منفصلة الأدوار (منفّذ + مراجع مستقل + ضبط جودة) مع حفظ التوافق التام مع الأوامر القديمة.
-> - **البحث العميق وتقوية النزاهة العلمية (`v4.8.0` + منظومة البحث العميق وإدارة الأدلة):** تخطيط بحث عميق ثنائي اللغة يبدأ بالـ **Corpus المحلي وذاكرة الأدلة المعزولة بالمشروع (`SQLite FTS5 v3` + `V10-R14`)** أولًا، مع **4 درجات عمق (`Focused / Comparative / Deep / Extended` مع منع الإيقاف المبكر بالإشباع في المراجعات المنهجية PRISMA)**، واكتشاف متعدد المزوّدين في LRA (`Crossref`, `Europe PMC`, `OpenAlex`, `DOAJ`, `arXiv`, `HAL`, `Zenodo`, `ERIC`) وحلقة الوصول المفتوح المشروعة (`OpenAIRE`, `Europe PMC`, `Unpaywall`, `CORE`)، و**تجميع الاستقلالية المصدرية** (منع تضخيم التقارير المشتقة)، و**مسار البحث المضاد المقصود ومصفوفة التناقضات وعدم القابلية للمقارنة**، و**المسح المقارن ثلاثي الأبعاد (`WHY / HOW / WHAT` مع المكان والمقياس وCRS)**، وحماية ضد حقن التعليمات وSSRF، ونقاط استئناف مرتبطة ببصمة النطاق، وربط LRA بمنظومة OCR الهجينة ثلاثية الطبقات، وبحث موحّد في جميع **المنهجيات الـ 128 (`101` أساسية + `27` v2)** عبر الـ **44** أداة.
+> - **البحث العميق وتقوية النزاهة العلمية (`v4.8.0` + منظومة البحث العميق وإدارة الأدلة):** تخطيط بحث عميق ثنائي اللغة يبدأ بالـ **Corpus المحلي وذاكرة الأدلة المعزولة بالمشروع (`SQLite FTS5 v3` + `V10-R14`)** أولًا، مع **4 درجات عمق (`Focused / Comparative / Deep / Extended` مع منع الإيقاف المبكر بالإشباع في المراجعات المنهجية PRISMA)**، واكتشاف متعدد المزوّدين في LRA (`Crossref`, `Europe PMC`, `OpenAlex`, `DOAJ`, `arXiv`, `HAL`, `Zenodo`, `ERIC`) وحلقة الوصول المفتوح المشروعة (`OpenAIRE`, `Europe PMC`, `Unpaywall`, `CORE`)، و**تجميع الاستقلالية المصدرية** (منع تضخيم التقارير المشتقة)، و**مسار البحث المضاد المقصود ومصفوفة التناقضات وعدم القابلية للمقارنة**، و**المسح المقارن ثلاثي الأبعاد (`WHY / HOW / WHAT` مع المكان والمقياس وCRS)**، وحماية ضد حقن التعليمات وSSRF، ونقاط استئناف مرتبطة ببصمة النطاق، وربط LRA بمنظومة OCR الهجينة ثلاثية الطبقات، وبحث موحّد في جميع **المنهجيات الـ 128 (`101` أساسية + `27` v2)** عبر الـ **45** أداة.
 > - **الحفاظ على روح الباحث والأسلوب الأكاديمي البشري الطبيعي (`AWT v2.0 / H01–H08`):** تفريق صريح وملزم بين حالتين: عند **تعديل بحث قائم للباحث** يحافظ سِراج على روح الباحث وطريقته وشخصيته في الكتابة ويحسّن الصياغة موضعيًا نحو أقرب أسلوب علمي رصين دون تحويل النص إلى كتابة ذكاء اصطناعي نمطية؛ وعند **إنشاء بحث جديد أو أقسام جديدة** يلتزم بالأسلوب الأكاديمي البشري الطبيعي المتنوّع والمسند بالدليل بلا قوالب آلية (`ai_probability: null`, `evasion_supported: false`)، مع **طبقة اللغة النظيفة للباحث**.
-> - **الإضافة الأصلية مع MCP (`sirag-*-plugin-v4.8.0.zip` أو `--target antigravity-plugin`):** تضم الـ `44` أداة MCP (`scripts/sirag_mcp.mjs`) + الـ `61` مهارة + `scripts/sirag_cli.mjs` + **Skill Control Plane**، **الأوضاع الخمسة الواضحة + 10 اختصارات مهارات مباشرة بالعربي والإنجليزي** (مع حفظ التوافق الكامل للأوامر القديمة)، **أصالة الكتابة الأكاديمية (`AWT v2.0 / H01–H08` بـ 30 قاعدة، `ai_probability: null`) وطبقة اللغة النظيفة للباحث** (إبقاء الأكواد الهندسية في سجلات التدقيق ومخاطبة الباحث بلغة أكاديمية طبيعية)، **طبقة OCR المحلية الهجينة (`Waraqa` + `PaddleOCR-VL-1.8` + `Tesseract`)**، إطار الخرائط المحجوز للباحث في DOCX، ومُنهي التسليم `v2`.
-> - **التثبيت كـ Skill عام على الجهاز أو داخل أي مشروع بحثي (`install_local_skill.py` + `scripts/sirag_cli.mjs`):** يعمل بـ **نفس الكفاءة 100% وبنفس الـ 44 أداة كاملة بدون أي نقص**! يثبّت `SKILL.md` + المراجع الـ `7` + `sirag_runtime.json` (`LINKED_ENGINE` أو `--self-contained` مكتفيًا ذاتيًا) ليُشغّل الوكيل نفس الـ `44` أداة عبر `scripts/sirag_cli.mjs` (مع خيار `--register-mcp`).
+> - **الإضافة الأصلية مع MCP (`sirag-*-plugin-v4.8.0.zip` أو `--target antigravity-plugin`):** تضم الـ `45` أداة MCP (`scripts/sirag_mcp.mjs`) + الـ `61` مهارة + `scripts/sirag_cli.mjs` + **Skill Control Plane**، **الأوضاع الخمسة الواضحة + 8 اختصارات مهارات مباشرة بالعربي والإنجليزي (مع البوابة الموحّدة للبيانات الجغرافية والإحصاء وGeoAI والخرائط `/سراج بيانات` وحفظ التوافق الكامل للأوامر القديمة `/سراج خرائط` و`/سراج إحصاء` و`/سراج جيو`)**، **أصالة الكتابة الأكاديمية (`AWT v2.0 / H01–H08` بـ 30 قاعدة، `ai_probability: null`) وطبقة اللغة النظيفة للباحث** (إبقاء الأكواد الهندسية في سجلات التدقيق ومخاطبة الباحث بلغة أكاديمية طبيعية)، **طبقة OCR المحلية الهجينة (`Waraqa` + `PaddleOCR-VL-1.8` + `Tesseract`)**، إطار الخرائط المحجوز للباحث في DOCX، ومُنهي التسليم `v2`.
+> - **التثبيت كـ Skill عام على الجهاز أو داخل أي مشروع بحثي (`install_local_skill.py` + `scripts/sirag_cli.mjs`):** يعمل بـ **نفس الكفاءة 100% وبنفس الـ 45 أداة كاملة بدون أي نقص**! يثبّت `SKILL.md` + المراجع الـ `7` + `sirag_runtime.json` (`LINKED_ENGINE` أو `--self-contained` مكتفيًا ذاتيًا) ليُشغّل الوكيل نفس الـ `45` أداة عبر `scripts/sirag_cli.mjs` (مع خيار `--register-mcp`).
 > - **منصات الويب المغلقة بدون طرفية (`sirag-claude-ai-v4.8.0.zip`، `sirag-chatgpt-v4.8.0.zip`، `plugins/packages/*-dev.zip`):** حزمة مستقلة مكتفية بذاتها (`SKILL.md` + `7` مراجع) وتُفصح بصدق (`NOT_RUN`) عن الأدوات المحلية.
 > - **سجلات التطوير والتدقيق (`execution/` و`reports/`):** إيصالات المراحل وتقارير حوكمة CI — ليست مطلوبة لاستخدام المهارة.
 
@@ -69,7 +69,7 @@
 | **المهارات التخصصية** | **61** | [`skills/`](skills/) · [`SKILL.md`](SKILL.md) · [`standalone/SKILL.md`](standalone/SKILL.md) |
 | **أدوار الهيئة البحثية** | **16** | [`core/role-router/academic-product.mjs`](core/role-router/academic-product.mjs) · [`role-capabilities.json`](core/role-router/role-capabilities.json) |
 | **المناهج العلمية المفهرسة** | **128** (`101` أساسية + `27` v2.0) | [`reports/METHOD_ACCEPTANCE_MATRIX.json`](reports/METHOD_ACCEPTANCE_MATRIX.json) · [`V2_METHOD_ACCEPTANCE_MATRIX.json`](reports/V2_METHOD_ACCEPTANCE_MATRIX.json) |
-| **أدوات MCP المحلية (`stdio`)** | **44** (`41` سابقة + `sirag_geo_capabilities`, `sirag_geo_plan`, `sirag_geo_execute`) | [`scripts/sirag_mcp.mjs`](scripts/sirag_mcp.mjs) (`JSON-RPC 2.0`) |
+| **أدوات MCP المحلية (`stdio`)** | **45** (`44` سابقة + `sirag_geo_post_run_validate`) | [`scripts/sirag_mcp.mjs`](scripts/sirag_mcp.mjs) (`JSON-RPC 2.0`) |
 | **المجالات والفروع الجغرافية** | **7** مجالات · **30** فرعًا | [`knowledge/branches/`](knowledge/branches/) · [`knowledge/groundwater/`](knowledge/groundwater/) |
 | **قاموس سراج الجغرافي (SGD)** | **23,261** مفهومًا (**23,261** بمقابل عربي: `6,227` مستورد من مرجع · `17,034` مقترح · **0** غير محلول · `30` ملتبس `draft` · `1,093` فرنسي · `review: pending`) · **134** اختصارًا | [`knowledge/geolex/`](knowledge/geolex/) (`SQLite FTS5`) |
 | **الكيانات الجغرافية والجيولوجية** | **15,873** موضعًا · **4,741** وحدة جيولوجية | [`knowledge/arabic/diacritization/geographical_names/`](knowledge/arabic/diacritization/geographical_names/) · [`knowledge/geoscience/`](knowledge/geoscience/) |
@@ -90,7 +90,7 @@ flowchart TB
     U["طلب الباحث (عربي / إنجليزي / متعدد اللغات)"] --> TC["عقد المهمة وقفل النطاق (TaskContract)<br/>core/role-router/router.mjs"]
     TC --> RB["الهيئة البحثية المتكاملة (16 دورًا)<br/>المدير · المدقق المصدري · محلل GIS · الكارتوغرافي · المحرر · Role R مقابل Role E · الجودة"]
     RB --> SK["61 مهارة تخصصية عبر 12 وظيفة معمارية<br/>PLAN · LITERATURE · EVIDENCE · DATA · ANALYSIS · LANGUAGE<br/>WRITING · REVIEW · INTEGRITY · VISUAL · DELIVERY · REPRO"]
-    SK --> MCP["44 أداة MCP محلية (stdio JSON-RPC 2.0)<br/>scripts/sirag_mcp.mjs"]
+    SK --> MCP["45 أداة MCP محلية (stdio JSON-RPC 2.0)<br/>scripts/sirag_mcp.mjs"]
     MCP --> KB["طبقة بنوك المعرفة والمعاجم المحلية<br/>قاموس سراج الجغرافي SGD (23,261) · Gazetteer (15,873) · Geoscience (4,741)<br/>ACR 12 بنكًا (600) · Holdout عربي (300) · المسرد المشترك (2,296)"]
     MCP --> ENG["محركات الحوسبة المكانية والمستندات الموثّقة<br/>Python Geo · MODFLOW 6 · PHREEQC · SWMM · الاستشعار المحلي<br/>QGIS 4.2.3 · ArcMap 10.9.1 · ArcGIS Pro 3.6 · Word 16 COM · Tesseract 5.4"]
     KB --> QA["بوابات الحوكمة وبصمات SHA-256 وW3C PROV / RO-Crate<br/>نسخ عند الكتابة · منع التهويل · عزل Holdout · مخرجات اقتراحية تحت قرار الباحث"]
@@ -148,7 +148,7 @@ flowchart TB
 </details>
 
 <details>
-<summary><strong>استعراض أدوات MCP المحلية الـ44 (<code>scripts/sirag_mcp.mjs</code>)</strong></summary>
+<summary><strong>استعراض أدوات MCP المحلية الـ45 (<code>scripts/sirag_mcp.mjs</code>)</strong></summary>
 
 - **اكتشاف المصادر والبيانات (7):** `sirag_discover_geodata`, `sirag_discover_literature`, `sirag_discover_data_sources`, `sirag_data_source_product`, `sirag_audit_source_report`, `sirag_read_source_folder`, `sirag_source_learning_plan`
 - **الأدلة والتحكيم والإشراف (10):** `sirag_audit_academic_evidence`, `sirag_review_flow`, `sirag_export_references`, `sirag_verify_reference`, `sirag_verify_claim_support`, `sirag_review_reporting`, `sirag_multi_layer_review`, `sirag_examiner_review`, `sirag_supervision`, `sirag_numeric_consistency`
@@ -156,7 +156,9 @@ flowchart TB
 - **اللغة العربية والترجمة (4):** `sirag_diacritize_arabic`, `sirag_translate_audit`, `sirag_translation_memory`, `sirag_term_consistency`
 - **قاموس سراج الجغرافي (SGD) والمعادلات والمناهج والمنشأ (9):** `sirag_geolex_lookup`, `sirag_resolve_entity`, `sirag_compute_equation`, `sirag_domain_qa`, `sirag_search_methods`, `sirag_lookup_knowledge`, `sirag_benchmark_status`, `sirag_extract_task_contract`, `sirag_export_provenance`
 - **ترشيد المحتوى الأكاديمي (2):** `sirag_reduce_content`, `sirag_similarity_audit`
-- **البيئة المكانية MCP (3):** `sirag_geo_capabilities`, `sirag_geo_plan`, `sirag_geo_execute`
+- **البيئة المكانية MCP وبوابة التحقق بعد التشغيل (4):** `sirag_geo_capabilities`, `sirag_geo_plan`, `sirag_geo_execute`, `sirag_geo_post_run_validate`
+
+> **المرحلة P17 (ArcGIS Pro MCP + PyGeoFetch + التحقق بعد التشغيل):** يدعم سِراج جلب وبث البيانات الفضائية الموحّد عبر [`adapters/geospatial/pygeofetch_adapter.py`](adapters/geospatial/pygeofetch_adapter.py) (اختياري MIT)، والاتصال الحي بـ **ArcGIS Pro 3.7+** عبر خادم محلي خارجي (`http://127.0.0.1:6520/mcp` غير مدمج مع حظر `execute_arcpy_code` افتراضيًا) أو **ArcGIS Pro 3.0–3.8** عبر الجسر الأصيل [`adapters/geospatial/sirag_pro_mcp_bridge.pyt`](adapters/geospatial/sirag_pro_mcp_bridge.pyt) (`http://127.0.0.1:8765/mcp` ببوابة أمان مزدوجة)، وخوادم **Esri Official MCP** الاختيارية، مع بوابة التحقق الكمي بعد التشغيل المرتبطة إلزاميًا ببطاقة `DC-xxx`. راجع [دليل المرحلة P17](docs/P17_ARCGIS_MCP_PYGEOFETCH_AND_POST_RUN_VALIDATION_AR.md).
 
 للتفاصيل والمعاملات: [`plugins/INSTALL_AR.md`](plugins/INSTALL_AR.md)
 
@@ -193,7 +195,7 @@ flowchart TB
 > **إفصاح حدود التحقق (P13 §9):** نجاح اختبارات GitHub Actions يثبت سلامة البرمجيات والحزم والمقاييس المرجعية الحتمية فقط، ولا يُعد بديلًا عن التحكيم العلمي البشري.
 > - **التحكيم البشري المتخصص (`HUMAN_GOLD` / `EXPERT_REVIEWED` / `INDEPENDENT_ACCEPTED`):** مؤجَّل صراحةً كـ `DEFERRED_ROADMAP` (`0` سجلات ذهب بشري مُدَّعاة) إلى مرحلة تقييم الباحثين والخبراء بعد الإتاحة ([نموذج ملاحظات الباحثين](.github/ISSUE_TEMPLATE/researcher-feedback.yml)).
 > - **التكاملات السحابية/المقيَّدة الاختيارية:** `Google Earth Engine` و`FLORES+` (`HTTP 401`، مع اعتماد `FLORES-200` المفتوح أساسيًا) تبقى اختيارية وغير حاجبة.
-> - **واجهات المضيفات السحابية أو غير المثبَّتة محليًا:** الرفع التفاعلي داخل واجهات المضيفات الخارجية غير المثبَّتة على الجهاز (`Claude.ai`, `ChatGPT`, `Claude Code`, `Codex`, `Cursor`, `Gemini CLI`, `GitHub Copilot` UI) يبقى صراحةً `NOT_RUN` مع التحقق الكامل من حزمها وخادم MCP المحلي الـ`44` أداة.
+> - **واجهات المضيفات السحابية أو غير المثبَّتة محليًا:** الرفع التفاعلي داخل واجهات المضيفات الخارجية غير المثبَّتة على الجهاز (`Claude.ai`, `ChatGPT`, `Claude Code`, `Codex`, `Cursor`, `Gemini CLI`, `GitHub Copilot` UI) يبقى صراحةً `NOT_RUN` مع التحقق الكامل من حزمها وخادم MCP المحلي الـ`45` أداة.
 
 ---
 
@@ -203,14 +205,14 @@ flowchart TB
 
 | المنصة | ملف الإصدار `v4.8.0` المنفصل | الحزمة المحمولة المتعقّبة | حالة التحقق المحلي | الاستدعاء |
 | --- | --- | --- | --- | --- |
-| **تثبيت عام / أي بيئة (كامل)** | `sirag-framework-v4.8.0.zip` · `sirag-portable-v4.8.0.zip` | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` + stdio MCP وCLI (`44` أداة) | `@sirag/SKILL.md` |
-| **Antigravity** | `sirag-antigravity-plugin-v4.8.0.zip` | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | **`HOST_VERIFIED`** (مضيف Windows النشط + `.agents/skills/sirag` `IN_SYNC` + 44 أداة MCP/CLI) | `/sirag` أو `سراج` |
+| **تثبيت عام / أي بيئة (كامل)** | `sirag-framework-v4.8.0.zip` · `sirag-portable-v4.8.0.zip` | [`sirag-portable-dev.zip`](plugins/packages/sirag-portable-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` + stdio MCP وCLI (`45` أداة) | `@sirag/SKILL.md` |
+| **Antigravity** | `sirag-antigravity-plugin-v4.8.0.zip` | [`sirag-antigravity-dev.zip`](plugins/packages/sirag-antigravity-dev.zip) | **`HOST_VERIFIED`** (مضيف Windows النشط + `.agents/skills/sirag` `IN_SYNC` + 45 أداة MCP/CLI) | `/sirag` أو `سراج` |
 | **OpenCode v2** | `sirag-opencode-v4.8.0.zip` | [`sirag-opencode-dev.zip`](plugins/packages/sirag-opencode-dev.zip) | **`CLI_LIVE_MCP_CONNECTED`** (اتصال حي عبر `opencode v2.4.5` -> `✓ sirag connected`؛ جلسة LLM `NOT_RUN`) | `@sirag` |
-| **Claude Code** | `sirag-claude-code-plugin-v4.8.0.zip` | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
-| **OpenAI Codex** | `sirag-codex-plugin-v4.8.0.zip` | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `$sirag` |
-| **Cursor** | `sirag-cursor-plugin-v4.8.0.zip` | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
-| **Gemini CLI** | `sirag-gemini-cli-plugin-v4.8.0.zip` | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `@sirag` |
-| **GitHub Copilot** | `sirag-github-copilot-plugin-v4.8.0.zip` | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `PASS_ISOLATED_STDIO` (44 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
+| **Claude Code** | `sirag-claude-code-plugin-v4.8.0.zip` | [`sirag-claude-code-dev.zip`](plugins/packages/sirag-claude-code-dev.zip) | `PASS_ISOLATED_STDIO` (45 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag`, `/sirag:sirag-review` |
+| **OpenAI Codex** | `sirag-codex-plugin-v4.8.0.zip` | [`sirag-codex-dev.zip`](plugins/packages/sirag-codex-dev.zip) | `PASS_ISOLATED_STDIO` (45 أداة؛ واجهة المضيف `NOT_RUN`) | `$sirag` |
+| **Cursor** | `sirag-cursor-plugin-v4.8.0.zip` | [`sirag-cursor-dev.zip`](plugins/packages/sirag-cursor-dev.zip) | `PASS_ISOLATED_STDIO` (45 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
+| **Gemini CLI** | `sirag-gemini-cli-plugin-v4.8.0.zip` | [`sirag-gemini-cli-dev.zip`](plugins/packages/sirag-gemini-cli-dev.zip) | `PASS_ISOLATED_STDIO` (45 أداة؛ واجهة المضيف `NOT_RUN`) | `@sirag` |
+| **GitHub Copilot** | `sirag-github-copilot-plugin-v4.8.0.zip` | [`sirag-github-copilot-dev.zip`](plugins/packages/sirag-github-copilot-dev.zip) | `PASS_ISOLATED_STDIO` (45 أداة؛ واجهة المضيف `NOT_RUN`) | `/sirag` |
 | **Claude.ai / Desktop** | `sirag-claude-ai-v4.8.0.zip` | [`sirag-claude-ai-dev.zip`](plugins/packages/sirag-claude-ai-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP في Capabilities -> Skills |
 | **ChatGPT / Custom GPT** | `sirag-chatgpt-v4.8.0.zip` | [`sirag-chatgpt-dev.zip`](plugins/packages/sirag-chatgpt-dev.zip) | `PASS_TRACKED_CANONICAL_BYTES` (رفع السحابة `NOT_RUN`) | رفع ZIP أو Custom GPT |
 | **الحزم التكميلية الاختيارية** | `sirag-alkp-v4.8.0.zip` · `sirag-lra-standalone-v4.8.0.zip` | — | `PASS` فحص التغليف المعزول والتثبيت النظيف | حزمة ALKP / مساعد LRA المستقل |
@@ -228,7 +230,7 @@ python scripts/install_local_skill.py --target antigravity-plugin --force
 python scripts/install_local_skill.py --target antigravity --project-dir "D:\MyResearch\Study1" --force
 python scripts/install_local_skill.py --target codex --project-dir "D:\MyResearch\Study1" --self-contained --force
 
-# 2. التحقق الفوري من جميع الأدوات الـ 44 عبر الجسر الموحّد CLI
+# 2. التحقق الفوري من جميع الأدوات الـ 45 عبر الجسر الموحّد CLI
 node scripts/sirag_cli.mjs --doctor
 node scripts/sirag_cli.mjs --list
 
@@ -258,7 +260,7 @@ SIRAG/
 ├── AGENTS.md                        # عقد التشغيل وقفل النطاق وبوابات الجودة الإلزامية
 ├── core/                            # عقود النطاق وموجّه الأدوار الـ16 والحوار البحثي
 ├── skills/                          # 61 مهارة تخصصية عبر 12 وظيفة معمارية
-├── scripts/                         # خادم MCP (44 أداة)، التشكيل، الترجمة، GeoLex، ACR، SGME، بوابات CI
+├── scripts/                         # خادم MCP (45 أداة)، التشكيل، الترجمة، GeoLex، ACR، SGME، بوابات CI
 ├── adapters/                        # محولات GIS المعزولة (Python Geo، QGIS، ArcMap، ArcGIS Pro)
 ├── knowledge/                       # 24 مجلد معرفة (GeoLex، بنوك ACR الـ12، المواضع، العربية الأكاديمية)
 ├── plugins/                         # 10 محولات منصات، الحزم الـ10 المتعقّبة + SHA256SUMS، أدلة التثبيت

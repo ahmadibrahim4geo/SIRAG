@@ -31,3 +31,9 @@ For a local directed school network map and editable GeoPackage, use [school acc
 
 ## Researcher data, map selection and manuscript integration
 For full scientific production actively assess map need. Inspect actual authorized user layers/tables and readiness; offer named map choices, custom titles/notes or delegation. For feasible approved maps produce actual verified outputs, not suggestions. Confirm scientifically accurate title, objective, AOI/time, variable/units, data/method provenance and stable section/visual IDs. Link final caption, map number, in-text reference and interpretation, requested list entry/page. Revalidate on rename/layout change; report specific blocker and remedy for any missing map. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
+
+## Live ArcGIS Pro & Esri MCP Cartography (P17.03)
+When producing or reviewing live ArcGIS Pro layouts via `geo.arcgis_pro.live.style_and_layout` (`adapters/geospatial/arcgis_pro_live_mcp_client.py` on `127.0.0.1:6520/mcp` for Pro 3.7+ or MIT `adapters/geospatial/sirag_pro_mcp_bridge.pyt` on `127.0.0.1:8765/mcp` for Pro 3.0–3.8):
+- Require `SchemaPinRegistry` verification, localhost-only binding, and the Dual-Key Safety Gate (`server_allow_write=true` + `confirm=true`).
+- Strictly enforce `E12` (never symbolize unnormalized raw counts as a choropleth) and verify Arabic RTL legend/label exports via readback PNG/PDF snapshots (`geo.arcgis_pro.live.inspect`).
+- Treat Esri Official MCP (`geo.esri.location_platform`, `geo.esri.enterprise_mcp`) as strictly opt-in with explicit credits/RBAC disclosure. See [P17 Guide](../../docs/P17_ARCGIS_MCP_PYGEOFETCH_AND_POST_RUN_VALIDATION_AR.md).

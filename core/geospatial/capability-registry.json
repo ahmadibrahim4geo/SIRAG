@@ -3,11 +3,11 @@
   "registry_version": "2.0.0",
   "generated_by": "scripts/build_p16_capability_registry.py",
   "counts": {
-    "engines": 15,
-    "providers": 8,
-    "capabilities": 133,
+    "engines": 19,
+    "providers": 13,
+    "capabilities": 146,
     "method_bindings": 128,
-    "engine_capability_bindings": 208
+    "engine_capability_bindings": 226
   },
   "engines": {
     "python_geo": {
@@ -43,6 +43,13 @@
       "kind": "DESKTOP",
       "runtime": "QGIS Headless python-qgis",
       "license_spdx": "GPL-2.0-Host-External",
+      "offline_capable": true
+    },
+    "global_mapper": {
+      "engine_id": "global_mapper",
+      "kind": "DESKTOP",
+      "runtime": "Blue Marble Global Mapper (.gms Script / Licensed Batch)",
+      "license_spdx": "Commercial-Host",
       "offline_capable": true
     },
     "modflow6": {
@@ -114,6 +121,27 @@
       "runtime": "CreateFlowArrow",
       "license_spdx": "MIT",
       "offline_capable": true
+    },
+    "arcgis_pro_live_mcp": {
+      "engine_id": "arcgis_pro_live_mcp",
+      "kind": "DESKTOP_MCP_EXTERNAL",
+      "runtime": "User-Hosted ArcGIS Pro 3.7+ Local Streamable HTTP MCP (127.0.0.1:6520)",
+      "license_spdx": "AGPL-3.0-External-Unbundled",
+      "offline_capable": true
+    },
+    "arcgis_pro_pyt_mcp": {
+      "engine_id": "arcgis_pro_pyt_mcp",
+      "kind": "DESKTOP_MCP_NATIVE",
+      "runtime": "SIRAG Native MIT .pyt Bridge for ArcGIS Pro 3.0-3.8 (127.0.0.1:8765)",
+      "license_spdx": "MIT",
+      "offline_capable": true
+    },
+    "esri_official_mcp": {
+      "engine_id": "esri_official_mcp",
+      "kind": "CLOUD_ENTERPRISE_MCP_OPT_IN",
+      "runtime": "Esri Official Streamable HTTP MCP (Location Platform & ArcGIS Enterprise)",
+      "license_spdx": "Commercial-Opt-In",
+      "offline_capable": false
     }
   },
   "providers": {
@@ -151,6 +179,45 @@
       "license_spdx": "MIT",
       "trust_status": "APPROVED",
       "transport": "approved_http"
+    },
+    "sirag_eo_pygeofetch": {
+      "provider_id": "sirag_eo_pygeofetch",
+      "version": "4.8.0-p17",
+      "license_spdx": "MIT",
+      "trust_status": "APPROVED",
+      "transport": "approved_http"
+    },
+    "sirag_arcgis_pro_pyt_mcp": {
+      "provider_id": "sirag_arcgis_pro_pyt_mcp",
+      "version": "4.8.0-p17",
+      "license_spdx": "MIT",
+      "trust_status": "CONDITIONAL_LOCAL",
+      "transport": "streamable_http_localhost",
+      "endpoint": "http://127.0.0.1:8765/mcp"
+    },
+    "external_arcgis_pro_live_mcp": {
+      "provider_id": "external_arcgis_pro_live_mcp",
+      "version": "external-pro-3.7+",
+      "license_spdx": "AGPL-3.0-External-Unbundled",
+      "trust_status": "EXTERNAL_USER_HOSTED",
+      "transport": "streamable_http_localhost",
+      "endpoint": "http://127.0.0.1:6520/mcp",
+      "external_user_hosted_mcp": true,
+      "bundle_into_mit": false
+    },
+    "esri_location_platform_mcp": {
+      "provider_id": "esri_location_platform_mcp",
+      "version": "esri-official-opt-in",
+      "license_spdx": "Commercial-Opt-In",
+      "trust_status": "EXTERNAL_OPT_IN",
+      "transport": "streamable_http_opt_in"
+    },
+    "esri_enterprise_mcp": {
+      "provider_id": "esri_enterprise_mcp",
+      "version": "esri-enterprise-rbac",
+      "license_spdx": "Commercial-Enterprise-RBAC",
+      "trust_status": "EXTERNAL_OPT_IN",
+      "transport": "streamable_http_opt_in"
     },
     "sirag_owner_adapters": {
       "provider_id": "sirag_owner_adapters",
@@ -582,6 +649,1038 @@
         "resource_budget": {
           "max_memory_mb": 512,
           "max_runtime_s": 30
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.eo.federated_search",
+      "method_ids": [],
+      "domain": "remote-sensing",
+      "title_en": "Federated EO Scene Search to scenes.geojson (PyGeoFetch Open-First)",
+      "title_ar": "البحث الموحد للبيانات الفضائية وتصدير scenes.geojson",
+      "keywords": [
+        "pygeofetch",
+        "eo",
+        "sentinel",
+        "landsat",
+        "planetary_computer",
+        "element84",
+        "scenes.geojson",
+        "استشعار",
+        "قمر",
+        "بيانات فضائية"
+      ],
+      "provider_id": "sirag_eo_pygeofetch",
+      "engine_id": "python_geo",
+      "transport": "approved_http",
+      "native_tool_name": "adapters/geospatial/pygeofetch_adapter.py",
+      "semantics": {
+        "units": "wgs84_bbox_metadata",
+        "crs_constraints": [
+          "WGS84_BBOX_VALIDATION"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "metadata_distinct_from_asset",
+        "supported_geometry_types": [
+          "Metadata",
+          "Polygon"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "python_geo",
+          "transport": "approved_http",
+          "adapter": "adapters/geospatial/pygeofetch_adapter.py",
+          "license_spdx": "MIT"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "public_metadata_approved"
+        ],
+        "write": [
+          "workspace_new_copy"
+        ],
+        "network": [
+          "approved_open_eo_providers"
+        ],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 1024,
+          "max_runtime_s": 60,
+          "max_download_mb": 50
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.eo.preflight_screen",
+      "method_ids": [],
+      "domain": "remote-sensing",
+      "title_en": "EO PreflightGate Screening (Cloud, AOI Overlap, Bands, Credentials, Budget)",
+      "title_ar": "الفحص المسبق للبيانات الفضائية PreflightGate",
+      "keywords": [
+        "pygeofetch",
+        "preflight",
+        "cloud",
+        "aoi",
+        "scenes.geojson",
+        "سحب",
+        "فحص مسبق"
+      ],
+      "provider_id": "sirag_eo_pygeofetch",
+      "engine_id": "python_geo",
+      "transport": "local_library",
+      "native_tool_name": "adapters/geospatial/pygeofetch_adapter.py",
+      "semantics": {
+        "units": "percent_and_ratio",
+        "crs_constraints": [
+          "WGS84_BBOX_VALIDATION"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "explicit_missing_metadata",
+        "supported_geometry_types": [
+          "Metadata"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "python_geo",
+          "transport": "local_library",
+          "adapter": "adapters/geospatial/pygeofetch_adapter.py",
+          "license_spdx": "MIT"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "workspace"
+        ],
+        "write": [],
+        "network": [],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 512,
+          "max_runtime_s": 30,
+          "max_download_mb": 0
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.eo.stream_cog_aoi",
+      "method_ids": [],
+      "domain": "remote-sensing",
+      "title_en": "AOI-Bounded COG Band Streaming with SHA-256 & Automatic DMC/DQR v3.0",
+      "title_ar": "بث نطاقات COG لمنطقة الدراسة وتوليد بطاقة DMC/DQR v3.0",
+      "keywords": [
+        "pygeofetch",
+        "cog",
+        "stream",
+        "geotiff",
+        "aoi",
+        "dmc",
+        "dqr",
+        "بث",
+        "راستر"
+      ],
+      "provider_id": "sirag_eo_pygeofetch",
+      "engine_id": "python_geo",
+      "transport": "approved_http",
+      "native_tool_name": "adapters/geospatial/pygeofetch_adapter.py",
+      "semantics": {
+        "units": "sensor_scaled_explicit",
+        "crs_constraints": [
+          "EXPLICIT_CRS"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "qa_cloud_mask",
+        "supported_geometry_types": [
+          "Raster"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "python_geo",
+          "transport": "approved_http",
+          "adapter": "adapters/geospatial/pygeofetch_adapter.py",
+          "license_spdx": "MIT"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "workspace",
+          "approved_open_eo_providers"
+        ],
+        "write": [
+          "workspace_new_copy"
+        ],
+        "network": [
+          "approved_open_eo_providers"
+        ],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 2048,
+          "max_runtime_s": 180,
+          "max_download_mb": 250
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.eo.insar_baseline_prepare",
+      "method_ids": [],
+      "domain": "remote-sensing",
+      "title_en": "Sentinel-1 SLC InSAR Baseline & Coherence Network Preparation",
+      "title_ar": "تجهيز خطوط الأساس وشبكة الترابط لبيانات Sentinel-1 InSAR",
+      "keywords": [
+        "pygeofetch",
+        "sar",
+        "insar",
+        "sentinel-1",
+        "slc",
+        "baseline",
+        "coherence",
+        "رادار"
+      ],
+      "provider_id": "sirag_eo_pygeofetch",
+      "engine_id": "python_geo",
+      "transport": "local_library",
+      "native_tool_name": "adapters/geospatial/pygeofetch_adapter.py",
+      "semantics": {
+        "units": "days_and_meters",
+        "crs_constraints": [
+          "EXPLICIT_ORBIT_FRAME"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "explicit_missing",
+        "supported_geometry_types": [
+          "Metadata",
+          "Raster"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "python_geo",
+          "transport": "local_library",
+          "adapter": "adapters/geospatial/pygeofetch_adapter.py",
+          "license_spdx": "MIT"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "workspace"
+        ],
+        "write": [
+          "workspace_new_copy"
+        ],
+        "network": [],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 1024,
+          "max_runtime_s": 60
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.eo.pipeline_export_yaml",
+      "method_ids": [],
+      "domain": "remote-sensing",
+      "title_en": "Export Reproducible PyGeoFetch EO Pipeline YAML for Research Appendix",
+      "title_ar": "تصدير خط أنابيب YAML قابل لإعادة الإنتاج لملحق البحث",
+      "keywords": [
+        "pygeofetch",
+        "yaml",
+        "pipeline",
+        "reproducible",
+        "appendix",
+        "إعادة الإنتاج"
+      ],
+      "provider_id": "sirag_eo_pygeofetch",
+      "engine_id": "python_geo",
+      "transport": "local_library",
+      "native_tool_name": "adapters/geospatial/pygeofetch_adapter.py",
+      "semantics": {
+        "units": "provenance_yaml",
+        "crs_constraints": [
+          "EXPLICIT_TARGET_CRS"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "explicit_missing",
+        "supported_geometry_types": [
+          "Metadata"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "python_geo",
+          "transport": "local_library",
+          "adapter": "adapters/geospatial/pygeofetch_adapter.py",
+          "license_spdx": "MIT"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "workspace"
+        ],
+        "write": [
+          "workspace_new_copy"
+        ],
+        "network": [],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 512,
+          "max_runtime_s": 30
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.arcgis_pro.live.inspect",
+      "method_ids": [],
+      "domain": "desktop_gis",
+      "title_en": "ArcGIS Pro Live Session Read-Only Inspection & Cartographic Snapshot",
+      "title_ar": "فحص مشروع ArcGIS Pro المفتوح للقراءة فقط وتصدير لقطة مراجعة",
+      "keywords": [
+        "arcgis",
+        "pro",
+        "mcp",
+        "live",
+        "inspect",
+        "layers",
+        "arabic",
+        "crs",
+        "فحص",
+        "طبقات"
+      ],
+      "provider_id": "external_arcgis_pro_live_mcp",
+      "engine_id": "arcgis_pro_live_mcp",
+      "transport": "streamable_http_localhost",
+      "native_tool_name": "adapters/geospatial/arcgis_pro_live_mcp_client.py",
+      "semantics": {
+        "units": "source_native",
+        "crs_constraints": [
+          "EXPLICIT_REQUIRED"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "preserve_nodata",
+        "supported_geometry_types": [
+          "Vector",
+          "Raster",
+          "Table",
+          "Layout"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "arcgis_pro_live_mcp",
+          "transport": "streamable_http_localhost",
+          "adapter": "adapters/geospatial/arcgis_pro_live_mcp_client.py",
+          "license_spdx": "AGPL-3.0-External-Unbundled"
+        },
+        {
+          "engine_id": "arcgis_pro_pyt_mcp",
+          "transport": "streamable_http_localhost",
+          "adapter": "adapters/geospatial/sirag_pro_mcp_bridge.pyt",
+          "license_spdx": "MIT"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py",
+          "license_spdx": "Commercial-Host"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "active_arcgis_pro_project"
+        ],
+        "write": [],
+        "network": [],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 2048,
+          "max_runtime_s": 60
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.arcgis_pro.live.style_and_layout",
+      "method_ids": [],
+      "domain": "cartography",
+      "title_en": "ArcGIS Pro Live Governed Symbology & Arabic Cartographic Layout (Dual-Key + E12)",
+      "title_ar": "ضبط الرموز العلمية وتخطيط الخرائط العربية في ArcGIS Pro الحي",
+      "keywords": [
+        "arcgis",
+        "pro",
+        "mcp",
+        "symbology",
+        "layout",
+        "cartography",
+        "arabic",
+        "رموز",
+        "تخطيط",
+        "خريطة"
+      ],
+      "provider_id": "external_arcgis_pro_live_mcp",
+      "engine_id": "arcgis_pro_live_mcp",
+      "transport": "streamable_http_localhost",
+      "native_tool_name": "adapters/geospatial/arcgis_pro_live_mcp_client.py",
+      "semantics": {
+        "units": "normalized_rate_or_metric",
+        "crs_constraints": [
+          "PROJECTED_METRIC_FOR_DENSITY"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "explicit_nodata_legend",
+        "supported_geometry_types": [
+          "Vector",
+          "Raster",
+          "Layout"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "arcgis_pro_live_mcp",
+          "transport": "streamable_http_localhost",
+          "adapter": "adapters/geospatial/arcgis_pro_live_mcp_client.py",
+          "license_spdx": "AGPL-3.0-External-Unbundled"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py",
+          "license_spdx": "Commercial-Host"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "active_arcgis_pro_project"
+        ],
+        "write": [
+          "active_arcgis_pro_layout_dual_key"
+        ],
+        "network": [],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 2048,
+          "max_runtime_s": 120
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.arcgis_pro.live.gp_run",
+      "method_ids": [],
+      "domain": "desktop_gis",
+      "title_en": "ArcGIS Pro Live Governed Geoprocessing Tool Run (working.gdb Isolated)",
+      "title_ar": "تشغيل أدوات المعالجة الجغرافية داخل ArcGIS Pro الحي على قاعدة عمل معزولة",
+      "keywords": [
+        "arcgis",
+        "pro",
+        "mcp",
+        "geoprocessing",
+        "gp",
+        "working.gdb",
+        "معالجة جغرافية"
+      ],
+      "provider_id": "external_arcgis_pro_live_mcp",
+      "engine_id": "arcgis_pro_live_mcp",
+      "transport": "streamable_http_localhost",
+      "native_tool_name": "adapters/geospatial/arcgis_pro_live_mcp_client.py",
+      "semantics": {
+        "units": "metric_or_source_explicit",
+        "crs_constraints": [
+          "EXPLICIT_REQUIRED"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "preserve_nodata",
+        "supported_geometry_types": [
+          "Vector",
+          "Raster",
+          "Table"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "arcgis_pro_live_mcp",
+          "transport": "streamable_http_localhost",
+          "adapter": "adapters/geospatial/arcgis_pro_live_mcp_client.py",
+          "license_spdx": "AGPL-3.0-External-Unbundled"
+        },
+        {
+          "engine_id": "arcgis_pro",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/arcgis_pro_adapter.py",
+          "license_spdx": "Commercial-Host"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "active_arcgis_pro_project"
+        ],
+        "write": [
+          "working_gdb_only_dual_key"
+        ],
+        "network": [],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 4096,
+          "max_runtime_s": 180
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.arcgis_pro.pyt.bridge",
+      "method_ids": [],
+      "domain": "desktop_gis",
+      "title_en": "SIRAG Native MIT ArcGIS Pro .pyt MCP Bridge (Pro 3.0-3.8, Dual-Key Safety Gate)",
+      "title_ar": "جسر سِراج الأصيل .pyt لربط ArcGIS Pro 3.0-3.8 عبر MCP ببوابة أمان مزدوجة",
+      "keywords": [
+        "arcgis",
+        "pro",
+        "pyt",
+        "toolbox",
+        "mcp",
+        "wells",
+        "stations",
+        "dual-key",
+        "صندوق أدوات"
+      ],
+      "provider_id": "sirag_arcgis_pro_pyt_mcp",
+      "engine_id": "arcgis_pro_pyt_mcp",
+      "transport": "streamable_http_localhost",
+      "native_tool_name": "adapters/geospatial/sirag_pro_mcp_bridge.pyt",
+      "semantics": {
+        "units": "explicit_vertical_datum_and_units",
+        "crs_constraints": [
+          "EXPLICIT_EPSG"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "preserve_nodata",
+        "supported_geometry_types": [
+          "Vector",
+          "Table"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "arcgis_pro_pyt_mcp",
+          "transport": "streamable_http_localhost",
+          "adapter": "adapters/geospatial/sirag_pro_mcp_bridge.pyt",
+          "license_spdx": "MIT"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "active_arcgis_pro_project"
+        ],
+        "write": [
+          "working_gdb_only_dual_key"
+        ],
+        "network": [],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 2048,
+          "max_runtime_s": 120
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.esri.location_platform",
+      "method_ids": [],
+      "domain": "storage_services",
+      "title_en": "Esri Official ArcGIS Location Platform MCP (Opt-In, Credits Disclosed)",
+      "title_ar": "خدمات الموقع الرسمية من Esri عبر MCP (اختياري مع إفصاح الاعتماد)",
+      "keywords": [
+        "esri",
+        "arcgis",
+        "location",
+        "geocoding",
+        "routing",
+        "geoenrichment",
+        "elevation",
+        "mcp"
+      ],
+      "provider_id": "esri_location_platform_mcp",
+      "engine_id": "esri_official_mcp",
+      "transport": "streamable_http_opt_in",
+      "native_tool_name": "adapters/geospatial/esri_official_mcp_client.py",
+      "semantics": {
+        "units": "service_explicit",
+        "crs_constraints": [
+          "EXPLICIT_WGS84_OR_TARGET"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "explicit_service_limits",
+        "supported_geometry_types": [
+          "Point",
+          "LineString",
+          "Polygon",
+          "Raster"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "esri_official_mcp",
+          "transport": "streamable_http_opt_in",
+          "adapter": "adapters/geospatial/esri_official_mcp_client.py",
+          "license_spdx": "Commercial-Opt-In"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "esri_location_services_opt_in"
+        ],
+        "write": [],
+        "network": [
+          "esri_location_platform_https"
+        ],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 512,
+          "max_runtime_s": 60
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.esri.enterprise_mcp",
+      "method_ids": [],
+      "domain": "storage_services",
+      "title_en": "Esri Official ArcGIS Enterprise MCP (Opt-In RBAC Institutional Portal)",
+      "title_ar": "خادم ArcGIS Enterprise MCP المؤسسي الرسمي (اختياري تحت RBAC)",
+      "keywords": [
+        "esri",
+        "arcgis",
+        "enterprise",
+        "portal",
+        "rbac",
+        "mcp",
+        "مؤسسي"
+      ],
+      "provider_id": "esri_enterprise_mcp",
+      "engine_id": "esri_official_mcp",
+      "transport": "streamable_http_opt_in",
+      "native_tool_name": "adapters/geospatial/esri_official_mcp_client.py",
+      "semantics": {
+        "units": "portal_layer_native",
+        "crs_constraints": [
+          "EXPLICIT_REQUIRED"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "preserve_nodata",
+        "supported_geometry_types": [
+          "Vector",
+          "Raster",
+          "Table"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "esri_official_mcp",
+          "transport": "streamable_http_opt_in",
+          "adapter": "adapters/geospatial/esri_official_mcp_client.py",
+          "license_spdx": "Commercial-Enterprise-RBAC"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "esri_enterprise_rbac_opt_in"
+        ],
+        "write": [
+          "esri_enterprise_rbac_confirmed"
+        ],
+        "network": [
+          "esri_enterprise_https_only"
+        ],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 1024,
+          "max_runtime_s": 90
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.qa.post_run_validate",
+      "method_ids": [],
+      "domain": "security-provenance",
+      "title_en": "5-Axis Quantitative Post-Run Spatial Validation & Data Smells Gate",
+      "title_ar": "بوابة التحقق الكمي بعد التشغيل وكشف روائح البيانات المكانية",
+      "keywords": [
+        "validation",
+        "post-run",
+        "data smells",
+        "slivers",
+        "crs drift",
+        "null spike",
+        "dc-xxx",
+        "تحقق بعد التشغيل",
+        "روائح البيانات"
+      ],
+      "provider_id": "sirag_local_python",
+      "engine_id": "python_geo",
+      "transport": "local_library",
+      "native_tool_name": "scripts/geospatial_post_run_validator.py",
+      "semantics": {
+        "units": "verdict_and_confidence_0_100",
+        "crs_constraints": [
+          "CRS_CONSISTENCY_CHECK"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "null_spike_audited",
+        "supported_geometry_types": [
+          "Vector",
+          "Raster",
+          "Table"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "python_geo",
+          "transport": "local_library",
+          "adapter": "scripts/geospatial_post_run_validator.py",
+          "license_spdx": "MIT"
+        },
+        {
+          "engine_id": "sirag_node_equations",
+          "transport": "local_library",
+          "adapter": "core/geospatial/geospatial-governance-v10.mjs",
+          "license_spdx": "MIT"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "workspace"
+        ],
+        "write": [],
+        "network": [],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 512,
+          "max_runtime_s": 30
+        }
+      },
+      "engine_version": "host_probed",
+      "provider_version": "4.2.0-p16",
+      "provider_commit": "p16",
+      "input_schema_ref": "core/contracts/analysis-run.schema.json",
+      "output_schema_ref": "core/contracts/step-execution-record.schema.json",
+      "license_status": "VERIFIED",
+      "supported_hosts": [
+        "antigravity",
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "portable"
+      ],
+      "probe_receipt": "execution/P16/engine_inventory.json",
+      "known_answer_receipts": [],
+      "scientific_limits": [
+        "Requires explicit CRS, units, and authorized workspace paths."
+      ],
+      "fallback_ids": [],
+      "status": "VERIFIED"
+    },
+    {
+      "capability_id": "geo.global_mapper.gms_workflow",
+      "method_ids": [],
+      "domain": "desktop_gis",
+      "title_en": "Global Mapper Script (.gms) Generation & Licensed Batch Execution (Optional)",
+      "title_ar": "توليد وتشغيل سكريبتات Global Mapper (.gms) بترخيص محلي (اختياري)",
+      "keywords": [
+        "global mapper",
+        "gms",
+        "lidar",
+        "dem",
+        "contours",
+        "raster",
+        "vector",
+        "جلوبال مابر"
+      ],
+      "provider_id": "sirag_desktop_isolated",
+      "engine_id": "global_mapper",
+      "transport": "worker",
+      "native_tool_name": "adapters/geospatial/global_mapper_adapter.py",
+      "semantics": {
+        "units": "metric_explicit",
+        "crs_constraints": [
+          "EXPLICIT_EPSG"
+        ],
+        "vertical_datum_required": false,
+        "nodata_policy": "preserve_nodata",
+        "supported_geometry_types": [
+          "Raster",
+          "Vector",
+          "PointCloud"
+        ]
+      },
+      "bindings": [
+        {
+          "engine_id": "global_mapper",
+          "transport": "worker",
+          "adapter": "adapters/geospatial/global_mapper_adapter.py",
+          "license_spdx": "Commercial-Host"
+        }
+      ],
+      "permissions": {
+        "read": [
+          "workspace"
+        ],
+        "write": [
+          "workspace_new_copy"
+        ],
+        "network": [],
+        "destructive": false,
+        "resource_budget": {
+          "max_memory_mb": 2048,
+          "max_runtime_s": 120
         }
       },
       "engine_version": "host_probed",

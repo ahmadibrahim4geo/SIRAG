@@ -26,3 +26,9 @@ Detailed governing requirements: [master plan §12](../../docs/SIRAG_MASTER_DEVE
 
 ## Engine preflight
 Use [capability selection](../../core/capability-discovery/select.mjs) with actual version, rights, format and algorithm probe evidence; free-first among eligible candidates, not a license determination.
+
+## Explicit ArcGIS Pro Routing Ladder (P17.03 — Zero Silent Substitution)
+Use `routeArcgisProExecutionTier()` / `select_arcgis_pro_execution_tier()` when ArcGIS Pro is requested:
+1. **Live Pro MCP** (`external_arcgis_pro_live_mcp` on `127.0.0.1:6520/mcp` for Pro 3.7+ [AGPL-3.0 unbundled] or MIT `sirag_pro_mcp_bridge.pyt` on `127.0.0.1:8765/mcp` for Pro 3.0–3.8) — only when connected AND schema-pinned (`SchemaPinRegistry`), with `execute_arcpy_code` blocked by default.
+2. **Headless Subprocess** (`adapters/geospatial/arcgis_pro_adapter.py`: Buffer, Clip, Intersect, Describe, ZonalStatistics, ExportLayout) when ArcGIS Pro Python 3 is installed & licensed.
+3. **ADVISE_ONLY** — never silently substitute ArcMap 10.x or QGIS unless `fallback_consent=true` is explicitly recorded (`P06-R02` / `V10-T062`).

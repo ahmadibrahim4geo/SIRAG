@@ -9,12 +9,14 @@ import { evaluateComputeTier, selectModulesForIntent, prepareContextPayload } fr
 import {
   CANONICAL_PERSONAS_REGISTRY,
   DIRECT_SKILL_SHORTCUTS_REGISTRY,
+  UNIFIED_GEO_DATA_WORKBENCH,
   autoSelectModeForResearcher,
   buildStrictIntakeProtocol,
   compileActivationLedger,
   detectInvocationCommand,
   renderModeLauncher,
   renderSkillMenu,
+  resolveUnifiedGeoDataWorkbench,
 } from "./skill-control-plane.mjs";
 
 const ROUTER_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -325,11 +327,18 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
  else if(!invocation.guard_triggered&&has(/(?:فقط|بس$|only\b|paragraph \d|الفقره|الهمزات)/iu))autonomy="Quick";
  else if(!invocation.guard_triggered&&has(/(?:expert\s*mode|وضع\s+الخبير)/iu))autonomy="Expert";
 
- // Direct Skill Shortcut (`/سراج ترجمة`, `/SIRAG litreview`, `/سراج توثيق`, etc.)
+ // Direct Skill Shortcut (`/سراج ترجمة`, `/SIRAG litreview`, `/سراج توثيق`, `/سراج بيانات`, etc.)
  if(invocation.kind==="EXPLICIT_SKILL"){
   const sc=DIRECT_SKILL_SHORTCUTS_REGISTRY[invocation.skill_shortcut];
-  const scRoles=sc.id==="litreview"?["P","R"]:sc.id==="maps"||sc.id==="data"?["D","R"]:sc.id==="translate"?["P","R"]:["R"];
-  const intakeProtocol=buildStrictIntakeProtocol({locale:detectedLang,hasAttachment,invocationKind:"EXPLICIT_MODE",selectedMode:"quick"});
+  const isGeoWorkbench=sc.id==="data";
+  const wb=isGeoWorkbench
+   ? (invocation.geo_data_workbench||resolveUnifiedGeoDataWorkbench(invocation.remainder||raw,{persona:"skill",focus_hint:invocation.focus_hint,locale:detectedLang}))
+   : null;
+  const scRoles=sc.id==="litreview"?["P","R"]:isGeoWorkbench?["D","R"]:sc.id==="translate"?["P","R"]:["R"];
+  const intakeProtocol=buildStrictIntakeProtocol({locale:detectedLang,hasAttachment,hasGisData:isGeoWorkbench,invocationKind:"EXPLICIT_MODE",selectedMode:"quick"});
+  const resolvedMode=isGeoWorkbench
+   ? (invocation.focus_hint==="maps"?"map-production":(invocation.focus_hint==="stats"?"statistical-review":"spatial-analysis-execution"))
+   : sc.route_mode;
   return {
    primary_role:scRoles[0],
    roles:scRoles,
@@ -339,18 +348,25 @@ export function classifyNaturalIntent(prompt,{locale="auto",hasAttachment=false,
    uses_three_file_pipeline:sc.uses_three_file_pipeline,
    ...(sc.integration_id?{integration_id:sc.integration_id}:{}),
    ...(sc.workflow_steps?{workflow_steps:sc.workflow_steps}:{}),
-   mode:sc.route_mode,
-   subroute:{intent:`direct_skill_${sc.id}`,skill_shortcut:sc.id,uses_three_file_pipeline:sc.uses_three_file_pipeline,invocation_alias:invocation.matched_alias},
+   ...(wb?{geo_data_workbench:wb}:{}),
+   mode:resolvedMode,
+   subroute:{
+    intent:isGeoWorkbench?"unified_geo_data_workbench":`direct_skill_${sc.id}`,
+    skill_shortcut:sc.id,
+    ...(wb?{workbench:wb,focus_hint:invocation.focus_hint||"auto"}:{}),
+    uses_three_file_pipeline:sc.uses_three_file_pipeline,
+    invocation_alias:invocation.matched_alias
+   },
    invocation,
    intake_protocol:intakeProtocol,
    deliverable_profile:sc.uses_three_file_pipeline?"color-by-category":"audit-report",
    deliverable_spec:{profile:sc.uses_three_file_pipeline?"color-by-category":"audit-report",mode_kind:sc.uses_three_file_pipeline?"three_file_pipeline":"direct",compound_profiles:[sc.uses_three_file_pipeline?"color-by-category":"audit-report"]},
    scope_granularity:detectScopeGranularity(raw,p),
    operation_type:detectOperationType(raw,p,false,false),
-   gri_intent:sc.id==="maps"?"MAP_ONLY":sc.id==="data"?"LOCAL_INSPECTION":null,
+   gri_intent:isGeoWorkbench?(invocation.focus_hint==="maps"?"MAP_FROM_DATA":"ANALYSIS_AND_MAPS"):null,
    gri_logical_roles:GRI_LOGICAL_ROLE_RULES.filter(([,rx])=>rx.test(raw)||rx.test(p)).map(([id])=>id),
    autonomy:"Quick",
-   skills:[...sc.skills],
+   skills:wb?[...wb.activated_skills]:[...sc.skills],
    activation_ledger:compileActivationLedger("skill"),
    max_clarifying_questions:1,
    confidence:"rule_based_nl"

@@ -31,3 +31,6 @@ networkx>=3.2
 # Optional authorized ECMWF/Copernicus climate retrieval & thermal comfort (S5)
 # earthkit-data[cds]>=0.10
 # thermofeel>=2.0
+
+# Optional unified Earth Observation discovery & AOI COG streaming (P17.02, MIT)
+# pygeofetch>=2.7.4,<3.0

@@ -64,23 +64,23 @@ class InstallLocalSkillTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as proj:
             res = ils.install("antigravity", project_dir=proj, force=True)
             self.assertEqual(res["status"], "INSTALLED_OR_UPDATED")
-            self.assertEqual(res["runtime_parity"], "LINKED_ENGINE_44_TOOLS")
+            self.assertEqual(res["runtime_parity"], "LINKED_ENGINE_45_TOOLS")
             dest = Path(proj) / ".agents" / "skills" / "sirag"
             self.assertTrue((dest / "SKILL.md").is_file())
             self.assertTrue((dest / "WORKFLOW.md").is_file())
             self.assertEqual(len(list((dest / "references").glob("0*.md"))), 7)
             runtime_cfg = json.loads((dest / "sirag_runtime.json").read_text(encoding="utf-8"))
             self.assertEqual(runtime_cfg["runtime_mode"], "LINKED_ENGINE")
-            self.assertEqual(runtime_cfg["tools_count"], 44)
+            self.assertEqual(runtime_cfg["tools_count"], 45)
             self.assertTrue(Path(runtime_cfg["cli_entry"]).is_file())
             check = ils.install("antigravity", project_dir=proj, check_only=True)
             self.assertEqual(check["status"], "IN_SYNC")
 
-    def test_self_contained_project_skill_runs_all_44_tools_independently(self):
+    def test_self_contained_project_skill_runs_all_45_tools_independently(self):
         with tempfile.TemporaryDirectory() as proj:
             res = ils.install("codex", project_dir=proj, self_contained=True, force=True)
             self.assertEqual(res["status"], "INSTALLED_OR_UPDATED")
-            self.assertEqual(res["runtime_parity"], "SELF_CONTAINED_44_TOOLS")
+            self.assertEqual(res["runtime_parity"], "SELF_CONTAINED_45_TOOLS")
             dest = Path(proj) / ".agents" / "skills" / "sirag"
             runtime_cfg = json.loads((dest / "sirag_runtime.json").read_text(encoding="utf-8"))
             self.assertEqual(runtime_cfg["runtime_mode"], "SELF_CONTAINED")
@@ -97,7 +97,7 @@ class InstallLocalSkillTests(unittest.TestCase):
                 )
                 out = json.loads(proc.stdout)
                 self.assertEqual(out["ok"], True)
-                self.assertEqual(out["tools_count"], 44)
+                self.assertEqual(out["tools_count"], 45)
 
     def test_antigravity_plugin_project_staging_resolves_mcp_path(self):
         with tempfile.TemporaryDirectory() as proj:

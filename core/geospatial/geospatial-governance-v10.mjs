@@ -7,6 +7,35 @@ import { createHash } from "node:crypto";
 
 const nonblank = v => typeof v === "string" && v.trim().length > 0;
 const SHA256_RE = /^[a-f0-9]{64}$/;
+const GEOGRAPHIC_CRS_RE = /EPSG:4326|EPSG:4269|WGS\s*84|NAD\s*83|CRS:84|geographic/i;
+const GENERIC_FIELD_RE = /^(?:Field\d+|F\d+|OBJECTID_\d+|FID_\d+|Unnamed:\s*\d+)$/i;
+const RISK_SEVERITY_ORDER = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
+
+function sha256Canonical(val) {
+  const canon = v => {
+    if (v === null || typeof v !== "object") return v;
+    if (Array.isArray(v)) return v.map(canon);
+    const out = {};
+    for (const k of Object.keys(v).sort()) out[k] = canon(v[k]);
+    return out;
+  };
+  return createHash("sha256").update(JSON.stringify(canon(val)), "utf8").digest("hex");
+}
+
+function bboxesOverlap(b1, b2) {
+  if (!Array.isArray(b1) || !Array.isArray(b2) || b1.length !== 4 || b2.length !== 4) return null;
+  const a = b1.map(Number);
+  const b = b2.map(Number);
+  if (a.some(Number.isNaN) || b.some(Number.isNaN)) return null;
+  return !(b[2] < a[0] || b[0] > a[2] || b[3] < a[1] || b[1] > a[3]);
+}
+
+function bboxArea(b) {
+  if (!Array.isArray(b) || b.length !== 4) return null;
+  const nums = b.map(Number);
+  if (nums.some(Number.isNaN)) return null;
+  return Math.max(0, nums[2] - nums[0]) * Math.max(0, nums[3] - nums[1]);
+}
 
 export const DMC_DQR_V3_REQUIRED_FIELDS = Object.freeze([
   "schema_version", "dataset_id", "source_id", "license", "aoi", "period",
@@ -25,7 +54,17 @@ const DOMAIN_ROLE_MAP = Object.freeze({
   general_gis: ["geographer", "gis_analyst", "cartographer"]
 });
 
-const SUPPORTED_ENGINES = new Set(["open_geopython", "arcgis_pro", "arcmap_10x", "qgis", "postgis_readonly", "advise_only"]);
+const SUPPORTED_ENGINES = new Set([
+  "open_geopython",
+  "arcgis_pro",
+  "arcgis_pro_live_mcp",
+  "arcgis_pro_pyt_mcp",
+  "esri_official_mcp",
+  "arcmap_10x",
+  "qgis",
+  "postgis_readonly",
+  "advise_only"
+]);
 
 /**
  * V10-R21 / P06-R02 / P06-R05: Route GIS specialist roles and select execution engine
@@ -106,6 +145,63 @@ export function routeGeospatialWorkflow(request = {}) {
     execution_mode: selectedEngine === "advise_only" ? "ADVISE_ONLY" : "EXECUTE_LOCAL",
     execution_claimed: false,
     silent_method_substitution_allowed: false
+  };
+}
+
+/**
+ * P17.03 Explicit ArcGIS Pro Routing Ladder (honors P06-R02 / V10-T062 — zero silent substitution):
+ *   1. Live Pro MCP (when ArcGIS Pro is open, localhost MCP is connected, and SchemaPinRegistry verified)
+ *   2. Headless Subprocess (arcgis_pro_adapter.py when ArcGIS Pro Python 3 is available)
+ *   3. ADVISE_ONLY (never silently substitutes ArcMap 10.x or QGIS without explicit fallback_consent=true)
+ */
+export function routeArcgisProExecutionTier(spec = {}) {
+  const crs = spec.crs ? String(spec.crs).trim() : "";
+  if (!crs || /^unknown$/i.test(crs)) {
+    return {
+      status: "BLOCKED_UNKNOWN_CRS",
+      selected_tier: "ADVISE_ONLY",
+      execution_mode: "ADVISE_ONLY",
+      silent_substitution: false,
+      reason: "Unknown CRS cannot be guessed or silently assigned (P06-R03 / E14)."
+    };
+  }
+  if (spec.live_mcp_connected === true && spec.schema_pin_verified === true) {
+    return {
+      status: "ROUTED_LIVE_PRO_MCP",
+      selected_tier: "LIVE_PRO_MCP",
+      provider_id: spec.live_mcp_provider || "external_arcgis_pro_live_mcp",
+      execution_mode: "EXECUTE_LOCAL",
+      silent_substitution: false
+    };
+  }
+  if (spec.pro_headless_available === true) {
+    return {
+      status: "ROUTED_HEADLESS_SUBPROCESS",
+      selected_tier: "HEADLESS_SUBPROCESS",
+      provider_id: "sirag_desktop_isolated",
+      execution_mode: "EXECUTE_LOCAL",
+      silent_substitution: false
+    };
+  }
+  const alts = Array.isArray(spec.alternate_engines_available)
+    ? spec.alternate_engines_available.map(e => String(e).toLowerCase())
+    : [];
+  if (spec.fallback_consent === true && alts.length > 0) {
+    return {
+      status: "ROUTED_EXPLICIT_FALLBACK",
+      selected_tier: "EXPLICIT_FALLBACK",
+      selected_engine: alts[0],
+      execution_mode: "EXECUTE_LOCAL",
+      silent_substitution: false
+    };
+  }
+  return {
+    status: "BLOCKED_ARCGIS_PRO_UNAVAILABLE",
+    selected_tier: "ADVISE_ONLY",
+    execution_mode: "ADVISE_ONLY",
+    silent_substitution: false,
+    available_alternatives: alts,
+    reason: "Neither Live Pro MCP (connected + schema-pinned) nor headless ArcGIS Pro is available; silent fallback to ArcMap/QGIS is forbidden without fallback_consent=true (P06-R02 / V10-T062)."
   };
 }
 
@@ -205,6 +301,33 @@ export function buildDataCitationCardAndRunReceipt(spec = {}) {
   }
 
   const cardId = spec.citation_card_id || `DC-${createHash("sha256").update(String(spec.run_id || "x")).digest("hex").slice(0, 8).toUpperCase()}`;
+
+  // P17.04 Mandatory Post-Run Validation linkage before granting VERIFIED_REPRODUCIBLE_RUN
+  let postRunResult = null;
+  if (spec.post_run_validation) {
+    if (spec.post_run_validation.verdict) {
+      postRunResult = spec.post_run_validation;
+    } else if (spec.post_run_validation.before_summary || spec.post_run_validation.after_summary) {
+      postRunResult = evaluatePostRunSpatialValidation(
+        spec.post_run_validation.before_summary,
+        spec.post_run_validation.after_summary,
+        spec.post_run_validation.operation_spec
+      );
+    }
+  }
+  const mergedLimitations = [...(spec.limitations || [])];
+  if (postRunResult) {
+    if (postRunResult.verdict === "FAIL") {
+      const codes = (postRunResult.anomalies || []).map(a => a.code).join(", ") || "UNSPECIFIED";
+      failures.push(`P17_POST_RUN_VALIDATION_FAILED: Post-run validation returned FAIL (confidence=${postRunResult.confidence_score}, codes=${codes}); VERIFIED_REPRODUCIBLE_RUN denied.`);
+    }
+    if (postRunResult.verdict === "WARN" || postRunResult.verdict === "FAIL") {
+      for (const lim of postRunResult.limitations || []) {
+        if (!mergedLimitations.includes(lim)) mergedLimitations.push(lim);
+      }
+    }
+  }
+
   return {
     status: failures.length ? "FAIL" : "VERIFIED_REPRODUCIBLE_RUN",
     citation_card_id: cardId,
@@ -222,9 +345,344 @@ export function buildDataCitationCardAndRunReceipt(spec = {}) {
     input_hashes: spec.input_hashes || [],
     output_artifacts: spec.output_artifacts || [],
     tolerance_check: spec.tolerance_check ?? null,
-    limitations: spec.limitations || [],
+    post_run_validation: postRunResult
+      ? {
+          verdict: postRunResult.verdict,
+          confidence_score: postRunResult.confidence_score,
+          anomaly_count: (postRunResult.anomalies || []).length,
+          receipt_sha256: postRunResult.receipt_sha256 || null
+        }
+      : null,
+    limitations: mergedLimitations,
     failures
   };
+}
+
+/**
+ * P17.04 — Pre-run Spatial Data Smells & Analysis Readiness Auditor (Clean-Room).
+ * Enforces dry_run=true by default and issues a deterministic preflight_receipt.
+ */
+export function auditSpatialDataSmells(layerSummary = {}, operationSpec = {}) {
+  const layer = layerSummary || {};
+  const op = operationSpec || {};
+  const risks = [];
+  const addRisk = (code, severity, category, message, evidence) => {
+    risks.push({ code, severity, category, message, evidence });
+  };
+
+  const crs = String(layer.crs || "").trim();
+  const metricRequired = Boolean(op.operation_requires_meters || op.metric_operation);
+  if (!crs || /^unknown$/i.test(crs)) {
+    addRisk("SMELL_UNKNOWN_CRS", "CRITICAL", "crs", "Layer CRS is missing or UNKNOWN; spatial execution blocked.", { crs: crs || null });
+  } else if (metricRequired && GEOGRAPHIC_CRS_RE.test(crs) && op.reprojected_to_projected_crs !== true) {
+    addRisk(
+      "SMELL_GEOGRAPHIC_CRS_FOR_METRIC_OP",
+      "CRITICAL",
+      "crs",
+      `Geographic CRS '${crs}' (degrees) is incompatible with metric operation '${op.operation || "metric"}'.`,
+      { crs, operation: op.operation || null }
+    );
+  }
+
+  if (typeof layer.feature_count === "number" && layer.feature_count === 0) {
+    addRisk("SMELL_EMPTY_INPUT_LAYER", "CRITICAL", "completeness", "Input layer contains 0 features.", { feature_count: 0 });
+  }
+
+  const nullRates = layer.null_rates && typeof layer.null_rates === "object" ? layer.null_rates : {};
+  const keyFields = new Set([...(op.key_fields || []), ...(layer.key_fields || [])]);
+  for (const [field, rate] of Object.entries(nullRates)) {
+    if (typeof rate !== "number") continue;
+    const isKey = keyFields.has(field);
+    if (rate >= 0.5 || (isKey && rate > 0)) {
+      addRisk(
+        "SMELL_KEY_OR_SEVERE_NULLS",
+        "HIGH",
+        "nulls",
+        `Field '${field}' has ${(rate * 100).toFixed(1)}% NULL values${isKey ? " (key field)" : ""}.`,
+        { field, null_rate: Number(rate.toFixed(4)), is_key_field: isKey }
+      );
+    } else if (rate >= 0.2) {
+      addRisk(
+        "SMELL_MODERATE_NULLS",
+        "MEDIUM",
+        "nulls",
+        `Field '${field}' has ${(rate * 100).toFixed(1)}% NULL values.`,
+        { field, null_rate: Number(rate.toFixed(4)) }
+      );
+    }
+  }
+
+  if (layer.missing_replaced_with_zero === true) {
+    addRisk("SMELL_MISSING_AS_ZERO", "CRITICAL", "nulls", "Missing/NoData values replaced with zero (E11 violation).", { missing_replaced_with_zero: true });
+  }
+
+  const invGeom = Number(layer.invalid_geometry_count || 0);
+  const emptyGeom = Number(layer.empty_geometry_count || 0);
+  const selfInt = Number(layer.self_intersection_count || 0);
+  if (invGeom > 0 || emptyGeom > 0 || selfInt > 0) {
+    addRisk(
+      "SMELL_CORRUPT_GEOMETRIES",
+      "HIGH",
+      "geometry",
+      `Corrupt geometries detected (invalid=${invGeom}, empty=${emptyGeom}, self_intersections=${selfInt}).`,
+      { invalid_geometry_count: invGeom, empty_geometry_count: emptyGeom, self_intersection_count: selfInt }
+    );
+  }
+
+  const dupIds = Number(layer.duplicate_id_count || 0);
+  if (dupIds > 0) {
+    addRisk("SMELL_DUPLICATE_KEY_IDS", "HIGH", "identifiers", `Detected ${dupIds} duplicate key identifier(s).`, { duplicate_id_count: dupIds });
+  }
+
+  if (!nonblank(layer.units)) {
+    addRisk("SMELL_MISSING_UNITS", "MEDIUM", "schema", "Layer measurement units are undeclared.", { units: layer.units ?? null });
+  }
+  if (op.require_domains === true && (!Array.isArray(layer.domains) || !layer.domains.length)) {
+    addRisk("SMELL_MISSING_CODED_DOMAINS", "MEDIUM", "schema", "Expected coded-value domains are missing.", { domains_present: false });
+  }
+  const fieldNames = layer.fields && typeof layer.fields === "object"
+    ? (Array.isArray(layer.fields) ? layer.fields.map(String) : Object.keys(layer.fields))
+    : [];
+  const genericFields = fieldNames.filter(f => GENERIC_FIELD_RE.test(f));
+  if (genericFields.length) {
+    addRisk("SMELL_GENERIC_SCHEMA_NAMES", "LOW", "schema", `Generic field names detected: ${genericFields.slice(0, 5).join(", ")}.`, { generic_fields: genericFields });
+  }
+
+  risks.sort((a, b) => (RISK_SEVERITY_ORDER[a.severity] ?? 9) - (RISK_SEVERITY_ORDER[b.severity] ?? 9) || a.code.localeCompare(b.code));
+  const hasCritical = risks.some(r => r.severity === "CRITICAL");
+  const readiness = hasCritical ? "NOT_READY" : (risks.length ? "READY_WITH_WARNINGS" : "READY");
+  const dryRun = op.dry_run === undefined ? true : Boolean(op.dry_run);
+  const confirmWrite = op.confirm_write === true || op.confirm === true;
+  const writeAuthorized = !dryRun && confirmWrite && !hasCritical;
+
+  const receiptCore = {
+    layer_name: layer.layer_name || layer.dataset_id || "unnamed_layer",
+    operation: op.operation || "inspect",
+    dry_run: dryRun,
+    confirm_write: confirmWrite,
+    write_authorized: writeAuthorized,
+    analysis_readiness: readiness,
+    risk_codes: risks.map(r => r.code)
+  };
+  const hash = sha256Canonical(receiptCore);
+
+  return {
+    status: hasCritical ? "BLOCKED" : (risks.length ? "WARN" : "PASS"),
+    analysis_readiness: readiness,
+    dry_run: dryRun,
+    write_authorized: writeAuthorized,
+    risk_count: risks.length,
+    risks,
+    preflight_receipt: {
+      ...receiptCore,
+      receipt_id: `PFR-${hash.slice(0, 10).toUpperCase()}`,
+      generated_at: new Date().toISOString(),
+      sha256: hash
+    }
+  };
+}
+
+/**
+ * P17.04 — 5-Axis Quantitative Post-Run Spatial Validation Gate (Clean-Room).
+ * Returns verdict (PASS|WARN|FAIL), confidence_score (0..100), axes, anomalies, limitations, next_actions.
+ */
+export function evaluatePostRunSpatialValidation(beforeSummary = {}, afterSummary = {}, operationSpec = {}) {
+  const before = beforeSummary || {};
+  const after = afterSummary || {};
+  const op = operationSpec || {};
+
+  const anomalies = [];
+  const limitations = [];
+  const nextActions = [];
+  let score = 100;
+
+  const record = (axis, code, severity, deduction, message, evidence, action = null) => {
+    anomalies.push({ axis, code, severity, message, evidence });
+    score -= deduction;
+    limitations.push(`[${code}] ${message}`);
+    if (action && !nextActions.includes(action)) nextActions.push(action);
+  };
+
+  // Axis 1: count_delta
+  const bCnt = before.feature_count;
+  const aCnt = after.feature_count;
+  const opName = String(op.operation || "geoprocessing").toLowerCase();
+  const allowZero = op.allow_zero_output === true;
+  const maxGrowthRatio = Number(op.max_growth_ratio ?? (opName.includes("join") || opName.includes("intersect") ? 3.0 : 1.5));
+  const maxDropRatio = Number(op.max_drop_ratio ?? 0.90);
+
+  let axis1 = "PASS";
+  let countDelta = null;
+  let countRatio = null;
+  if (typeof bCnt === "number" && typeof aCnt === "number") {
+    countDelta = Math.trunc(aCnt - bCnt);
+    countRatio = bCnt > 0 ? Number((aCnt / bCnt).toFixed(4)) : (aCnt === 0 ? 0 : Infinity);
+    if (aCnt === 0 && bCnt > 0 && !allowZero) {
+      axis1 = "FAIL";
+      record("count_delta", "POST_RUN_ZERO_OUTPUT", "FAIL", 55, `Operation '${opName}' produced 0 features from ${bCnt} input features.`, { before_count: bCnt, after_count: 0, delta: countDelta }, "Verify AOI overlap, CRS alignment, attribute predicates, and tolerances.");
+    } else if (bCnt > 0 && aCnt > bCnt * maxGrowthRatio) {
+      axis1 = "FAIL";
+      record("count_delta", "POST_RUN_FEATURE_EXPLOSION", "FAIL", 35, `Feature count inflated from ${bCnt} to ${aCnt} (${countRatio}x > ${maxGrowthRatio}x).`, { before_count: bCnt, after_count: aCnt, ratio: countRatio, limit: maxGrowthRatio }, "Inspect many-to-many join fan-out or multipart overlay splits.");
+    } else if (bCnt > 0 && ["clip", "dissolve", "select", "filter"].includes(opName) && aCnt > bCnt) {
+      axis1 = "WARN";
+      record("count_delta", "POST_RUN_UNEXPECTED_GROWTH", "WARN", 15, `Operation '${opName}' unexpectedly increased feature count from ${bCnt} to ${aCnt}.`, { before_count: bCnt, after_count: aCnt, delta: countDelta }, "Check multipart splitting or duplicate source geometries.");
+    } else if (bCnt > 0 && (bCnt - aCnt) / bCnt > maxDropRatio && op.expected_heavy_reduction !== true) {
+      axis1 = "WARN";
+      record("count_delta", "POST_RUN_SEVERE_COUNT_DROP", "WARN", 20, `Feature count dropped sharply from ${bCnt} to ${aCnt} (${((1 - countRatio) * 100).toFixed(1)}% reduction).`, { before_count: bCnt, after_count: aCnt, ratio: countRatio }, "Confirm whether heavy clipping/filtering matches study criteria.");
+    }
+  }
+
+  // Axis 2: extent_and_crs
+  let axis2 = "PASS";
+  const expectedCrs = String(op.expected_crs || before.crs || "").trim();
+  const afterCrs = String(after.crs || "").trim();
+  if (!afterCrs || /^unknown$/i.test(afterCrs)) {
+    axis2 = "FAIL";
+    record("extent_and_crs", "POST_RUN_MISSING_OUTPUT_CRS", "FAIL", 45, "Output layer CRS is missing or UNKNOWN after execution.", { expected_crs: expectedCrs || null, after_crs: afterCrs || null }, "Verify output spatial reference and re-run with explicit target CRS.");
+  } else if (expectedCrs && afterCrs.toUpperCase() !== expectedCrs.toUpperCase()) {
+    axis2 = "FAIL";
+    record("extent_and_crs", "POST_RUN_CRS_DRIFT", "FAIL", 45, `CRS shifted unexpectedly from '${expectedCrs}' to '${afterCrs}'.`, { expected_crs: expectedCrs, after_crs: afterCrs }, "Verify explicit datum transformation and expected output CRS.");
+  }
+
+  const expectedUnits = String(op.expected_units || before.units || "").trim();
+  const afterUnits = String(after.units || "").trim();
+  if (expectedUnits && afterUnits && expectedUnits.toLowerCase() !== afterUnits.toLowerCase()) {
+    axis2 = "FAIL";
+    record("extent_and_crs", "POST_RUN_UNITS_DRIFT", "FAIL", 30, `Spatial/measurement units drifted from '${expectedUnits}' to '${afterUnits}'.`, { expected_units: expectedUnits, after_units: afterUnits }, "Reconcile measurement units explicitly before downstream metrics.");
+  }
+
+  const bBbox = before.bbox || before.extent;
+  const aBbox = after.bbox || after.extent;
+  const overlap = bboxesOverlap(bBbox, aBbox);
+  if (overlap === false && op.reproject_changes_extent_units !== true) {
+    axis2 = "FAIL";
+    record("extent_and_crs", "POST_RUN_DISJOINT_EXTENT", "FAIL", 40, "Output bounding box does not overlap input extent.", { before_bbox: bBbox, after_bbox: aBbox }, "Inspect for datum shift, lon/lat axis swap, or misassigned projection.");
+  }
+  const aArea = bboxArea(aBbox);
+  const bArea = bboxArea(bBbox);
+  if (aArea !== null && bArea !== null && bArea > 0 && aArea === 0 && typeof aCnt === "number" && aCnt > 1) {
+    if (axis2 !== "FAIL") axis2 = "WARN";
+    record("extent_and_crs", "POST_RUN_COLLAPSED_EXTENT", "WARN", 20, "Output extent collapsed to zero area despite multiple output features.", { before_bbox: bBbox, after_bbox: aBbox, after_count: aCnt }, "Inspect coordinate precision and snapping tolerances.");
+  }
+
+  // Axis 3: null_and_id_spikes
+  let axis3 = "PASS";
+  const nullFailDelta = Number(op.null_spike_fail_delta ?? 0.30);
+  const nullWarnDelta = Number(op.null_spike_warn_delta ?? 0.10);
+  const bNulls = before.null_rates && typeof before.null_rates === "object" ? before.null_rates : {};
+  const aNulls = after.null_rates && typeof after.null_rates === "object" ? after.null_rates : {};
+  const allNullFields = [...new Set([...Object.keys(bNulls), ...Object.keys(aNulls)])].sort();
+  let maxNullDelta = 0;
+  for (const field of allNullFields) {
+    const bv = Number(bNulls[field] || 0);
+    const av = Number(aNulls[field] || 0);
+    const delta = Number((av - bv).toFixed(4));
+    if (delta > maxNullDelta) maxNullDelta = delta;
+    if (delta > nullFailDelta) {
+      axis3 = "FAIL";
+      record("null_and_id_spikes", "POST_RUN_NULL_SPIKE_CRITICAL", "FAIL", 35, `Field '${field}' NULL rate spiked by +${(delta * 100).toFixed(1)}% (${(bv * 100).toFixed(1)}% -> ${(av * 100).toFixed(1)}%).`, { field, before_null_rate: bv, after_null_rate: av, delta, threshold: nullFailDelta }, `Inspect join key matching or field truncation affecting '${field}'.`);
+    } else if (delta > nullWarnDelta) {
+      if (axis3 !== "FAIL") axis3 = "WARN";
+      record("null_and_id_spikes", "POST_RUN_NULL_SPIKE_MODERATE", "WARN", 12, `Field '${field}' NULL rate rose by +${(delta * 100).toFixed(1)}%.`, { field, before_null_rate: bv, after_null_rate: av, delta, threshold: nullWarnDelta }, `Document unmatched records for '${field}' in limitations.`);
+    }
+  }
+  const bDup = Number(before.duplicate_id_count || 0);
+  const aDup = Number(after.duplicate_id_count || 0);
+  if (aDup > bDup) {
+    const sev = typeof aCnt === "number" && aCnt > 0 && aDup / aCnt > 0.10 ? "FAIL" : "WARN";
+    if (sev === "FAIL" || axis3 === "PASS") axis3 = sev;
+    record("null_and_id_spikes", "POST_RUN_DUPLICATE_ID_GROWTH", sev, sev === "FAIL" ? 30 : 12, `Duplicate key IDs increased from ${bDup} to ${aDup}.`, { before_duplicate_ids: bDup, after_duplicate_ids: aDup }, "Resolve duplicate identifiers or aggregate many-to-one matches.");
+  }
+
+  // Axis 4: geometry_sanity
+  let axis4 = "PASS";
+  const emptyG = Number(after.empty_geometry_count || 0);
+  const invalidG = Number(after.invalid_geometry_count || 0);
+  const selfIntG = Number(after.self_intersection_count || 0);
+  const sliverCount = Number(after.sliver_count || 0);
+  let sliverRatio = after.sliver_ratio;
+  if (sliverRatio === undefined && typeof aCnt === "number" && aCnt > 0 && sliverCount > 0) {
+    sliverRatio = Number((sliverCount / aCnt).toFixed(4));
+  }
+  sliverRatio = Number(sliverRatio || 0);
+  const sliverWarn = Number(op.sliver_warn_ratio ?? 0.05);
+  const sliverFail = Number(op.sliver_fail_ratio ?? 0.15);
+
+  if (emptyG > 0) {
+    axis4 = "FAIL";
+    record("geometry_sanity", "POST_RUN_EMPTY_GEOMETRIES", "FAIL", 35, `Output contains ${emptyG} empty geometry record(s).`, { empty_geometry_count: emptyG }, "Repair or filter empty geometries and verify overlay topology.");
+  }
+  if (invalidG > 0 || selfIntG > 0) {
+    axis4 = "FAIL";
+    record("geometry_sanity", "POST_RUN_INVALID_TOPOLOGY", "FAIL", 35, `Output contains topology errors (invalid=${invalidG}, self_intersections=${selfIntG}).`, { invalid_geometry_count: invalidG, self_intersection_count: selfIntG }, "Run Check/Repair Geometry or make_valid and re-validate.");
+  }
+  if (sliverRatio > sliverFail) {
+    axis4 = "FAIL";
+    record("geometry_sanity", "POST_RUN_EXCESSIVE_SLIVERS", "FAIL", 30, `Sliver polygon ratio reached ${(sliverRatio * 100).toFixed(1)}% (limit ${(sliverFail * 100).toFixed(1)}%).`, { sliver_count: sliverCount, sliver_ratio: sliverRatio, fail_threshold: sliverFail }, "Inspect XY cluster tolerance and apply documented sliver cleanup.");
+  } else if (sliverRatio > sliverWarn) {
+    if (axis4 !== "FAIL") axis4 = "WARN";
+    record("geometry_sanity", "POST_RUN_SLIVERS_DETECTED", "WARN", 12, `Sliver polygon ratio is ${(sliverRatio * 100).toFixed(1)}% (warn threshold ${(sliverWarn * 100).toFixed(1)}%).`, { sliver_count: sliverCount, sliver_ratio: sliverRatio, warn_threshold: sliverWarn }, "Review boundary alignment and disclose minor sliver artifacts.");
+  }
+
+  // Axis 5: schema_and_domain_drift
+  let axis5 = "PASS";
+  const bFields = before.fields && typeof before.fields === "object" ? before.fields : {};
+  const aFields = after.fields && typeof after.fields === "object" ? after.fields : {};
+  const requiredFields = Array.isArray(op.required_fields) ? op.required_fields : [];
+  const missingReq = requiredFields.filter(f => !Object.hasOwn(aFields, f));
+  if (missingReq.length) {
+    axis5 = "FAIL";
+    record("schema_and_domain_drift", "POST_RUN_MISSING_REQUIRED_FIELDS", "FAIL", 35, `Required output field(s) missing: ${missingReq.join(", ")}.`, { missing_fields: missingReq }, "Verify field mappings and export driver field-name limits.");
+  }
+  const typeChanges = [];
+  for (const [fname, btype] of Object.entries(bFields)) {
+    if (Object.hasOwn(aFields, fname) && String(aFields[fname]).toLowerCase() !== String(btype).toLowerCase()) {
+      typeChanges.push({ field: fname, before: btype, after: aFields[fname] });
+    }
+  }
+  if (typeChanges.length) {
+    if (axis5 !== "FAIL") axis5 = "WARN";
+    record("schema_and_domain_drift", "POST_RUN_FIELD_TYPE_DRIFT", "WARN", 12, `Field type changed for ${typeChanges.length} field(s).`, { type_changes: typeChanges }, "Confirm numeric precision and string length preservation.");
+  }
+  const bDomains = new Set(before.domains || []);
+  const aDomains = new Set(after.domains || []);
+  const lostDomains = [...bDomains].filter(d => !aDomains.has(d)).sort();
+  if (lostDomains.length) {
+    if (axis5 !== "FAIL") axis5 = "WARN";
+    record("schema_and_domain_drift", "POST_RUN_LOST_DOMAINS", "WARN", 10, `Coded-value domain(s) dropped: ${lostDomains.join(", ")}.`, { lost_domains: lostDomains }, "Reattach coded domains or export domain lookup table.");
+  }
+
+  const statuses = [axis1, axis2, axis3, axis4, axis5];
+  let verdict = "PASS";
+  let confidenceScore = Math.max(90, Math.min(100, score));
+  if (statuses.includes("FAIL")) {
+    verdict = "FAIL";
+    confidenceScore = Math.max(0, Math.min(49, score));
+  } else if (statuses.includes("WARN")) {
+    verdict = "WARN";
+    confidenceScore = Math.max(50, Math.min(89, score));
+  }
+
+  const result = {
+    schema_version: "1.0.0",
+    phase: "P17.04",
+    verdict,
+    status_v14: verdict,
+    confidence_score: Math.trunc(confidenceScore),
+    eligible_for_verified_citation_card: verdict !== "FAIL",
+    axes: {
+      count_delta: { status: axis1, before_count: bCnt ?? null, after_count: aCnt ?? null, delta: countDelta, ratio: countRatio },
+      extent_and_crs: { status: axis2, expected_crs: expectedCrs || null, after_crs: afterCrs || null, expected_units: expectedUnits || null, after_units: afterUnits || null, bbox_overlap: overlap },
+      null_and_id_spikes: { status: axis3, max_null_delta: Number(maxNullDelta.toFixed(4)), before_duplicate_ids: bDup, after_duplicate_ids: aDup },
+      geometry_sanity: { status: axis4, empty_geometry_count: emptyG, invalid_geometry_count: invalidG, self_intersection_count: selfIntG, sliver_count: sliverCount, sliver_ratio: Number(sliverRatio.toFixed(4)) },
+      schema_and_domain_drift: { status: axis5, missing_required_fields: missingReq, type_changes: typeChanges, lost_domains: lostDomains }
+    },
+    anomalies,
+    limitations,
+    next_actions: nextActions
+  };
+  result.receipt_sha256 = sha256Canonical(result);
+  return result;
 }
 
 /**

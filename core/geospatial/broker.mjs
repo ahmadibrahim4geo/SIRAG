@@ -232,13 +232,29 @@ export class SchemaPinRegistry {
   }
 }
 
+const LOCALHOST_ENDPOINT_RE = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d{1,5})?(?:\/.*)?$/i;
+const BLOCKED_ARBITRARY_ARCPY_TOOLS = new Set([
+  "execute_arcpy_code",
+  "exec_python",
+  "run_python",
+  "eval_arcpy",
+  "shell_exec",
+]);
+const LIVE_PRO_WRITE_CAPABILITIES = new Set([
+  "geo.arcgis_pro.live.style_and_layout",
+  "geo.arcgis_pro.live.gp_run",
+]);
+
 /**
- * Broker execution gate: verifies TaskContract, V10 Scope, Delegation, Network & SQL/Shell limits.
+ * Broker execution gate: verifies TaskContract, V10 Scope, Delegation, Network,
+ * P17 Live ArcGIS Pro MCP (localhost, SchemaPinRegistry, no execute_arcpy_code, Dual-Key Gate),
+ * Esri Official MCP opt-in/credits disclosure, & SQL/Shell/Resource limits.
  */
 export function authorizeGeoExecution(request = {}, {
   contract = null,
   scope_v10 = null,
   delegation = null,
+  schema_pin_registry = null,
   registry = loadGeospatialRegistry(),
 } = {}) {
   const blockers = [];
@@ -252,10 +268,71 @@ export function authorizeGeoExecution(request = {}, {
     blockers.push(`Provider '${cap.provider_id}' is not qualified for execution`);
   }
 
+  // P17.03 Barrier 1: Block Layer-3 arbitrary ArcPy execution (execute_arcpy_code) by default
+  const requestedTool = String(request.tool_name || request.parameters?.tool_name || "").trim().toLowerCase();
+  if (BLOCKED_ARBITRARY_ARCPY_TOOLS.has(requestedTool)) {
+    blockers.push(`ARBITRARY_ARCPY_EXECUTION_BLOCKED: Tool '${requestedTool}' (Layer 3 arbitrary Python execution) is blocked by default.`);
+  }
+
   // Reject arbitrary code / shell / destructive SQL payloads
   const rawParams = JSON.stringify(request.parameters || {});
-  if (/(?:subprocess|os\.system|__import__|DROP\s+TABLE|ALTER\s+TABLE|ATTACH\s+DATABASE|LOAD_EXTENSION)/i.test(rawParams)) {
+  if (/(?:subprocess|os\.system|__import__|DROP\s+TABLE|ALTER\s+TABLE|ATTACH\s+DATABASE|LOAD_EXTENSION|execute_arcpy_code)/i.test(rawParams)) {
     blockers.push("SECURITY_SANDBOX_VIOLATION: Arbitrary code execution or DDL/filesystem SQL forbidden");
+  }
+
+  // P17.03 Barrier 2: Localhost-only endpoint enforcement for local desktop MCP bridges
+  const isLocalMcpTransport = cap.transport === "streamable_http_localhost" || prov?.transport === "streamable_http_localhost";
+  const endpoint = request.endpoint || request.parameters?.endpoint || prov?.endpoint || null;
+  if (isLocalMcpTransport) {
+    if (!endpoint || !LOCALHOST_ENDPOINT_RE.test(String(endpoint))) {
+      blockers.push(`NON_LOCALHOST_ENDPOINT_BLOCKED: Local ArcGIS Pro MCP requires 127.0.0.1/localhost endpoint; got '${endpoint || "none"}'.`);
+    }
+    // P17.03 Barrier 3: SchemaPinRegistry verification for external user-hosted MCP servers
+    if (schema_pin_registry && request.tool_name) {
+      const pinRes = schema_pin_registry.verify(
+        cap.provider_id,
+        request.tool_name,
+        request.tool_schema || {},
+        request.tool_description || ""
+      );
+      if (!pinRes.allowed) {
+        blockers.push(`${pinRes.status}: ${pinRes.reason || "Schema pin verification failed"}`);
+      }
+    } else if (prov?.external_user_hosted_mcp === true && request.schema_pin_verified !== true) {
+      blockers.push("UNPINNED_EXTERNAL_MCP_SCHEMA: External user-hosted MCP requires verified SchemaPinRegistry digest.");
+    }
+  }
+
+  // P17.03 Barrier 4: Dual-Key Safety Gate + raw-data isolation + E12 guard for live Pro writes
+  const isLiveProWrite = LIVE_PRO_WRITE_CAPABILITIES.has(cap.capability_id) ||
+    (cap.capability_id === "geo.arcgis_pro.pyt.bridge" && request.parameters?.write_operation === true);
+  if (isLiveProWrite) {
+    const serverAllowWrite = request.server_allow_write === true || request.parameters?.server_allow_write === true;
+    const confirmWrite = request.confirm === true || request.parameters?.confirm === true;
+    if (!serverAllowWrite || !confirmWrite) {
+      blockers.push("DUAL_KEY_SAFETY_GATE_REQUIRED: Live ArcGIS Pro write requires both server_allow_write=true and confirm=true.");
+    }
+    if (cap.capability_id === "geo.arcgis_pro.live.style_and_layout") {
+      if (request.parameters?.map_type === "choropleth" && request.parameters?.data_is_raw_count === true && request.parameters?.normalized_by_denominator !== true) {
+        blockers.push("E12_UNNORMALIZED_CHOROPLETH: Raw counts cannot be rendered as unnormalized choropleth.");
+      }
+    }
+    if (cap.capability_id === "geo.arcgis_pro.live.gp_run") {
+      const outPath = String(request.parameters?.output_path || "");
+      if (!outPath || request.parameters?.overwrite_raw_input === true) {
+        blockers.push("WORKING_GDB_ISOLATION_REQUIRED: GP run must target an isolated working.gdb output without modifying raw data.");
+      }
+    }
+  }
+
+  // P17.03 Barrier 5: Opt-in commercial Esri Official MCP consent & credits disclosure
+  if (prov?.trust_status === "EXTERNAL_OPT_IN") {
+    if (request.opt_in_consent !== true) {
+      blockers.push(`EXTERNAL_OPT_IN_CONSENT_REQUIRED: Provider '${cap.provider_id}' requires explicit opt_in_consent=true.`);
+    }
+    if (cap.provider_id === "esri_location_platform_mcp" && request.credits_disclosure_acknowledged !== true) {
+      blockers.push("ESRI_CREDITS_DISCLOSURE_REQUIRED: Explicit credits_disclosure_acknowledged=true required for ArcGIS Location Platform MCP.");
+    }
   }
 
   // Network gate: DENY by default
@@ -297,6 +374,11 @@ export function authorizeGeoExecution(request = {}, {
   const maxAllowedMem = cap.permissions?.resource_budget?.max_memory_mb ?? 4096;
   if (reqMem > maxAllowedMem) {
     blockers.push(`RESOURCE_BUDGET_EXCEEDED: requested ${reqMem}MB > cap limit ${maxAllowedMem}MB`);
+  }
+  const reqDownloadMb = request.resource_limits?.max_download_mb ?? request.parameters?.estimated_download_mb ?? null;
+  const maxAllowedDownloadMb = cap.permissions?.resource_budget?.max_download_mb ?? null;
+  if (typeof reqDownloadMb === "number" && typeof maxAllowedDownloadMb === "number" && reqDownloadMb > maxAllowedDownloadMb) {
+    blockers.push(`RESOURCE_BUDGET_DOWNLOAD_EXCEEDED: requested ${reqDownloadMb}MB > cap limit ${maxAllowedDownloadMb}MB`);
   }
 
   return {

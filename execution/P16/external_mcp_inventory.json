@@ -1,16 +1,18 @@
 {
   "schema_version": "1.0.0",
-  "phase": "P16.03",
+  "phase": "P16.03+P17.01",
   "status_v14": "PASS",
-  "total_unique_candidates": 153,
-  "qualified_min_score_85": 14,
+  "total_unique_candidates": 158,
+  "qualified_min_score_85": 16,
   "decision_counts": {
+    "EXTERNAL_OPT_IN": 1,
+    "EXTERNAL_USER_HOSTED_MCP": 1,
     "NATIVE_EXISTING": 5,
     "NOT_APPLICABLE": 77,
-    "REFERENCE_ONLY": 62,
-    "REIMPLEMENT_CLEAN": 5,
+    "REFERENCE_ONLY": 63,
+    "REIMPLEMENT_CLEAN": 6,
     "REJECT_RISK": 3,
-    "WRAP_EXTERNAL": 1
+    "WRAP_EXTERNAL": 2
   },
   "candidates": [
     {
@@ -2226,6 +2228,68 @@
       "decision": "REIMPLEMENT_CLEAN",
       "rationale": "Optional negotiated protocol capability mapped cleanly onto SIRAG durable job store.",
       "source": "P16_SEED_CATALOG"
+    },
+    {
+      "candidate_id": "eocoreint_pygeofetch",
+      "name": "EOCoreINT/pygeofetch (v2.7.4.5)",
+      "url": "https://pygeofetch.readthedocs.io",
+      "category": "earth_observation",
+      "license_spdx": "MIT",
+      "rubric_score_100": 91,
+      "hard_gate_pass": true,
+      "decision": "WRAP_EXTERNAL",
+      "rationale": "MIT CLI + Python API unifying 22 EO providers (20 active; esa_scihub retired, google_earth_engine unimplemented), scenes.geojson decoupling, PreflightGate, AOI COG streaming, SAR/InSAR, and YAML pipelines. Wrapped as optional adapter with per-provider license/commercial guards and automatic DMC/DQR v3.0 emission.",
+      "source": "P17_PRIORITY_AUDIT"
+    },
+    {
+      "candidate_id": "knight60_arcgis_pro_mcp",
+      "name": "Knight60/ArcGIS-Pro-MCP",
+      "url": "https://github.com/Knight60/ArcGIS-Pro-MCP",
+      "category": "desktop_gis",
+      "license_spdx": "AGPL-3.0",
+      "rubric_score_100": 82,
+      "hard_gate_pass": true,
+      "external_user_hosted_mcp": true,
+      "bundle_into_mit": false,
+      "decision": "EXTERNAL_USER_HOSTED_MCP",
+      "rationale": "Native C# Add-In for ArcGIS Pro 3.7+ exposing local Streamable HTTP MCP on 127.0.0.1:6520/mcp (114 Layer-1 C# tools, Layer-2 run_geoprocessing_tool, Layer-3 execute_arcpy_code). Strictly unbundled (AGPL-3.0 incompatible with MIT bundling), localhost-only, schema-pinned, and Layer-3 execute_arcpy_code blocked by default.",
+      "source": "P17_PRIORITY_AUDIT"
+    },
+    {
+      "candidate_id": "esri_official_mcp",
+      "name": "Esri Official MCP Support (Location Platform & Enterprise)",
+      "url": "https://www.esri.com/about/newsroom/announcements/esri-brings-location-intelligence-to-ai-agents-with-mcp-support",
+      "category": "cloud_enterprise_gis",
+      "license_spdx": "Commercial",
+      "rubric_score_100": 86,
+      "hard_gate_pass": true,
+      "decision": "EXTERNAL_OPT_IN",
+      "rationale": "Official Esri Streamable HTTP MCP servers for ArcGIS Location Platform (Geocoding/Places, Routing, GeoEnrichment, Elevation, Static Maps) and ArcGIS Enterprise (RBAC-governed private layers & GP). Strictly opt-in with explicit consent, credits disclosure, and free-first preference.",
+      "source": "P17_PRIORITY_AUDIT"
+    },
+    {
+      "candidate_id": "danmaps_gis_agent_skills",
+      "name": "danmaps/gis-agent-skills (post-run-validation)",
+      "url": "https://github.com/danmaps/gis-agent-skills",
+      "category": "qa_validation",
+      "license_spdx": "MISSING_ROOT_LICENSE",
+      "rubric_score_100": 78,
+      "hard_gate_pass": false,
+      "decision": "REIMPLEMENT_CLEAN",
+      "rationale": "README badge mentions MIT but root LICENSE returns 404. Zero files copied; methodology (5-axis quantitative post-run validation, confidence score 0-100, data smells, dry-run/preflight receipts) reimplemented clean-room inside SIRAG.",
+      "source": "P17_PRIORITY_AUDIT"
+    },
+    {
+      "candidate_id": "genki12_arcgis_pro_ai_assistant",
+      "name": "genki12/arcgis-pro-ai-assistant",
+      "url": "https://github.com/genki12/arcgis-pro-ai-assistant",
+      "category": "desktop_gis",
+      "license_spdx": "UNDECLARED",
+      "rubric_score_100": 72,
+      "hard_gate_pass": false,
+      "decision": "REFERENCE_ONLY",
+      "rationale": "No root LICENSE file (UNDECLARED). Zero code copied; clean-room architectural inspiration only for building SIRAG MIT-licensed sirag_pro_mcp_bridge.pyt (ArcGIS Pro 3.0-3.8) with Dual-Key Safety Gate.",
+      "source": "P17_PRIORITY_AUDIT"
     }
   ]
 }

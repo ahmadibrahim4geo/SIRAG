@@ -1,4 +1,4 @@
-"""Install canonical SIRAG skill or native plugin with 100% 44-tool runtime parity."""
+"""Install canonical SIRAG skill or native plugin with 100% 45-tool runtime parity."""
 import argparse
 import hashlib
 import json
@@ -91,8 +91,8 @@ def _runtime_pointer_bytes(self_contained: bool = False) -> bytes:
             "product": "SIRAG",
             "version": version,
             "runtime_mode": "SELF_CONTAINED",
-            "parity_status": "FULL_44_TOOL_PARITY",
-            "tools_count": 44,
+            "parity_status": "FULL_45_TOOL_PARITY",
+            "tools_count": 45,
             "skills_count": 61,
             "cli_entry": "runtime/scripts/sirag_cli.mjs",
             "mcp_entry": "runtime/scripts/sirag_mcp.mjs",
@@ -104,8 +104,8 @@ def _runtime_pointer_bytes(self_contained: bool = False) -> bytes:
             "product": "SIRAG",
             "version": version,
             "runtime_mode": "LINKED_ENGINE",
-            "parity_status": "FULL_44_TOOL_PARITY",
-            "tools_count": 44,
+            "parity_status": "FULL_45_TOOL_PARITY",
+            "tools_count": 45,
             "skills_count": 61,
             "sirag_home": str(ROOT.resolve()),
             "cli_entry": str((ROOT / "scripts" / "sirag_cli.mjs").resolve()),
@@ -152,7 +152,7 @@ def canonical_payload(
 
 
 def register_global_mcp(host: str = "antigravity", *, server_entry: Path | None = None, check_only: bool = False) -> dict:
-    """Safely register SIRAG's 44-tool stdio MCP server in the host's global mcp_config.json."""
+    """Safely register SIRAG's 45-tool stdio MCP server in the host's global mcp_config.json."""
     if host != "antigravity":
         raise ValueError(f"Global MCP registration currently supports host='antigravity', got: {host}")
     cfg_path = Path.home() / ".gemini" / "config" / "mcp_config.json"
@@ -206,7 +206,7 @@ def install(
 ) -> dict:
     dest = target_dir(target, project_dir=project_dir)
     # Default: attach sirag_runtime.json for all global installs and external project installs
-    # so every Global Skill and Project Skill gets 100% 44-tool CLI parity automatically.
+    # so every Global Skill and Project Skill gets 100% 45-tool CLI parity automatically.
     # Keep repo-internal `workspace` staging clean and portable (no machine-local paths in git).
     auto_runtime = (
         target in GLOBAL_TARGETS
@@ -238,7 +238,7 @@ def install(
             "runtime_parity": (
                 "NATIVE_PLUGIN_MCP_AND_CLI"
                 if target in PLUGIN_TARGETS
-                else ("SELF_CONTAINED_44_TOOLS" if self_contained else ("LINKED_ENGINE_44_TOOLS" if include_runtime else "WORKSPACE_REPO_44_TOOLS"))
+                else ("SELF_CONTAINED_45_TOOLS" if self_contained else ("LINKED_ENGINE_45_TOOLS" if include_runtime else "WORKSPACE_REPO_45_TOOLS"))
             ),
             "status": "IN_SYNC" if all(matches.values()) else "OUT_OF_SYNC_OR_MISSING",
             "files": matches if len(matches) <= 30 else {"total": len(matches), "matched": sum(matches.values())},
@@ -275,7 +275,7 @@ def install(
         "runtime_parity": (
             "NATIVE_PLUGIN_MCP_AND_CLI"
             if target in PLUGIN_TARGETS
-            else ("SELF_CONTAINED_44_TOOLS" if self_contained else ("LINKED_ENGINE_44_TOOLS" if include_runtime else "WORKSPACE_REPO_44_TOOLS"))
+            else ("SELF_CONTAINED_45_TOOLS" if self_contained else ("LINKED_ENGINE_45_TOOLS" if include_runtime else "WORKSPACE_REPO_45_TOOLS"))
         ),
         "status": "INSTALLED_OR_UPDATED" if pending else "ALREADY_CURRENT",
         "written_count": len(pending),
@@ -301,7 +301,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", required=True, choices=ALL_TARGETS)
     parser.add_argument("--project-dir", default=None, help="Install a project-level skill/plugin into an external research directory")
-    parser.add_argument("--with-runtime", action="store_true", help="Write sirag_runtime.json pointer for 44-tool CLI parity")
+    parser.add_argument("--with-runtime", action="store_true", help="Write sirag_runtime.json pointer for 45-tool CLI parity")
     parser.add_argument("--self-contained", action="store_true", help="Bundle full reviewed SIRAG runtime inside the skill directory")
     parser.add_argument("--register-mcp", action="store_true", help="Also register SIRAG stdio MCP server in ~/.gemini/config/mcp_config.json")
     parser.add_argument("--force", action="store_true", help="Overwrite differing files")

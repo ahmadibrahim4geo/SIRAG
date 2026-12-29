@@ -6,5 +6,29 @@
         "scripts/sirag_mcp.mjs"
       ]
     }
+  },
+  "_optionalGeospatialMcpTemplates": {
+    "note": "Opt-in only (NEVER auto-enabled). See docs/P17_ARCGIS_MCP_PYGEOFETCH_AND_POST_RUN_VALIDATION_AR.md.",
+    "arcgis_pro_live_knight60_pro37_plus": {
+      "transport": "streamable-http",
+      "url": "http://127.0.0.1:6520/mcp",
+      "autoEnabled": false,
+      "license": "AGPL-3.0 (external user-hosted, unbundled)",
+      "blockedTools": [
+        "execute_arcpy_code"
+      ]
+    },
+    "arcgis_pro_sirag_pyt_bridge_pro30_38": {
+      "transport": "streamable-http",
+      "url": "http://127.0.0.1:8765/mcp",
+      "autoEnabled": false,
+      "license": "MIT (adapters/geospatial/sirag_pro_mcp_bridge.pyt)",
+      "dualKeySafetyGate": true
+    },
+    "esri_official_mcp_opt_in": {
+      "transport": "streamable-http",
+      "autoEnabled": false,
+      "license": "Commercial (explicit opt-in + credits/RBAC disclosure)"
+    }
   }
 }

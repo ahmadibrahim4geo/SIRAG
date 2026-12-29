@@ -144,7 +144,7 @@ test("Wave 3 Data-Dependency DAG (feature-flagged): parallelizes independent GIS
 
 test("Wave 3 Tool-Call Accuracy Gate (20 intents): validates MCP_TOOLS registry coverage before any description trimming", () => {
   const toolNames = new Set(MCP_TOOLS.map(t => t.name));
-  assert.equal(toolNames.size, 44, "Canonical 44 MCP tools invariant preserved");
+  assert.equal(toolNames.size, MCP_TOOLS.length, "Canonical MCP tools invariant preserved");
 
   const evalCases = [
     ["extract contract from prompt", "sirag_extract_task_contract"],

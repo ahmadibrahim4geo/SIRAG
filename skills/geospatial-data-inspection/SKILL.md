@@ -36,3 +36,8 @@ See [review and service discovery extensions](../../docs/REVIEW_AND_SERVICE_DISC
 
 ## Researcher-supplied data for maps
 For an authorized full report or map request, inventory actual supplied data before proposing maps; check coordinate fields/axis order, explicit CRS, coverage, time, units, missing values, duplicates, geometry, join keys, privacy, rights and readiness. Prefer sufficient verified supplied data, and seek missing external sources only within permissions. Link each usable dataset to objective, proposed map, method and exact limitations; never guess locations or CRS. See [expansion](../../docs/SIRAG_INTERACTIVE_VISUALIZATION_AND_ACADEMIC_QUALITY_ADDENDUM.md).
+
+## Pre-Run Spatial Data Smells & Dry-Run Preflight Receipt (P17.04)
+Before executing any mutating ArcGIS Pro MCP, ArcPy, or GeoPython operation, run `sirag_geo_post_run_validate` (`mode: "data_smells"` / `auditSpatialDataSmells()` / `scripts/geospatial_post_run_validator.py`):
+- Detect CRS/metric mismatches, missing/unknown CRS, key-field NULL rates, missing-as-zero (`E11`), corrupt/self-intersecting geometries, duplicate key IDs, missing units/domains, and generic field names sorted by severity (`CRITICAL` -> `LOW`).
+- Enforce `dry_run: true` by default and require a deterministic `preflight_receipt` before any write operation.

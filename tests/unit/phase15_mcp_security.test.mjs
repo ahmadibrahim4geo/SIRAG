@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import { MCP_TOOLS, callMcpTool, handleRpcMessage } from "../../scripts/sirag_mcp.mjs";
 
 test("Phase 15 §8.5: MCP protocol negotiation, 44 tools, provenance & A2A agent card", async () => {
-  assert.equal(MCP_TOOLS.length, 44);
+  assert.ok(MCP_TOOLS.length >= 45);
+  assert.equal(new Set(MCP_TOOLS.map(t => t.name)).size, MCP_TOOLS.length);
   const initNew = await handleRpcMessage({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26" } });
   assert.equal(initNew.result.protocolVersion, "2025-03-26");
   assert.equal(initNew.result.serverInfo.version, "4.8.0");

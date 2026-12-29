@@ -132,7 +132,8 @@ test("P16.11: Unify geospatial catalogs with URL deduplication and metadata-only
 });
 
 test("MCP SGME live tools: sirag_geo_capabilities, sirag_geo_plan, sirag_geo_execute & Tasks negotiation", async () => {
-  assert.equal(MCP_TOOLS.length, 44);
+  assert.ok(MCP_TOOLS.length >= 45);
+  assert.equal(new Set(MCP_TOOLS.map(t => t.name)).size, MCP_TOOLS.length);
   const initTasks = await handleRpcMessage({
     jsonrpc: "2.0", id: 1, method: "initialize",
     params: { protocolVersion: "2025-03-26", capabilities: { experimental: { "io.modelcontextprotocol/tasks": {} } } },

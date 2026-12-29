@@ -6,7 +6,7 @@ if __package__:
 else:
     from native_plugin_profiles import PROFILES, bundled_reference_paths, native_files, skill_sources
 ROOT=Path(__file__).resolve().parents[1]
-EXT={'.md','.json','.jsonl','.csv','.mjs','.py','.geojson','.svg','.html'}
+EXT={'.md','.json','.jsonl','.csv','.mjs','.py','.pyt','.geojson','.svg','.html'}
 TEXT_EXT=EXT | {'.yaml'}
 BINARY_EXT={'.webp','.ico','.png'}
 SPECIAL_TEXT_FILES={'LICENSE','requirements-ci.txt','requirements-core-ci.txt','requirements-optional-research-geo.txt','.gitattributes','.gitignore','.nojekyll'}

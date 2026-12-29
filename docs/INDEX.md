@@ -4,8 +4,8 @@
 
 > **Purpose:** Prevents agents and contributors from applying superseded historical rules. Every file in `docs/` is explicitly classified as `CURRENT`, `SUPERSEDED_BY`, or `HISTORICAL`.
 
-- **Total indexed files in `docs/`:** `86`
-- **CURRENT:** `72` | **SUPERSEDED_BY:** `3` | **HISTORICAL:** `11`
+- **Total indexed files in `docs/`:** `87`
+- **CURRENT:** `73` | **SUPERSEDED_BY:** `3` | **HISTORICAL:** `11`
 - **Canonical Rule Priority:** `AGENTS.md` -> `SKILL.md` -> `docs/SIRAG_P13_DELEGATED_REVIEW_AND_EVIDENCE_TIERS_ADDENDUM.ar.md` (with P14 §10.4 eliminating active `BLOCKED_HUMAN`) -> `CURRENT` domain guides below.
 
 | File | Lifecycle Status | Scope & Notes |
@@ -60,6 +60,7 @@
 | [`NATIVE_GIS.md`](./NATIVE_GIS.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`NATIVE_RESEARCH_WORKFLOW.md`](./NATIVE_RESEARCH_WORKFLOW.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`P15_ARABIC_AND_SOURCE_WORKFLOWS_AR.md`](./P15_ARABIC_AND_SOURCE_WORKFLOWS_AR.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
+| [`P17_ARCGIS_MCP_PYGEOFETCH_AND_POST_RUN_VALIDATION_AR.md`](./P17_ARCGIS_MCP_PYGEOFETCH_AND_POST_RUN_VALIDATION_AR.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`PDF_CORPUS.md`](./PDF_CORPUS.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |
 | [`PLAN_V3_RECONCILIATION.md`](./PLAN_V3_RECONCILIATION.md) | `SUPERSEDED_BY` (docs/V10_CAPABILITY_REGISTRY.md & execution/P14/traceability_matrix.json) | Historical V3 reconciliation superseded by V4.1/P13/P14 unified governance. |
 | [`PLATFORM_COMPATIBILITY.md`](./PLATFORM_COMPATIBILITY.md) | `CURRENT` | Active normative guide, protocol, or technical reference. |

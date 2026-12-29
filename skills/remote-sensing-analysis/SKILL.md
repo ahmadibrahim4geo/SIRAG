@@ -38,3 +38,9 @@ Use the native [Landsat ST adapter](../../docs/GEOGRAPHIC_NATIVE.md) for local Q
 
 ## Actual raster products
 Use the [native raster science adapters](../../docs/RASTER_SCIENCE.md) with explicitly reviewed units, CRS, parameter and data assumptions. Do not infer unmodeled physical processes.
+
+## AOI COG Streaming, InSAR Baseline & YAML Reproducibility (P17.02)
+For authorized EO retrieval via `adapters/geospatial/pygeofetch_adapter.py`:
+- Use `geo.eo.stream_cog_aoi` to stream only requested spectral bands within the study BBOX, hash the output with SHA-256, and automatically emit a valid `DMC/DQR v3.0` record for `validateSpatialPreflightAndDmcDqr()`.
+- Use `geo.eo.insar_baseline_prepare` to verify Sentinel-1 SLC orbit/frame/polarization consistency and temporal/perpendicular baseline coherence networks.
+- Export the reproducible pipeline YAML (`geo.eo.pipeline_export_yaml`) for thesis/paper appendix provenance.

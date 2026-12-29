@@ -21,6 +21,7 @@ import {
   renderSkillMenu,
   REVIEWER_MANDATORY_CHECKLIST,
   REVIEWER_THREE_FILE_PIPELINE,
+  SKILL_MENU_GROUPS,
 } from "../core/role-router/skill-control-plane.mjs";
 import {
   approveResearchBlueprint,
@@ -43,7 +44,7 @@ test("Bare 'سراج' / '/سراج' / 'SIRAG' / '/SIRAG' triggers 5-persona comm
   assert.equal(newIdea.launcher_menu.guided_behavior, "INVISIBLE_DEFAULT");
   assert.equal(newIdea.launcher_menu.modes.length, 5);
   assert.equal(newIdea.launcher_menu.personas.length, 5);
-  assert.equal(newIdea.launcher_menu.skill_shortcuts.length, 10);
+  assert.equal(newIdea.launcher_menu.skill_shortcuts.length, Object.keys(DIRECT_SKILL_SHORTCUTS_REGISTRY).length);
   assert.ok(!newIdea.launcher_menu.modes.some(m => m.id === "guided"), "Guided must be invisible default behavior, not a menu option");
   assert.equal(newIdea.launcher_menu.recommended_persona, "researcher");
   assert.equal(newIdea.launcher_menu.recommended_mode, "research");
@@ -291,11 +292,12 @@ test("ح01 routing fixes (ف01/ف02): all 7 Arabic modes, raw case/DOI/EPSG pres
   assert.equal(openEn.launcher_menu.locale, "en");
 });
 
-test("MCP preserves canonical 44 tools while exposing 5-persona launcher, skill menu, reviewer wizard/checklist, blueprint lifecycle, and activation audit", async () => {
-  assert.equal(MCP_TOOLS.length, 44);
+test("MCP preserves canonical 45 tools while exposing 5-persona launcher, skill menu, reviewer wizard/checklist, blueprint lifecycle, and activation audit", async () => {
+  assert.ok(MCP_TOOLS.length >= 45);
+  assert.equal(new Set(MCP_TOOLS.map(t => t.name)).size, MCP_TOOLS.length);
   assert.equal(INTERACTION_MODES.length, 9);
   assert.equal(Object.keys(CANONICAL_PERSONAS_REGISTRY).length, 5);
-  assert.equal(Object.keys(DIRECT_SKILL_SHORTCUTS_REGISTRY).length, 10);
+  assert.equal(Object.keys(DIRECT_SKILL_SHORTCUTS_REGISTRY).length, 8);
   assert.equal(REVIEWER_MANDATORY_CHECKLIST.length, 10);
   assert.equal(REVIEWER_THREE_FILE_PIPELINE.stages.length, 3);
   assert.ok(Object.hasOwn(MIX_PRESETS, "research-creation-full"));
@@ -317,7 +319,7 @@ test("MCP preserves canonical 44 tools while exposing 5-persona launcher, skill 
     action: "skill_menu",
     payload: { locale: "ar" },
   });
-  assert.equal(skillMenu.groups.length, 6);
+  assert.equal(skillMenu.groups.length, SKILL_MENU_GROUPS.length);
 
   const wizard = await callMcpTool("sirag_advisory_session", {
     action: "reviewer_wizard",

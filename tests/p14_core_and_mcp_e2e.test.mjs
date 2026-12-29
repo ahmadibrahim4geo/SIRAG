@@ -13,6 +13,7 @@ import { detectMergeCandidate } from "../core/acr/acr-engine-v12.mjs";
 import { adaptArabicAcademicStyle } from "../scripts/quality_extensions.mjs";
 import { summarizePointOfUseDecisions } from "../scripts/export_point_of_use_metrics.mjs";
 import { STATUS_V14_VALUES, mapLegacyStatusToV14, validateStatusV14, reclassifyBlockedHuman } from "../core/quality-gates/status-v14.mjs";
+import { MCP_TOOLS } from "../scripts/sirag_mcp.mjs";
 import { toCanonicalETier, LEGACY_T_LADDER_TO_ET, LEGACY_E_LADDER_TO_ET } from "../core/quality-gates/evidence-tiers.mjs";
 import { handleRpcMessage } from "../scripts/sirag_mcp.mjs";
 
@@ -201,7 +202,7 @@ test("P14.03 & P14.04 & P14b governance: decimal-safe MERGE, style adaptation wi
 test("P14 First Vertical Slice via live MCP (F-02): sirag_reduce_content -> annotated-full-copy -> clean-revised-copy -> sirag_similarity_audit (E14-17/21)", async () => {
   const listRes = await handleRpcMessage({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
   const toolNames = listRes.result.tools.map((t) => t.name);
-  assert.equal(toolNames.length, 44);
+  assert.equal(toolNames.length, MCP_TOOLS.length);
   assert.ok(toolNames.includes("sirag_reduce_content"));
   assert.ok(toolNames.includes("sirag_similarity_audit"));
 

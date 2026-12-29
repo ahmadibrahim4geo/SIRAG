@@ -8,14 +8,15 @@ import { fileURLToPath } from "node:url";
 
 import { MCP_TOOLS, pythonBridgeWorker } from "../scripts/sirag_mcp.mjs";
 import { runCli, SIRAG_HOME } from "../scripts/sirag_cli.mjs";
+import { DIRECT_SKILL_SHORTCUTS_REGISTRY } from "../core/role-router/skill-control-plane.mjs";
 
 const CLI_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "scripts", "sirag_cli.mjs");
 
-test("Unified CLI exposes exact 1-to-1 parity with all 44 canonical MCP tools", async () => {
+test("Unified CLI exposes exact 1-to-1 parity with all 45 canonical MCP tools", async () => {
   const listRes = await runCli(["--list"]);
   assert.equal(listRes.ok, true);
   assert.equal(listRes.runtime_mode, "UNIFIED_CLI_PARITY");
-  assert.equal(listRes.tools_count, 44);
+  assert.equal(listRes.tools_count, MCP_TOOLS.length);
   assert.equal(listRes.tools.length, MCP_TOOLS.length);
   assert.deepEqual(
     listRes.tools.map(t => t.name),
@@ -30,13 +31,13 @@ test("Unified CLI exposes exact 1-to-1 parity with all 44 canonical MCP tools", 
   await assert.rejects(() => runCli(["--describe", "sirag_nonexistent_tool"]), /Unknown SIRAG tool/);
 });
 
-test("Unified CLI --doctor reports FULL_44_TOOL_PARITY and respects external --workspace", async () => {
+test("Unified CLI --doctor reports FULL_45_TOOL_PARITY and respects external --workspace", async () => {
   const extDir = mkdtempSync(path.join(os.tmpdir(), "sirag-ext-research-"));
   try {
     const doc = await runCli(["--doctor", "--workspace", extDir]);
     assert.equal(doc.ok, true);
-    assert.equal(doc.parity_status, "FULL_44_TOOL_PARITY");
-    assert.equal(doc.tools_count, 44);
+    assert.equal(doc.parity_status, `FULL_${MCP_TOOLS.length}_TOOL_PARITY`);
+    assert.equal(doc.tools_count, MCP_TOOLS.length);
     assert.equal(path.resolve(doc.sirag_home), path.resolve(SIRAG_HOME));
     assert.equal(doc.workspace_root.toLowerCase(), path.resolve(extDir).toLowerCase());
   } finally {
@@ -58,7 +59,7 @@ test("Unified CLI executes core tools identically to MCP and enforces workspace 
     assert.equal(launcher.result.recommended_mode, "research");
     assert.equal(launcher.result.recommended_persona, "researcher");
     assert.equal(launcher.result.modes.length, 5);
-    assert.equal(launcher.result.skill_shortcuts.length, 10);
+    assert.equal(launcher.result.skill_shortcuts.length, Object.keys(DIRECT_SKILL_SHORTCUTS_REGISTRY).length);
 
     const contract = await runCli([
       "sirag_extract_task_contract",
