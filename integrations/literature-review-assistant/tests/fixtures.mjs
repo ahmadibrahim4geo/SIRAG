@@ -25,6 +25,45 @@ export function chapterFixture() {
   return {section_id:'literature',title,locale:'ar-EG',ledger:ledgerFixture(),references:[primary],
     paragraphs:[{id:'p1',text:statement + ' [@source-1]',citation_ids:['source-1'],claim_ids:['claim-1']}]};
 }
+
+export function literatureThemeFixture() {
+  const section_id = 'sec-2';
+  const field = 'تحقق مكاني';
+  const records = [
+    {key:'a', doi:'10.0000/sirag-synthetic-a', claim:'أفادت الدراسة التجريبية الأولى بارتباط الغطاء النباتي بانخفاض حرارة السطح.', access:'full'},
+    {key:'b', url:'https://example.org/sirag-synthetic-b', claim:'لم ترصد الدراسة التجريبية الثانية ارتباطًا واضحًا بين الغطاء النباتي وحرارة السطح.', access:'partial'},
+    {key:'c', url:'https://example.org/sirag-synthetic-c', claim:'ملخص تجريبي عن حرارة السطح.', access:'abstract'},
+  ].map((row, index) => {
+    const title = `دراسة مصطنعة للاختبار ${row.key.toUpperCase()}`;
+    const reference = {id:`source-${row.key}`, title, authors:[{family:'باحث تجريبي'}], year:2024,
+      ...(row.doi ? {doi:row.doi} : {url:row.url})};
+    const study_id = `study-${row.key}`, report_id = `report-${row.key}`, file_id = `asset-${row.key}`;
+    const sha256 = String(index + 1).repeat(64), locator = row.access === 'abstract' ? 'الملخص' : 'ص 4، النتائج';
+    const study = {study_id, design:'simulation', linked_report_ids:[report_id], relevance_reason:'يفحص نفس متغيرات المحور التجريبي.'};
+    const report = {report_id, canonical_source_id:reference.id, title_original:title, identity_status:'verified',
+      update_status:'not_applicable', access_level:row.access, file_ids:[file_id]};
+    const asset = {file_id, sha256, inspected_scope:row.access, blocks:[{locator, text:row.claim},
+      {locator:'ص 3، التحقق', text:field}]};
+    const evidence = {study_id, report_id, file_id, file_sha256:sha256, locator, evidence_text:row.claim,
+      stance:'supports', access_level:row.access, reviewed:true, reviewed_claim_text:row.claim,
+      verified_by_kind:'synthetic-test', support_summary:'صيغت النتيجة على قدر النص المصطنع.'};
+    const claim = {claim_id:`claim-${row.key}`, claim_text:row.claim, section_id, evidence:[evidence]};
+    const appraisal = {appraisal_id:`appraisal-${row.key}`, study_id, report_id, file_id, file_sha256:sha256,
+      locator:'ص 3، التحقق', assessor_kind:'synthetic-test', domain:'analysis', instrument_version:'fixture-1',
+      instrument:'validation and reproducibility appraisal', judgment:index ? 'يتطلب توضيحًا' : 'مقروء', reason:field};
+    const observation = {...reference, report_id, author:'باحث تجريبي', locator:'سجل اختبار مصطنع',
+      checked_at:'2026-12-14', update_status:'not_applicable'};
+    return {reference, study, report, asset, claim, appraisal, observation};
+  });
+  const [first, second] = records;
+  first.claim.uncertainty = 'الارتباط غير متسق بين الدراستين التجريبيتين.';
+  first.claim.evidence.push({...second.claim.evidence[0], stance:'contradicts', reviewed_claim_text:first.claim.claim_text});
+  return {question:'ما مدى اتساق العلاقة بين الغطاء النباتي وحرارة السطح؟', objective_id:'OBJ-01',
+    section_id, title:'الغطاء النباتي وحرارة السطح (اختبار مصطنع)', locale:'ar-EG', decision_kind:'validate-locally',
+    references:records.map(row => row.reference), identity_observations:records.map(row => row.observation),
+    appraisals:[first.appraisal, second.appraisal], ledger:{sections:[section_id], claims:[first.claim, second.claim],
+      studies:records.map(row => row.study), reports:records.map(row => row.report), assets:records.map(row => row.asset)}};
+}
 export function flowFixture() {
   return {protocol_id:'protocol-1',criteria_version:'v1',searches:[{id:'q1',source:'fixture',date:'2026-12-14',kind:'other',query:'synthetic',retrieved_count:4}],
     records:[{id:'r1',search_id:'q1',decision:'seek_report',report_id:'p1',reviewed:true,reviewer:'fixture'},

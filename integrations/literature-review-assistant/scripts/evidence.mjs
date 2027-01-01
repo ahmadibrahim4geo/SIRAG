@@ -1,5 +1,5 @@
 import {fingerprint, isHash, isoDate, present, requireThat, stableId} from './contracts.mjs';
-import {clusterSourceIndependence, publicLink} from './records.mjs';
+import {checkIdentity, clusterSourceIndependence, normalizeDoi, publicLink} from './records.mjs';
 
 const typeMap = new Map([
   ['randomized-intervention', 'RoB 2'], ['nonrandomized-intervention', 'ROBINS-I'],
@@ -229,7 +229,9 @@ export function compareReviews(before, after) {
 function renderReferences(records) {
   return records.map(record => {
     const authors = (record.authors ?? []).map(author => typeof author === 'string' ? author : author.literal ?? [author.family,author.given].filter(Boolean).join(', '));
-    return `- ${authors.join('; ')} (${record.year ?? 'n.d.'}). ${record.title}`;
+    const doi = normalizeDoi(record.doi);
+    const url = doi ? `https://doi.org/${encodeURI(doi)}` : publicLink(record.url);
+    return `- ${authors.join('; ')} (${record.year ?? 'n.d.'}). ${record.title}${url ? ` <${url}>` : ''}`;
   }).join('\n');
 }
 export function assembleChapter({section_id, title, paragraphs, references, ledger, locale = 'en'}) {
@@ -244,6 +246,7 @@ export function assembleChapter({section_id, title, paragraphs, references, ledg
       issues.push({id, code: 'UNMAPPED_PARAGRAPH'}); continue;
     }
     const inline = [...block.text.matchAll(/\[@([^\]\s]+)\]/gu)].map(match => match[1]);
+    let unmappedText = block.text.replace(/\[@([^\]\s]+)\]/gu, '');
     const citeIds = new Set(block.citation_ids);
     if (citeIds.size !== block.citation_ids.length || new Set(inline).size !== citeIds.size ||
         inline.some(id => !citeIds.has(id))) issues.push({id, code: 'INLINE_CITATION_MISMATCH'});
@@ -254,12 +257,14 @@ export function assembleChapter({section_id, title, paragraphs, references, ledg
     for (const claimId of block.claim_ids) {
       usedClaims.add(claimId);
       const claim = claims.get(claimId), links = audit.links.filter(link => link.claim_id === claimId);
+      if (present(claim?.claim_text)) unmappedText = unmappedText.replace(claim.claim_text, '');
       if (claim?.section_id !== section_id || !present(claim.claim_text) || !block.text.includes(claim.claim_text) ||
           !links.some(link => link.stance === 'supports') || links.some(link => {
         const report = reports.get(link.report_id);
         return !citeIds.has(report.canonical_source_id ?? report.report_id);
       })) issues.push({id, claim_id: claimId, code: 'CLAIM_CITATION_MISMATCH'});
     }
+    if (/[^\s.]/u.test(unmappedText)) issues.push({id, code: 'UNREGISTERED_PARAGRAPH_TEXT', text: unmappedText.trim()});
   }
   for (const id of refs.keys()) if (!used.has(id)) issues.push({id, code: 'UNUSED_REFERENCE'});
   for (const [id, claim] of claims) if (claim.section_id === section_id && !usedClaims.has(id)) issues.push({id, code: 'UNUSED_CLAIM'});
@@ -268,6 +273,117 @@ export function assembleChapter({section_id, title, paragraphs, references, ledg
   const markdown = `# ${title}\n\n${paragraphs.map(block => block.text).join('\n\n')}\n\n## ${header}\n\n${renderReferences(references)}\n`;
   return {status: 'PASS', section_id, markdown, input_sha256: fingerprint({section_id,paragraphs,references,ledger}),
     limitations: ['Structural parity and reviewed evidence links. Scientific and language judgment remain with the supplied reviews.']};
+}
+
+const themeDecisions = {
+  'validate-locally': ['وبناءً على هذه الأدلة، يُقترح التحقق من النتيجة في نطاق الدراسة الحالية.', 'On this evidence, the current study should test whether the finding holds in its own setting.'],
+  'compare-methods': ['وبناءً على هذه الأدلة، يُقترح مقارنة الطرق ضمن تصميم تحقق موحّد.', 'On this evidence, the current study should compare the methods using a common validation design.'],
+  'build-on-finding': ['وبناءً على هذه الأدلة، يُقترح البناء على النتيجة مع مراعاة حدود تطبيقها.', 'On this evidence, the current study should build on the finding within its documented limits.'],
+};
+const inspectedThemeLevels = new Set(['full', 'partial']);
+const qualifyingStances = new Set(['contradicts', 'qualifies', 'null']);
+
+export function buildLiteratureTheme({question, objective_id, section_id, title, locale = 'en', ledger,
+  references, identity_observations, appraisals, decision_kind, draft_text} = {}) {
+  requireThat([question, objective_id, section_id, title, locale].every(present) &&
+    Object.hasOwn(themeDecisions, decision_kind), 'Theme question, objective, section, title, locale and decision kind required');
+  const refs = keyed(references, 'id', 'theme reference');
+  const observations = keyed(identity_observations, 'report_id', 'identity observation');
+  const studies = keyed(ledger.studies, 'study_id', 'theme study');
+  const reports = keyed(ledger.reports, 'report_id', 'theme report');
+  const files = keyed(ledger.assets, 'file_id', 'theme source file');
+  const appraisal = checkAppraisals(appraisals, ledger);
+  const audit = auditEvidence(ledger);
+  const issues = [...audit.issues, ...appraisal.issues];
+  if (ledger.sections.length !== 1 || ledger.sections[0] !== section_id) issues.push({code: 'THEME_SECTION_SCOPE'});
+
+  const evidence = audit.links.map(link => {
+    const report = reports.get(link.report_id);
+    const ref = refs.get(report.canonical_source_id);
+    const observation = observations.get(link.report_id);
+    const doi = normalizeDoi(ref?.doi);
+    const url = doi ? `https://doi.org/${encodeURI(doi)}` : publicLink(ref?.url);
+    const author = ref?.authors?.[0];
+    const identity = present(observation?.title) && present(observation.locator) && isoDate(observation.checked_at) && ref
+      ? checkIdentity({...ref, author: typeof author === 'string' ? author : author?.family ?? author?.literal}, observation)
+      : null;
+    if (!url || (ref.doi && !doi) || ref.title !== report.title_original || identity?.identity_status !== 'verified' ||
+        identity.update_status !== report.update_status || (!doi && publicLink(observation?.url) !== url)) {
+      issues.push({code: 'THEME_REFERENCE_IDENTITY', report_id: link.report_id});
+    }
+    const levels = [link.access_level, report.access_level, files.get(link.file_id)?.inspected_scope];
+    if (!levels.every(level => inspectedThemeLevels.has(level)) ||
+        (link.access_level === 'full' && !levels.every(level => level === 'full'))) {
+      issues.push({code: 'THEME_INSPECTED_TEXT_REQUIRED', claim_id: link.claim_id, report_id: link.report_id});
+    }
+    return {claim_id: link.claim_id, study_id: link.study_id, report_id: link.report_id, source_id: ref?.id ?? null,
+      doi, url, locator: link.locator, file_sha256: link.file_sha256, access_level: link.access_level, stance: link.stance,
+      identity_checked_at: identity?.checked_at ?? null, identity_locator: identity?.locator ?? null, summary: link.support_summary};
+  });
+
+  const study_rows = [...studies.values()].map(study => {
+    const studyEvidence = evidence.filter(link => link.study_id === study.study_id);
+    const judgments = appraisals.filter(row => row.study_id === study.study_id);
+    if (studyEvidence.length && (!judgments.length || !present(study.relevance_reason))) {
+      issues.push({code: 'THEME_APPRAISAL_REQUIRED', study_id: study.study_id});
+    }
+    return {study_id: study.study_id, design: study.design, relevance_reason: study.relevance_reason ?? null,
+      status: studyEvidence.length ? 'CONTRIBUTING' : 'NO_REVIEWED_CLAIM_LINK',
+      sources: study.linked_report_ids.map(id => ({report_id: id, title: reports.get(id)?.title_original ?? null,
+        access_level: reports.get(id)?.access_level ?? 'unavailable'})),
+      appraisal: judgments, evidence: studyEvidence};
+  });
+  const claimViews = ledger.claims.map(claim => {
+    const links = evidence.filter(link => link.claim_id === claim.claim_id);
+    for (const link of claim.evidence ?? []) {
+      if (link.reviewed_claim_text !== claim.claim_text) {
+        issues.push({code: 'THEME_EXACT_CLAIM_REVIEW_REQUIRED', claim_id: claim.claim_id, report_id: link.report_id});
+      }
+    }
+    if (/\[@|[\r\n]/u.test(claim.claim_text)) issues.push({code: 'THEME_INLINE_CLAIM_REQUIRED', claim_id: claim.claim_id});
+    return {claim_id: claim.claim_id, text: claim.claim_text, uncertainty: claim.uncertainty ?? null, evidence: links};
+  });
+  for (const link of evidence.filter(link => qualifyingStances.has(link.stance))) {
+    if (!evidence.some(other => other.stance === 'supports' && other.claim_id !== link.claim_id &&
+        other.report_id === link.report_id && other.locator === link.locator && other.file_sha256 === link.file_sha256)) {
+      issues.push({code: 'THEME_COUNTER_FINDING_NOT_WRITTEN', claim_id: link.claim_id, report_id: link.report_id});
+    }
+  }
+
+  const result = {question, objective_id, section_id, title, study_rows, claims: claimViews};
+  const blocked = () => ({...result, status: 'PARTIAL', issues, decision: null, paragraph: null, markdown: null});
+  if (issues.length || audit.status !== 'PASS') return blocked();
+
+  const arabic = /^ar(?:-|$)/iu.test(locale);
+  const decision = {kind: decision_kind, status: 'PROPOSED', objective_id, claim_ids: claimViews.map(claim => claim.claim_id),
+    text: themeDecisions[decision_kind][arabic ? 0 : 1]};
+  const sentences = claimViews.map(claim => {
+    const citations = [...new Set(claim.evidence.map(link => link.source_id))].map(id => `[@${id}]`).join(' ');
+    const text = /[.!?؟。！？]$/u.test(claim.text.trimEnd()) ? claim.text : `${claim.text}.`;
+    return `${text} ${citations}`;
+  });
+  const citation_ids = [...new Set(evidence.map(link => link.source_id))];
+  const claimText = sentences.join(' ');
+  const qualified = evidence.some(link => qualifyingStances.has(link.stance));
+  const caution = qualified ? (arabic ? 'وتبقى النتيجة مقيدة باختلاف الأدلة المعروضة.' : 'The finding is qualified by differences in the reviewed evidence.') : '';
+  const text = [claimText, caution, decision.text].filter(Boolean).join(' ');
+  if (draft_text !== undefined && draft_text !== text) {
+    issues.push({code: 'THEME_DRAFT_DOES_NOT_MATCH_REVIEWED_TEXT'});
+    return blocked();
+  }
+  const paragraph = {id: `${section_id}-theme`, text, claim_ids: decision.claim_ids, citation_ids};
+  const bibliography = citation_ids.map(id => refs.get(id));
+  const chapter = assembleChapter({section_id, title, locale, ledger, references: bibliography,
+    paragraphs: [{...paragraph, text: claimText}]});
+  if (chapter.status !== 'PASS') {
+    issues.push(...chapter.issues);
+    return blocked();
+  }
+  const header = arabic ? 'المراجع' : 'References';
+  return {...result, status: 'PASS', issues, decision, paragraph, references: bibliography,
+    markdown: `# ${title}\n\n${text}\n\n## ${header}\n\n${renderReferences(bibliography)}\n`,
+    input_sha256: fingerprint({question, objective_id, section_id, title, locale, ledger, references, identity_observations, appraisals, decision_kind}),
+    limitations: ['Appraisals and semantic claim judgments come from the supplied reviews. This theme does not establish field-wide novelty.']};
 }
 
 export function buildSubQuestionMatrix({question, sub_questions = [], searches = [], studies = [], claims = []}) {

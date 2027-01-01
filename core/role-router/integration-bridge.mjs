@@ -25,9 +25,17 @@ import { INTERACTION_MODES_REGISTRY, auditActivationCompleteness } from "./skill
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(HERE, "..", "..");
 const MAP_PATH = path.join(HERE, "skill-integration-map.json");
+const LRA_ROOT = path.join(REPO_ROOT, "integrations", "literature-review-assistant");
 
 function sha256Json(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+}
+
+export async function runLiteratureTheme(spec, lraRoot = LRA_ROOT, delivery, dependencies) {
+  const entrypoint = path.join(lraRoot, "scripts", "research-package.mjs");
+  if (!existsSync(entrypoint)) return { status: "BLOCKED_EXTERNAL", reason: "LRA evidence runtime is unavailable" };
+  const { completeLiteratureTheme } = await import(pathToFileURL(entrypoint).href);
+  return completeLiteratureTheme(spec, delivery, dependencies);
 }
 
 export function loadSkillIntegrationMap() {
@@ -392,7 +400,7 @@ export async function executeResearchLiteratureWithLra(handoff, request = {}, ru
   // Verify real availability of LRA on disk — NEVER emit phantom success if unavailable!
   const lraRoot = runtimeOptions.lra_root
     ? path.resolve(runtimeOptions.lra_root)
-    : path.join(REPO_ROOT, "integrations", "literature-review-assistant");
+    : LRA_ROOT;
   const lraCliPath = path.join(lraRoot, "scripts", "lra.mjs");
   const lraDiscoveryPath = path.join(lraRoot, "scripts", "discovery.mjs");
 
@@ -415,6 +423,30 @@ export async function executeResearchLiteratureWithLra(handoff, request = {}, ru
   }
 
   const mode = String(request.action || "local_inventory");
+
+  if (mode === "theme") {
+    const spec = request.spec;
+    if (!handoff.objective_matrix?.some(objective => objective.objective_id === spec?.objective_id) ||
+        !handoff.outline?.some(section => section.id === spec?.section_id)) {
+      throw Error("Literature theme must use an approved Research objective and section");
+    }
+    const delivery = request.package;
+    const scopedDelivery = delivery?.contract && handoff.data_strategy?.network_approved !== true
+      ? { ...delivery, contract: { ...delivery.contract, network_policy: "DENY" } } : delivery;
+    const result = await runLiteratureTheme(spec, lraRoot, scopedDelivery, { fetchPdf: runtimeOptions.fetchPdf });
+    const passed = result.status === "PASS";
+    const output = { ...result, blueprint_sha256: handoff.approved_blueprint_sha256 };
+    const artifact_sha256 = sha256Json(output);
+    const receipt = passed ? {
+      ...baseReceiptFields,
+      status: "EXECUTED_PASS",
+      tool_receipt_id: `lra:theme:${artifact_sha256.slice(0, 12)}`,
+      artifact_sha256,
+      evidence_ref: `lra:theme:${result.input_sha256}`,
+    } : null;
+    return { status: passed ? "EXECUTED_PASS" : result.status, selected: ["literature-review-assistant"],
+      loaded: [lraCliPath], executed: result.status === "BLOCKED_EXTERNAL" ? [] : ["lra:theme"], receipt, lra_output: output };
+  }
 
   // 1) Local offline review of authorized folder (ZERO network calls)
   if (mode === "local_inventory") {

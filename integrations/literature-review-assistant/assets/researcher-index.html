@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Literature review | SIRAG</title>
+<style>
+:root {color-scheme:light;--ink:#162f29;--green:#133c34;--paper:#f5f5ef;--card:#fffefb;--line:#d6ded5;--muted:#4b6158;--accent:#27614e}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 'Segoe UI',Tahoma,sans-serif}
+a{color:var(--accent);text-underline-offset:.18em} a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ae6e32;outline-offset:3px}
+h1,h2,h3,p{margin:0} h1{font-size:clamp(27px,4.5vw,50px);line-height:1.23;max-width:21ch;overflow-wrap:anywhere} h2{font-size:25px;line-height:1.3} h3{font-size:19px;line-height:1.4}
+.wrap{max-width:1260px;margin:auto;padding-inline:clamp(16px,4vw,44px)}
+header{background:var(--green);color:#f7f8f0;padding-block:18px 30px} nav{display:flex;flex-wrap:wrap;gap:16px;border-bottom:1px solid #ffffff47;margin-bottom:26px;padding-bottom:12px} nav a{color:#e0eee0;text-decoration:none} nav strong{margin-inline-end:auto} .hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(20px,4vw,64px)}
+.summary,.panel,.study{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px 20px}.summary{background:#214a40;border-color:#70938a}.summary p{margin-top:6px;color:#e5f0e5}.files{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.files a,button{border:1px solid #8ca89a;border-radius:7px;font:inherit;cursor:pointer;padding:5px 12px}.files a{background:#dcebd0;color:var(--green);text-decoration:none;font-weight:650}.files a:not(:first-child){background:transparent;color:#f7f8f0}
+main{padding-block:24px 42px}.grid{display:grid;grid-template-columns:1.3fr .8fr;gap:20px;align-items:start}.study{margin-top:9px}.study h3,.study p,.study li,.study dd{overflow-wrap:anywhere}.sub,.muted{color:var(--muted);font-size:.9rem}.label{font-weight:700} .badges{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.badges button,.tag{border:1px solid var(--line);border-radius:20px;background:#e8efe5;padding:2px 9px;color:var(--ink);font-size:.88rem}.tag{display:inline-block}.badges button[aria-pressed=true]{background:var(--green);color:#fff} .controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-block:10px} input,select,textarea{font:inherit;padding:5px 9px;color:inherit;border:1px solid #aebeb4;border-radius:7px;background:white;min-width:0} input{flex:1;min-width:160px}
+section + section{margin-top:22px}.study ul{margin:8px 0;padding-inline-start:21px}.study li + li{margin-top:5px}.study summary{cursor:pointer;color:var(--accent);border-top:1px solid var(--line);padding-top:6px}.study dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;font-size:.92rem}.study dt{font-weight:700}.study dd{margin:0}.side{display:grid;gap:14px}.panel p{margin-block:7px}.panel button[type=submit]{background:var(--green);color:white;margin-top:8px}form label{display:block;font-weight:650;margin-top:7px}form select,form textarea{width:100%} canvas{display:block;width:100%;height:auto;background:#f1f6f5;border:1px solid var(--line);border-radius:9px;margin-top:9px}.legend{font-size:.86rem;margin-top:8px}.legend span{display:inline-block;margin-inline-end:.65em}.legend i{display:inline-block;width:12px;height:12px;margin-inline-end:5px;border:1px solid #355d4c;vertical-align:middle}.legend .country{background:#b2cf9f}.legend .area{background:#79aaa4}.legend .site{background:#b26835;border-radius:50%} [hidden]{display:none!important}
+@media(max-width:760px){.grid,.hero{grid-template-columns:minmax(0,1fr)}.side{grid-row:2}.study dl{grid-template-columns:minmax(0,1fr)}.study dd{margin-bottom:.35em}}
+.world-map{margin-bottom:22px}.world-map canvas{max-width:960px;margin-inline:auto}.legend .river{background:#78a7be}.legend .lake{background:#c1ddea}
+</style>
+<header><div class="wrap">
+  <nav><strong id="brand"></strong><a id="nav-studies" href="#studies"></a><a id="nav-map" href="#coverage"></a><a id="nav-decision" href="#decision"></a></nav>
+  <div class="hero"><div><h1 id="title"></h1><div class="files" id="files"></div></div>
+  <div class="summary"><h2 id="summary-title"></h2><p id="summary"></p><p id="counts"></p></div></div>
+</div></header>
+<main class="wrap"><div class="grid">
+  <section id="studies"><h2 id="studies-title"></h2><div class="controls"><label id="search-label" for="search"></label><input id="search" type="search"><button id="clear" type="button"></button></div><p class="muted" id="count" role="status"></p><div id="cards"></div></section>
+  <div class="side">
+    <section class="panel" id="coverage"><h2 id="map-title"></h2><p class="muted" id="map-note"></p>
+      <canvas id="map" width="720" height="360" role="img" aria-describedby="map-note countries"></canvas>
+      <div class="legend" id="legend"></div><div class="badges" id="countries"></div><button class="tag" type="button" id="map-view" hidden></button><p class="muted" id="map-provenance"></p></section>
+    <section class="panel" id="decision"><h2 id="decision-title"></h2><p id="decision-proposal"></p><p id="decision-question"></p><div id="review-context"></div>
+      <form id="decision-form"><label id="choice-label" for="choice"></label><select required id="choice"></select><label id="note-label" for="note"></label><textarea id="note" rows="2" maxlength="4000"></textarea><button type="submit" id="record"></button><p id="feedback" role="status"></p></form></section>
+  </div>
+</div></main>
+<script>
+'use strict';
+const packet = /* REVIEW_PACKET */;
+const arabic = /^ar(?:-|$)/i.test(packet.locale);
+const t = (ar,en) => arabic ? ar : en;
+document.documentElement.lang = packet.locale;
+document.documentElement.dir = arabic ? 'rtl' : 'ltr';
+document.title = `${packet.title} | SIRAG`;
+const el = id => document.getElementById(id);
+const named = (id,ar,en) => { el(id).textContent = t(ar,en); };
+const make = (type,text) => {const node=document.createElement(type); if (text != null) node.textContent=text; return node;};
+const link = (text,url,external = false) => {const node=make('a',text); node.href=url; if (external) {node.target='_blank';node.rel='noopener noreferrer';} return node;};
+const external = value => typeof value === 'string' && value.startsWith('https://');
+const relPdf = value => /^sources\/[a-f0-9]{64}\.pdf$/.test(value ?? '');
+const names = new Intl.DisplayNames([arabic ? 'ar' : 'en'],{type:'region'});
+const num = value => new Intl.NumberFormat(arabic ? 'ar' : 'en').format(value);
+const sourceById = new Map(packet.sources.map(row=>[row.id,row]));
+const claimById = new Map(packet.claims.map(row=>[row.claim_id,row]));
+const mapData = packet.geography;
+const countryButtons = new Map();
+let active = '';
+named('brand','سِراج | مراجعة الأدبيات','SIRAG | Literature review');
+named('nav-studies','بطاقات الدراسات','Study cards'); named('nav-map','خريطة التغطية','Coverage map'); named('nav-decision','قرار البحث','Research decision');
+named('studies-title','بطاقات الدراسات','Study cards'); named('search-label','بحث في الدراسات','Search studies'); named('clear','إظهار الكل','Show all');
+named('map-title','النطاق الجغرافي للدراسات','Geographic coverage'); named('decision-title','القرار البحثي المقترح','Proposed research decision');
+named('summary-title','محور المراجعة','Review question'); named('choice-label','قرارك','Your decision'); named('note-label','ملاحظتك','Your notes'); named('record','تصدير القرار محليًا','Export decision locally');
+el('title').textContent=packet.title; el('summary').textContent=packet.question;
+el('counts').textContent=t(`${num(packet.studies.length)} دراسة، ${num(packet.claims.length)} نتيجة موثّقة، ${num(mapData.countries.length)} دولة موثّقة`,
+  `${packet.studies.length} studies, ${packet.claims.length} evidence-linked findings, ${mapData.countries.length} verified countries`);
+el('decision-proposal').textContent=packet.decision.text; el('decision-question').textContent=packet.question;
+if(packet.context){
+  const node=el('review-context'); el('summary').textContent=packet.context.synthesis;
+  node.append(make('h3',t('الفجوة المقترحة','Proposed gap')),make('p',packet.context.gap));
+  const steps=make('ol'); for(const item of packet.context.next_steps) steps.append(make('li',item));
+  if(packet.context.next_steps.length) node.append(make('h3',t('من أين تبدأ؟','Where to begin')),steps);
+  const search=make('p',packet.context.search_coverage);search.className='muted';node.append(search);
+}
+const files = [['literature-review.md',t('قسم الدراسات السابقة','Literature section')],['evidence-matrix.csv',t('مصفوفة الأدلة','Evidence matrix')],['references.ris',t('مراجع RIS','RIS references')],['review-record.json',t('سجل المراجعة','Review record')]];
+if (packet.document_status === 'CREATED') files.unshift(['literature-review.docx',t('قسم البحث Word','Word section')]);
+if (packet.geometry_export) files.push(['study-coverage.geojson',t('نطاقات الدراسة GeoJSON','Study coverage GeoJSON')]);
+for (const [url,label] of files) el('files').append(link(label,url));
+const accessLabels = {LINK_ONLY:t('رابط فقط','Link only'),SAVED:t('نسخة محفوظة بإذن','Authorized saved copy'),AWAITING_DOWNLOAD_PERMISSION:t('بانتظار إذن التحميل','Awaiting download permission'),
+  AWAITING_EXACT_DOWNLOAD_APPROVAL:t('بانتظار اعتماد الرابط والحقوق','Awaiting exact URL and rights approval'),RIGHTS_OR_URL_UNVERIFIED:t('حق الحفظ أو الرابط غير موثّق','Save rights or URL unverified'),
+  DOWNLOAD_UNAVAILABLE:t('تعذّر استرجاع PDF','PDF retrieval unavailable'),PDF_HASH_MISMATCH:t('بصمة النسخة مختلفة','Copy fingerprint mismatch'),
+  INVALID_OR_OVERSIZE_PDF:t('الملف غير صالح أو يتجاوز الحجم','Invalid or oversized PDF'),BATCH_SIZE_LIMIT:t('بلغت الدفعة حد الحجم','Batch size limit reached')};
+const stances = {supports:t('يدعم','Supports'),qualifies:t('يقيّد','Qualifies'),contradicts:t('يخالف','Contradicts'),null:t('نتيجة غير حاسمة','Null finding'),context:t('سياق','Context')};
+const detailsPair = (container,name,value) => {container.append(make('dt',name),make('dd',value));};
+const cards = packet.studies.map(study=>{
+  const card=make('article'); card.className='study';
+  card.append(make('h3',study.sources.find(row=>row.title)?.title ?? study.study_id));
+  const cover=study.location.coverage;
+  const scope = {country:t('دولة','Country'),international:t('متعدد الدول','International'),global:t('عالمي','Global'),
+    site:t('موقع','Site'),area:t('منطقة','Area'), 'non-spatial':t('دراسة غير مكانية','Non-spatial')};
+  const where=cover.map(row=>[scope[row.scope],row.place,...row.countries.map(code=>names.of(code))].filter(Boolean).join(' / ')).join(' · ') || t('النطاق المكاني غير موثّق','Study area unverified');
+  const rowScope=make('p',where); rowScope.className='sub';card.append(rowScope);
+  const evidence=make('ul');
+  for(const row of study.evidence){
+    const source=sourceById.get(row.source_id);
+    const line=make('li',`${stances[row.stance]} — ${claimById.get(row.claim_id)?.text ?? ''} `);
+    line.append(external(source?.url) ? link(row.locator,source.url,true) : make('span',row.locator));
+    const page=row.locator.match(/^PDF p\. (\d{1,4})(?!\d)/u);
+    if(page && relPdf(source?.copy.file))
+      line.append(' · ',link(t('صفحة الدليل في النسخة المحلية','Evidence page in the local copy'),`${source.copy.file}#page=${page[1]}`,true));
+    if(row.summary){const note=make('div',row.summary);note.className='muted';line.append(note);}
+    evidence.append(line);
+  }
+  if(study.evidence.length) card.append(evidence);
+  const detail=make('details'); detail.append(make('summary',t('التقييم والمصادر والاستخدام','Appraisal, sources and use')));
+  const dl=make('dl');
+  if(study.design) detailsPair(dl,t('التصميم','Design'),study.design);
+  if(study.relevance_reason) detailsPair(dl,t('الصلة بالسؤال','Relevance'),study.relevance_reason);
+  for(const appraisal of study.appraisal) detailsPair(dl,appraisal.domain,`${appraisal.judgment} — ${appraisal.reason} (${appraisal.locator})`);
+  if(!study.appraisal.length) detailsPair(dl,t('التقييم','Appraisal'),t('غير مكتمل','Pending'));
+  for(const row of cover) detailsPair(dl,t('دليل النطاق','Coverage evidence'),row.locator);
+  for(const id of new Set(study.evidence.map(row=>row.source_id))) {
+    const source=sourceById.get(id); if(!source) continue;
+    const title=make('dt',t('المصدر','Source')), row=make('dd');
+    if(external(source.url)) row.append(link(source.doi ?? t('فتح المصدر','Open source'),source.url,true),' · ');
+    row.append(accessLabels[source.copy.status] ?? source.copy.status);
+    if(relPdf(source.copy.file)) row.append(' · ',link(t('نسخة PDF','PDF copy'),source.copy.file));
+    if(source.copy.rights){
+      row.append(` · ${source.copy.rights.license} · ${source.copy.rights.version}`);
+      if(external(source.copy.rights.evidence_url)) row.append(' · ',link(t('دليل الحقوق','Rights evidence'),source.copy.rights.evidence_url,true));
+    }
+    dl.append(title,row);
+  }
+  detail.append(dl); card.append(detail); el('cards').append(card);
+  return {study,card};
+});
+const unknown = mapData.study_areas.filter(row=>row.status==='UNVERIFIED').length;
+const geographic = mapData.study_areas.flatMap(row=>row.coverage.filter(area=>area.geometry).map(area=>({...area,study_id:row.study_id})));
+const basemap = mapData.basemap?.features ?? [];
+const rivers = mapData.basemap?.rivers ?? [], lakes = mapData.basemap?.lakes ?? [];
+const covered = new Set(mapData.countries.map(c=>c.code));
+const mappedCountryCodes = new Set(basemap.map(feature=>feature.country));
+const unmappedCountries = mapData.countries.filter(country=>!mappedCountryCodes.has(country.code)).length;
+const canvas = el('map'), ctx = canvas.getContext('2d');
+let fitMap = mapData.basemap?.initial_view !== 'world';
+const mapResolution = fitMap ? 1 : 2;
+if(!fitMap){
+  const coverage=el('coverage');
+  coverage.classList.add('world-map');
+  document.querySelector('main').prepend(coverage);
+  canvas.width=720*mapResolution;
+  canvas.height=360*mapResolution;
+}
+canvas.setAttribute('aria-label',t('خريطة توثيق نطاق الدراسات','Map of documented study coverage'));
+el('map-note').textContent = [
+  t('التظليل يبيّن الدول التي شملت الدراسات مواقع فيها.','Shading identifies countries with documented study locations.'),
+  unknown && t(`${num(unknown)} دراسة بلا نطاق موثّق.`,`${unknown} studies have unverified coverage.`),
+  unmappedCountries && t(`${num(unmappedCountries)} دولة موثّقة بلا حدود متاحة للخريطة.`,`Boundaries are unavailable for ${unmappedCountries} documented countries.`)
+].filter(Boolean).join(' ');
+if(!basemap.length && !geographic.length) canvas.hidden=true;
+else {
+  const legend = [];
+  if(basemap.some(row=>covered.has(row.country))) legend.push(['country',t('دولة مذكورة في الأدلة','Country documented')]);
+  if(geographic.some(row=>row.geometry.type!=='Point')) legend.push(['area',t('نطاق دراسة','Study area')]);
+  if(geographic.some(row=>row.geometry.type==='Point')) legend.push(['site',t('موقع موثّق','Documented site')]);
+  if(rivers.length) legend.push(['river',t('أنهار','Rivers')]);
+  if(lakes.length) legend.push(['lake',t('بحيرات','Lakes')]);
+  for(const [kind,text] of legend){const entry=make('span');const key=make('i');key.className=kind;entry.append(key,text);el('legend').append(entry);}
+  el('map-provenance').textContent=[t('إسقاط أسطواني متساوي التباعد، إحداثيات WGS 84','Equirectangular projection, WGS 84 coordinates'),
+    mapData.basemap?.source,mapData.basemap?.license,mapData.basemap?.scale].filter(Boolean).join(' · ');
+  el('map-view').hidden=false;
+  el('map-view').addEventListener('click',()=>{fitMap=!fitMap;draw();});
+}
+for(const country of mapData.countries){
+  const button=make('button',`${names.of(country.code)} (${num(country.study_ids.length)})`);
+  button.type='button'; button.addEventListener('click',()=>{active=active===country.code?'':country.code; refresh();});
+  countryButtons.set(country.code,button); el('countries').append(button);
+}
+const project = ([x,y]) => [(x+180)*2,(90-y)*2];
+function mapTransform(){
+  if(!fitMap)return;
+  const shapes=[...basemap.filter(row=>covered.has(row.country) && (!active || row.country===active)),
+    ...geographic.filter(row=>!active || row.countries.includes(active))];
+  let minX=720,minY=360,maxX=0,maxY=0;
+  for(const {geometry} of shapes){
+    const positions=geometry.type==='Point'?[geometry.coordinates]:geometry.type==='Polygon'?geometry.coordinates.flat():geometry.coordinates.flat(2);
+    for(const point of positions){const [x,y]=project(point);minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);}
+  }
+  if(maxX<minX || maxY<minY)return;
+  const scale=Math.max(1,Math.min(6,650/Math.max(maxX-minX,1),290/Math.max(maxY-minY,1)));
+  if(scale>1) ctx.transform(scale,0,0,scale,360-(minX+maxX)/2*scale,180-(minY+maxY)/2*scale);
+}
+function polygons(shape,fill,stroke,width){
+  const multi=shape.type==='Polygon'?[shape.coordinates]:shape.coordinates;
+  ctx.beginPath();
+  for(const polygon of multi) for(const ring of polygon){
+    ring.forEach((point,i)=>{const xy=project(point); if(i===0)ctx.moveTo(...xy);else ctx.lineTo(...xy);});ctx.closePath();
+  }
+  ctx.fillStyle=fill; ctx.fill('evenodd'); ctx.strokeStyle=stroke; ctx.lineWidth=width;ctx.stroke();
+}
+function draw(){
+  if(!ctx || canvas.hidden)return;
+  el('map-view').textContent=fitMap ? t('عرض العالم','Show world') : t('تقريب نطاق التغطية','Fit documented coverage');
+  ctx.setTransform(mapResolution,0,0,mapResolution,0,0);
+  ctx.fillStyle='#d7eaf3';ctx.fillRect(0,0,720,360);ctx.beginPath();
+  mapTransform();
+  const scale=ctx.getTransform().a/mapResolution;
+  for(let x=0;x<=720;x+=60){ctx.moveTo(x,0);ctx.lineTo(x,360);}
+  for(let y=0;y<=360;y+=60){ctx.moveTo(0,y);ctx.lineTo(720,y);}
+  ctx.strokeStyle='#c7e0eb';ctx.lineWidth=.65/scale;ctx.stroke();
+  for(const row of basemap){const shaded=covered.has(row.country); polygons(row.geometry,row.country===active?'#6da054':shaded?'#b2cf9f':'#e0e6dc','#789184',.7/scale);}
+  if(rivers.length){
+    ctx.beginPath();
+    for(const row of rivers) for(const line of row.geometry.coordinates){
+      line.forEach((point,i)=>{const xy=project(point);if(i===0)ctx.moveTo(...xy);else ctx.lineTo(...xy);});
+    }
+    ctx.strokeStyle='#78a7be';ctx.lineWidth=.55/scale;ctx.stroke();
+  }
+  for(const row of lakes) polygons(row.geometry,'#c1ddea','#749eae',.55/scale);
+  for(const row of geographic){
+    if(active && !row.countries.includes(active))continue;
+    if(row.geometry.type==='Point'){
+      const xy=project(row.geometry.coordinates);ctx.beginPath();ctx.arc(...xy,4/scale,0,Math.PI*2);
+      ctx.fillStyle='#b26835';ctx.fill();ctx.strokeStyle='#522d18';ctx.lineWidth=1/scale;ctx.stroke();
+    }else polygons(row.geometry,'#79aaa488','#2d6563',1.6/scale);
+  }
+}
+function refresh(){
+  const query=el('search').value.trim().toLowerCase(); let count=0;
+  for(const {card,study} of cards){
+    const match=!active || study.location.coverage.some(row=>row.countries.includes(active));
+    card.hidden=!match || !card.textContent.toLowerCase().includes(query);if(!card.hidden)count++;
+  }
+  countryButtons.forEach((button,code)=>button.setAttribute('aria-pressed',String(active===code)));
+  el('count').textContent=t(`${num(count)} من ${num(cards.length)} دراسة`,`${count} of ${cards.length} studies`);draw();
+}
+el('search').addEventListener('input',refresh);el('clear').addEventListener('click',()=>{active='';el('search').value='';refresh();});refresh();
+for(const [value,text] of [['',t('اختر قرارًا','Choose a decision')],['accept',t('أعتمد','Accept')],['revise',t('أطلب تعديلًا','Request revision')],['defer',t('أؤجل','Defer')]]){
+  const option=make('option',text);option.value=value;el('choice').append(option);
+}
+el('decision-form').addEventListener('submit', event=>{
+  event.preventDefault();
+  const data={review_sha256:packet.review_sha256,objective_id:packet.objective_id,decision:el('choice').value,
+    claim_ids:packet.decision.claim_ids,note:el('note').value.trim(),recorded_at:new Date().toISOString()};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  const save=make('a');save.href=url;save.download='literature-decision.json';save.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  el('feedback').textContent=t('تم تجهيز ملف القرار المحلي.','Local decision file is ready.');
+});
+</script>
+</html>

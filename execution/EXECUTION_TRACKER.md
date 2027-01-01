@@ -1,5 +1,14 @@
 # V10 execution working tracker
 
+## Offline world coverage for literature reviews
+
+Both literature entry points render the same world view and retain the coverage zoom. The local HTML draws the water background, country boundaries, rivers and opaque lakes in that order. Context boundaries do not count as study coverage. When a finding locates its evidence by PDF page and the package contains the approved copy, the card opens the matching local page.
+
+- `PASS` for the international vegetation and land-surface-temperature trial. Six studies covered eight countries and supported seven findings across eleven evidence links. All six source copies matched their inspected DOI and file digest after retrieval. The injected unsupported claim blocked the paragraph and Research receipt. The independent CLI reproduced the evidence audit.
+- `PASS` for the 110 focused runtime tests. Chrome verified the world view, country filters, local evidence links and map pixels on an offline package. The exported DOCX was inspected in LibreOffice. The original basemap shapefiles were read locally. Hydrography remains restricted to the local research package by its supplied metadata.
+- The official local runtime includes a public-domain Natural Earth world basemap by default. An authorized project basemap can replace it. The release contains software and public map layers.
+- `PASS` after installing the extracted framework as a self-contained Codex project skill. The direct Arabic shortcut via the installed CLI and Research via installed MCP stdio produced matching packages for the six-study trial. Chrome rendered both offline with the same world map and filters. The installed direct route rejected an unsupported finding.
+
 ## Fixed bilingual diagnostic color key — 2026-12-27
 
 `red-comments` generates one independent first section with the same Arabic–English key for all manuscripts, including a zero-finding audit. The key retains all thirteen categories, direction-specific labels, parallel examples, and two-language instructions. The exact marked citation and its comment heading use burnt orange `#A84300`; methodology and scientific hedging use slate `#334155`.
@@ -29,6 +38,10 @@ Executed locally from baseline `main @ 40b8b3cf` (`v4.7.0`, working tree clean).
 ## Literature Review Assistant
 
 Version 1.0.0 passed [local Windows acceptance](LRA/WINDOWS_ACCEPTANCE_AR.md). Linux and the optional licensed session are deferred to P15; see the [atomic task ledger](LRA/TASKS.json).
+
+The one-theme pilot shares its implementation across standalone LRA, the direct literature shortcut and the Research stage. The synthetic Arabic scenario compares two conflicting findings, traces two references by DOI or repository URL and passage locator, and holds an abstract-only record outside the paragraph. The proposed decision is bound to the Research objective. The tests also reject a changed claim, unsupported draft prose, missing appraisal and mismatched identifiers. [Entry points and input contract](../integrations/literature-review-assistant/references/sirag-integration.md#one-evidence-bound-theme) · [Research integration test](../tests/integration/lra-research-wiring.test.mjs)
+
+The same entry points now generate versioned researcher folders after the evidence gate. The offline index combines appraisal, source access and custody, comparison summaries, geographic coverage and a locally exported decision. Geography tests distinguish a six-country scope from author affiliation and absent geometry. Controlled retrieval tests bind saving rights, version, exact URL and consent to the copied bytes. [Researcher folder contract](../integrations/literature-review-assistant/references/sirag-integration.md#researcher-folder)
 
 ## P15 — Arabic vocalization, source registry and citation audit
 

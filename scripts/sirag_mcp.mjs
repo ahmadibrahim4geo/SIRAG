@@ -50,6 +50,7 @@ import {
   executeResearchLiteratureWithLra,
   inspectSkillAndIntegrationInventory,
   resolveModeStageExecutables,
+  runLiteratureTheme,
 } from "../core/role-router/integration-bridge.mjs";
 import { checkTermConsistency } from "./multilingual.mjs";
 import { academicEvidenceAudit, auditAiResearchFailureModes, auditClaimRegistryGate, auditStudyEvidence, buildInWritingClaimRegistry, detectClaimStrengthDrift, evaluateReReviewGoalpostGuard } from "./academic_evidence.mjs";
@@ -1459,6 +1460,22 @@ function requireV10McpPath(args,raw,action,{directory=false}={}){
  }
 }
 
+function scopeLiteraturePackage(args, delivery) {
+  if (delivery == null) return delivery;
+  const root = delivery.project_root;
+  if (typeof root !== "string" || !path.isAbsolute(root)) throw Error("Absolute literature project root required");
+  // Check the destination even when the project is the authorized workspace root.
+  const destination = path.join(root,"Literature_Review");
+  resolveContainedPath(destination,{mustExist:false,allowTemp:args.allow_temp === true});
+  requireV10McpPath(args,destination,"write");
+  if (delivery.basemap?.path) {
+    resolveContainedPath(delivery.basemap.path,{mustExist:true,allowTemp:args.allow_temp === true});
+    requireV10McpPath(args,delivery.basemap.path,"read");
+  }
+  if (delivery.contract?.network_policy === "ALLOW" && delivery.source_copies?.length) requireV10McpAction(args,"download");
+  return delivery;
+}
+
 // Reduce the effective child public grants to the intersection of every opted-in contract.
 function narrowMcpPublicContract(args,child){
  const parents=v10McpContracts(args);
@@ -1663,11 +1680,13 @@ export async function callMcpTool(name, args = {}) {
         if (act === "research_lra_stage") {
           const req = { ...(args.spec.request ?? {}) };
           if (req.folder) req.folder = resolveContainedPath(req.folder, { mustExist: true, directory: true, allowTemp: args.allow_temp === true });
+          if (req.action === "theme") req.package = scopeLiteraturePackage(args,req.package);
           return await executeResearchLiteratureWithLra(args.spec.handoff, req);
         }
         if (act === "integration_preflight") return await executeCompatibilityPreflight(args.spec.record, args.spec.review ?? {});
         if (act === "repository_discovery") return await executeRepositoryCatalogDiscovery(args.spec.query ?? "");
         if (act === "accountability_report") return buildExecutionAccountabilityReport(args.spec.ledger, args.spec.receipts ?? []);
+        if (act === "literature_theme") return await runLiteratureTheme(args.spec.theme,undefined,scopeLiteraturePackage(args,args.spec.package));
         throw Error(`UNSUPPORTED_ACTION: ${act}`);
       }
       return args.spec.study_evidence === undefined ? academicEvidenceAudit(args.spec) : auditStudyEvidence(args.spec.study_evidence);

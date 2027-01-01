@@ -61,6 +61,42 @@ def check(output):
                 raise ValueError('Runtime FTS smoke test failed')
             evidence = {'sha256': expected['sha256'], 'members': len(expected['members']),
                         'protocol': 'PASS', 'local_custody_and_arabic_fts':'PASS'}
+            fixture = subprocess.run(
+                ['node', '--input-type=module', '-e',
+                 'const {literatureThemeFixture} = await import(process.argv[1]); '
+                 'console.log(JSON.stringify(literatureThemeFixture()));',
+                 (root / 'tests/fixtures.mjs').as_uri()],
+                check=True, capture_output=True, encoding='utf-8', timeout=15,
+            )
+            theme = json.loads(fixture.stdout)
+            reviewed = smoke(cli, 'theme', {'spec': theme})
+            if reviewed['status'] != 'PASS' or reviewed['decision']['kind'] != 'validate-locally':
+                raise ValueError('Packaged literature theme failed')
+            theme['draft_text'] = reviewed['paragraph']['text'] + ' The method transfers to every region.'
+            blocked = smoke(cli, 'theme', {'spec': theme})
+            if blocked['status'] != 'PARTIAL' or blocked['markdown'] is not None:
+                raise ValueError('Packaged theme accepted an unregistered finding')
+            evidence['literature_theme_and_draft_gate'] = 'PASS'
+            del theme['draft_text']
+            project_folder = stage / 'researcher-project'
+            project_folder.mkdir()
+            project_root = str(project_folder.resolve())
+            packaged = smoke(cli, 'theme', {'spec': theme, 'package': {'project_root': project_root,
+                'contract': {'project_root': project_root, 'mode': 'EXECUTE_LOCAL', 'network_policy': 'DENY',
+                             'source_policy': 'PROVIDED_ONLY', 'permissions': {'write': True}}}})
+            delivery = project_folder / packaged['package']['folder']
+            receipt = json.loads((delivery / 'manifest.json').read_text(encoding='utf-8'))
+            record = json.loads((delivery / 'review-record.json').read_text(encoding='utf-8'))
+            basemap = record['geography']['basemap']
+            if 'index.html' not in receipt['files'] or any(sha((delivery / name).read_bytes()) != digest
+                                                             for name, digest in receipt['files'].items()):
+                raise ValueError('Packaged literature deliverable failed manifest verification')
+            if (basemap['initial_view'] != 'world' or not basemap['source'].startswith('Natural Earth')
+                    or len(basemap['features']) != 177 or not basemap['rivers'] or not basemap['lakes']
+                    or record['geography']['issues']):
+                raise ValueError('Packaged offline world basemap failed')
+            evidence['researcher_package'] = 'PASS'
+            evidence['offline_world_basemap'] = 'PASS'
             if integrated:
                 result = smoke(cli,'sirag-inspect')
                 expected_hashes = json.loads((root/'schemas/sirag-mcp-lock.json').read_text(encoding='utf-8'))

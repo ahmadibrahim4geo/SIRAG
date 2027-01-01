@@ -14,14 +14,21 @@ VERSION = RELEASE['version']
 DEPENDENCIES = (
     'core/scope-contracts/policy-v10.json',
     'core/scope-contracts/policy-v10.mjs',
+    'scripts/academic_docx.py',
+    'scripts/academic_docx_styles.py',
     'scripts/core.mjs',
+    'scripts/create_academic_docx.py',
     'scripts/crossref.mjs',
     'scripts/csl_processor.mjs',
+    'scripts/docx_review.py',
+    'scripts/extract_style_profile.py',
     'scripts/references.mjs',
     'scripts/research.mjs',
     'scripts/research_io.py',
+    'scripts/rigor_to_docx.py',
     'scripts/source_index_and_ocr.py',
     'scripts/systematic_review_flow.mjs',
+    'templates/academic-documents/profiles.json',
 )
 
 

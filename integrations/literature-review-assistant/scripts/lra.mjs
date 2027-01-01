@@ -10,6 +10,7 @@ import {checkIdentity, citationNetwork, clusterSourceIndependence, exportReferen
 import {analyzeContradictions, appraisalProfile, assembleChapter, auditDeepResearchClaims, auditEvidence, buildSubQuestionMatrix, checkAppraisals, checkExtractions, compareReviews,
   deepComparativeSynthesis, fixedEffect, gapMatrix, planCounterEvidencePass, thematicSynthesis} from './evidence.mjs';
 import {connectSirag, currentSession, integratedChapter, integratedDiscovery, integratedRoleReceipt, sessionBinding} from './sirag-adapter.mjs';
+import {completeLiteratureTheme} from './research-package.mjs';
 
 const script = name => fileURLToPath(new URL(name, import.meta.url));
 const maximumInput = 30_000_000;
@@ -163,6 +164,7 @@ const operations = {
   'meta-analysis': input => fixedEffect(input.spec),
   update: input => compareReviews(input.before,input.after),
   chapter: input => assembleChapter(input.spec),
+  theme: input => completeLiteratureTheme(input.spec,input.package),
   export: input => { authorize(input.contract,'export'); return exportReferences(input.records,input.options); },
   restore: input => { authorize(input.contract,'read'); return restoreReferenceExport(input.spec); },
   csv: input => { authorize(input.contract,'export'); return {csv:matrixCsv(input.rows,input.columns)}; },
@@ -196,7 +198,7 @@ async function runWithSirag(callback) {
 
 export async function main(args) {
   if (!args.length || args.includes('--help') || args.includes('-h')) {
-    console.log(`Literature Review Assistant ${VERSION}\nUsage: node lra.mjs <command> [input.json|-]\nCommands: ${Object.keys(operations).join(', ')}\nJSON goes to stdout. An exact write-approved save_result path writes a fresh checkpoint.\nDiscovery plans are offline. Only search, resume, open-access, resolve-identity and sirag-search can connect to providers.`);
+    console.log(`Literature Review Assistant ${VERSION}\nUsage: node lra.mjs <command> [input.json|-]\nCommands: ${Object.keys(operations).join(', ')}\nJSON goes to stdout. An exact write-approved save_result path writes a fresh checkpoint.\nTheme delivery can retrieve exact rights-reviewed PDFs after separate network, download and save permissions.`);
     return;
   }
   const [command, file, ...extra] = args;

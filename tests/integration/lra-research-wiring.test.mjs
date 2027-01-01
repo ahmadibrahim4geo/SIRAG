@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
@@ -23,6 +23,8 @@ import {
   resolveModeStageExecutables,
 } from "../../core/role-router/integration-bridge.mjs";
 import { callMcpTool } from "../../scripts/sirag_mcp.mjs";
+import { literatureThemeFixture } from "../../integrations/literature-review-assistant/tests/fixtures.mjs";
+import { digest } from "../../integrations/literature-review-assistant/scripts/contracts.mjs";
 
 function makeApprovedHandoff({ network_approved = false, policy = "local_only", include_literature = true } = {}) {
   const bp = createResearchBlueprint({
@@ -52,6 +54,123 @@ function makeStreamJsonResponse(obj, status = 200) {
     headers: { "content-type": "application/json", "content-length": String(bytes.length) },
   });
 }
+
+test("Research and direct literature routes produce the same appraised and cited theme", async () => {
+  const spec = literatureThemeFixture();
+  const handoff = makeApprovedHandoff();
+  const run = await callMcpTool("sirag_audit_academic_evidence", {
+    spec: { action: "research_lra_stage", handoff, request: { action: "theme", spec } },
+  });
+  assert.equal(run.status, "EXECUTED_PASS");
+  assert.equal(run.receipt.stage_id, "data_and_evidence_gate");
+  assert.equal(run.lra_output.blueprint_sha256, handoff.approved_blueprint_sha256);
+  assert.equal(run.lra_output.decision.objective_id, "OBJ-01");
+
+  const direct = await callMcpTool("sirag_audit_academic_evidence", { spec: { action: "literature_theme", theme: spec } });
+  const cli = spawnSync(process.execPath, [path.join(REPO_ROOT, "integrations/literature-review-assistant/scripts/lra.mjs"), "theme", "-"], {
+    input: JSON.stringify({ spec }), encoding: "utf8",
+  });
+  assert.equal(cli.status, 0, cli.stderr);
+  const { blueprint_sha256, ...sharedOutput } = run.lra_output;
+  assert.deepEqual(sharedOutput, direct);
+  assert.deepEqual(JSON.parse(cli.stdout), direct);
+  assert.match(direct.markdown, /https:\/\/doi\.org\/10\.0000\/sirag-synthetic-a/u);
+  assert.match(direct.markdown, /https:\/\/example\.org\/sirag-synthetic-b/u);
+  assert.doesNotMatch(direct.markdown, /synthetic-c/u);
+  assert.equal(direct.claims[0].evidence[1].stance, "contradicts");
+  assert.equal(direct.claims[0].evidence[0].locator, "ص 4، النتائج");
+  assert.equal(direct.study_rows[2].status, "NO_REVIEWED_CLAIM_LINK");
+
+  for (const draft_text of [direct.paragraph.text + " وتنجح الطريقة في كل الأقاليم.", direct.paragraph.text.replace("بانخفاض", "بارتفاع")]) {
+    const blocked = await executeResearchLiteratureWithLra(handoff, { action: "theme", spec: { ...spec, draft_text } });
+    assert.equal(blocked.status, "PARTIAL");
+    assert.equal(blocked.receipt, null);
+    assert.equal(blocked.lra_output.markdown, null);
+    assert.ok(blocked.lra_output.issues.some(issue => issue.code === "THEME_DRAFT_DOES_NOT_MATCH_REVIEWED_TEXT"));
+  }
+  await assert.rejects(executeResearchLiteratureWithLra(handoff, { action: "theme", spec: { ...spec, objective_id: "OUT-OF-SCOPE" } }), /approved Research objective/u);
+});
+
+test("Both literature routes create versioned project packages with the same geographic contract", async () => {
+  const root = mkdtempSync(path.join(os.tmpdir(),"sirag-literature-package-"));
+  try {
+    const spec = literatureThemeFixture();
+    const first = spec.ledger.claims[0].evidence[0];
+    const naturalEarth = JSON.parse(readFileSync(new URL("../fixtures/natural-earth-countries.geojson",import.meta.url),"utf8"));
+    const egypt = naturalEarth.features.find(row => row.properties.ADM0_A3 === "EGY");
+    const delivery = {project_root:root, contract:{project_root:root,source_policy:"PROVIDED_ONLY",network_policy:"DENY",
+      mode:"EXECUTE_LOCAL",permissions:{write:true}}, study_locations:[
+      {...first,basis:"study-area",scope:"international",countries:["EG","IN","US","CN","ZA","SA"],reviewed:true},
+      {...first,basis:"study-area",scope:"site",countries:["EG"],reviewed:true,geometry_reviewed:true,
+        geometry_source:"synthetic known-answer coordinates",crs:"EPSG:4326",geometry:{type:"Point",coordinates:[31,30]}},
+      {...first,basis:"author-affiliation",scope:"country",countries:["FR"],reviewed:true},
+      {...first,basis:"study-area",scope:"area",countries:["EG"],reviewed:true,geometry_reviewed:true,
+        geometry_source:"synthetic invalid CRS fixture",crs:"UNKNOWN",geometry:egypt.geometry},
+    ],basemap:{source:"Natural Earth v5.1.2 repository test excerpt",license:"Public domain",scale:"1:110,000,000",
+      crs:"EPSG:4326",approved_for_local_package:true,initial_view:"world",
+      features:[{country:"EG",geometry:egypt.geometry},{country:null,geometry:egypt.geometry}],
+      rivers:[{geometry:{type:"LineString",coordinates:[[31,24],[31,31]]}}],
+      lakes:[{geometry:{type:"Polygon",coordinates:[[[30,24],[32,24],[32,25],[30,25],[30,24]]]}}]}};
+    const direct = await callMcpTool("sirag_audit_academic_evidence",{allow_temp:true,
+      spec:{action:"literature_theme",theme:spec,package:delivery}});
+    const researcher = await callMcpTool("sirag_audit_academic_evidence",{allow_temp:true,
+      spec:{action:"research_lra_stage",handoff:makeApprovedHandoff(),request:{action:"theme",spec,package:delivery}}});
+    assert.equal(researcher.status,"EXECUTED_PASS");
+    assert.notEqual(direct.package.folder,researcher.lra_output.package.folder);
+    const load = (out,name) => readFileSync(path.join(root,out.package.folder,name));
+    const packet = JSON.parse(load(direct,"review-record.json"));
+    assert.deepEqual(packet.geography.countries.map(country=>country.code),["CN","EG","IN","SA","US","ZA"]);
+    assert.equal(packet.geography.study_areas[0].coverage[0].geometry,null);
+    assert.equal(packet.geography.study_areas[2].status,"UNVERIFIED");
+    assert.equal(packet.geography.issues[0].code,"UNVERIFIED_STUDY_AREA");
+    assert.equal(packet.geography.issues[1].code,"GEOMETRY_NOT_MAPPED");
+    assert.deepEqual(JSON.parse(load(direct,"study-coverage.geojson")).features.map(row=>row.geometry),[{type:"Point",coordinates:[31,30]}]);
+    assert.equal(packet.geography.basemap.features[0].country,"EG");
+    assert.equal(packet.geography.basemap.features[1].country,null);
+    assert.equal(packet.geography.basemap.initial_view,"world");
+    assert.equal(packet.geography.basemap.rivers[0].geometry.type,"MultiLineString");
+    assert.equal(packet.geography.basemap.lakes[0].geometry.type,"Polygon");
+    assert.deepEqual(JSON.parse(load(researcher.lra_output,"review-record.json")),packet);
+    for (const [name, sha] of Object.entries(JSON.parse(load(direct,"manifest.json")).files)) assert.equal(digest(load(direct,name)),sha);
+    assert.match(load(direct,"index.html").toString(),/Study cards/u);
+    const failed = await callMcpTool("sirag_audit_academic_evidence",{allow_temp:true,
+      spec:{action:"literature_theme",theme:{...spec,draft_text:"Unsupported prose."},package:delivery}});
+    assert.equal(failed.status,"PARTIAL");
+    assert.equal(readdirSync(path.join(root,"Literature_Review")).length,2);
+  } finally { rmSync(root,{recursive:true,force:true}); }
+});
+
+test("Source-copy rights and exact consent are checked before any retrieval", async () => {
+  const root = mkdtempSync(path.join(os.tmpdir(),"sirag-literature-consent-"));
+  try {
+    const spec = literatureThemeFixture();
+    const handoff = makeApprovedHandoff({network_approved:true,policy:"hybrid"});
+    const bytes = Buffer.from("%PDF-1.7\nsynthetic retrieval fixture\n%%EOF\n");
+    const source_copies = [{source_id:"source-a",url:"https://example.org/synthetic.pdf",expected_sha256:digest(bytes),
+      rights:{license:"CC BY 4.0",version:"published",evidence_url:"https://example.org/license",locator:"Test rights locator",
+        rights_checked_by:"test",public_access:true,save_allowed:true}}];
+    const contract = {project_root:root,source_policy:"HYBRID",network_policy:"ALLOW",mode:"HYBRID",
+      query_contains_private_data:false,permissions:{write:true,download:true,save_retrieved:true}};
+    let fetches = 0;
+    const deliver = (policy, sources = source_copies, approved = handoff) => executeResearchLiteratureWithLra(approved,{action:"theme",spec,
+      package:{project_root:root,contract:policy,source_copies:sources}},{fetchPdf:async () => { fetches++; return bytes; }});
+    const pending = (await deliver(contract)).lra_output.package.source_copies[0];
+    assert.equal(pending.status,"AWAITING_EXACT_DOWNLOAD_APPROVAL");
+    const approved = {...contract,approved_downloads:[pending.approval_sha256]};
+    const noNetwork = (await deliver(approved,source_copies,makeApprovedHandoff())).lra_output.package.source_copies[0];
+    assert.equal(noNetwork.status,"AWAITING_DOWNLOAD_PERMISSION");
+    const altered = (await deliver(approved,[{...source_copies[0],url:"https://example.org/other.pdf"}])).lra_output.package.source_copies[0];
+    assert.equal(altered.status,"AWAITING_EXACT_DOWNLOAD_APPROVAL");
+    const withheld = (await deliver(approved,[{...source_copies[0],rights:{...source_copies[0].rights,save_allowed:false}}])).lra_output.package.source_copies[0];
+    assert.equal(withheld.status,"RIGHTS_OR_URL_UNVERIFIED");
+    assert.equal(fetches,0);
+    const delivered = (await deliver(approved)).lra_output.package;
+    assert.equal(fetches,1);
+    const receipt = delivered.source_copies[0];
+    assert.equal(receipt.status,"SAVED");
+    assert.deepEqual(readFileSync(path.join(root,delivered.folder,receipt.file)),bytes);
+  } finally { rmSync(root,{recursive:true,force:true}); }
+});
 
 test("Inventory cleanly separates 61 instruction_file skills, 3 executable_tool integrations, and 13 reference_only integrations", () => {
   const inv = inspectSkillAndIntegrationInventory();

@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {checkIdentity, citationNetwork, exportReferences, importReferences, matrixCsv, migrateCsv, parseCsv, publicLink,
   reconcileRecords, screening} from '../scripts/records.mjs';
-import {appraisalProfile, assembleChapter, auditEvidence, checkAppraisals, checkExtractions, compareReviews,
+import {appraisalProfile, assembleChapter, auditEvidence, buildLiteratureTheme, checkAppraisals, checkExtractions, compareReviews,
   fixedEffect, gapMatrix, thematicSynthesis} from '../scripts/evidence.mjs';
-import {chapterFixture, fileId, fileSha, fixedFixture, flowFixture, ledgerFixture, primary} from './fixtures.mjs';
+import {chapterFixture, fileId, fileSha, fixedFixture, flowFixture, ledgerFixture, literatureThemeFixture, primary} from './fixtures.mjs';
 
 const original = {route:'A',title:'رسالة أصلية',external_id:'a',year:2012,authors:['باحث']};
 const checked = {...original,locator:'title page',checked_at:'2026-12-14'};
@@ -178,6 +178,36 @@ test('inline missing citation leaves explicit parity issue', () => {
   const c=chapterFixture();c.paragraphs[0].text='No citation';assert.ok(assembleChapter(c).issues.some(i=>i.code==='INLINE_CITATION_MISMATCH'));
 });
 test('valid Arabic chapter includes its bibliography', () => assert.match(assembleChapter(chapterFixture()).markdown,/## المراجع/));
+test('chapter refuses unregistered prose even when all declared evidence and citations are valid', () => {
+  const chapter = chapterFixture();
+  chapter.paragraphs[0].text += ' وتصلح النتيجة لجميع المدارس.';
+  const result = assembleChapter(chapter);
+  assert.equal(result.markdown, null);
+  assert.ok(result.issues.some(issue => issue.code === 'UNREGISTERED_PARAGRAPH_TEXT'));
+});
+
+const rejectedThemes = [
+  ['missing appraisal', spec => spec.appraisals.pop(), 'THEME_APPRAISAL_REQUIRED'],
+  ['wrong DOI', spec => { spec.identity_observations[0].doi = '10.0000/other'; }, 'THEME_REFERENCE_IDENTITY'],
+  ['wrong link without DOI', spec => { spec.identity_observations[1].url = 'https://example.org/other'; }, 'THEME_REFERENCE_IDENTITY'],
+  ['missing locator', spec => { spec.ledger.claims[0].evidence[0].locator = 'صفحة غير موجودة'; }, 'UNVERIFIED_EVIDENCE'],
+  ['claim edited after review', spec => { spec.ledger.claims[0].claim_text += ' في كل الأقاليم.'; }, 'THEME_EXACT_CLAIM_REVIEW_REQUIRED'],
+  ['underlying report was only an abstract', spec => { spec.ledger.reports[0].access_level = 'abstract'; }, 'THEME_INSPECTED_TEXT_REQUIRED'],
+  ['overstated access', spec => { spec.ledger.assets[0].inspected_scope = 'partial'; }, 'THEME_INSPECTED_TEXT_REQUIRED'],
+  ['counter finding omitted from final text', spec => spec.ledger.claims.pop(), 'THEME_COUNTER_FINDING_NOT_WRITTEN'],
+];
+for (const [label, mutate, code] of rejectedThemes) {
+  test(`literature theme with ${label} returns no paragraph or research decision`, () => {
+    const spec = literatureThemeFixture();
+    mutate(spec);
+    const result = buildLiteratureTheme(spec);
+    assert.equal(result.status, 'PARTIAL');
+    assert.equal(result.markdown, null);
+    assert.equal(result.paragraph, null);
+    assert.equal(result.decision, null);
+    assert.ok(result.issues.some(issue => issue.code === code));
+  });
+}
 test('fixed effect known answer and sensitivity', () => {
   const r=fixedEffect(fixedFixture());assert.equal(r.estimate,2);assert.equal(r.Q,2);assert.equal(r.I2_percent,50);
   assert.ok(Math.abs(r.standard_error-Math.sqrt(0.5))<1e-10);assert.deepEqual(r.leave_one_out.map(row=>row.estimate),[3,1]);

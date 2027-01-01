@@ -4,7 +4,7 @@ import {fingerprint, isoDate, present, requireThat, runtime, stableId} from './c
 const {normalizeDoi, normalizeText, safeCsvCell} = await import(pathToFileURL(runtime('scripts/research.mjs')));
 const {exportReferences, citationNetwork, restoreReferenceExport} = await import(pathToFileURL(runtime('scripts/references.mjs')));
 const {reviewFlow} = await import(pathToFileURL(runtime('scripts/systematic_review_flow.mjs')));
-export {citationNetwork, exportReferences, restoreReferenceExport};
+export {citationNetwork, exportReferences, normalizeDoi, restoreReferenceExport};
 
 export function publicLink(value) {
   try {

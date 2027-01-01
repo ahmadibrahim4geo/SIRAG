@@ -1,0 +1,27 @@
+{
+  "producer": "Natural Earth",
+  "distribution": "Natural Earth vector v5.1.2",
+  "license": "Public domain",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "crs": "OGC:CRS84, longitude/latitude WGS 84",
+  "scale": "1:110,000,000",
+  "scope": "Generalized world basemap. Natural Earth default de facto boundaries. Small territories may lack a polygon at this scale.",
+  "transform": "Retain original geometry and ISO_A2, falling back to ISO_A2_EH when valid. Retain all source features. Clamp only floating point overshoots at geographic limits and split polar closure through the South Pole if needed. Remove unrelated attributes.",
+  "layers": {
+    "admin_0_countries": {
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/f1890d9f152c896d250a77557a5751a93d494776/geojson/ne_110m_admin_0_countries.geojson",
+      "upstream_sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+      "features": 177
+    },
+    "rivers_lake_centerlines": {
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/f1890d9f152c896d250a77557a5751a93d494776/geojson/ne_110m_rivers_lake_centerlines.geojson",
+      "upstream_sha256": "55aa4497405afc07cdc931b7fbe062c4d6693ba2a550c0d24899953f5d507c8d",
+      "features": 13
+    },
+    "lakes": {
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/f1890d9f152c896d250a77557a5751a93d494776/geojson/ne_110m_lakes.geojson",
+      "upstream_sha256": "eb02ecc86c82004fccbf979058bfabbbd6c2d07968c7844d38eb1c9152d2ffc9",
+      "features": 24
+    }
+  }
+}

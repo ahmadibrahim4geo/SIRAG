@@ -32,3 +32,7 @@ Preserve source titles and authors in their original language; use the multiling
 See [Reference workflows](../../docs/REFERENCE_WORKFLOWS.md).
 
 For executable review protocols, source custody, claim matrices and chapter delivery, use the [Literature Review Assistant](../../integrations/literature-review-assistant/SKILL.md) when installed. Keep the current SIRAG session and canonical reference and evidence IDs.
+
+For a requested theme, use the [same appraisal-to-paragraph workflow](../../integrations/literature-review-assistant/references/sirag-integration.md) in `/SIRAG litreview` or within `/SIRAG research`. Treat its decision as a proposal bound to the requested objective and reviewed evidence.
+
+When there is an authorized researcher folder, automatically deliver the [researcher package](../../integrations/literature-review-assistant/references/sirag-integration.md#researcher-folder) after the theme check. Extract study geography from reviewed source passages, distinguish the study area from affiliations, and populate country-level coverage or verified site geometry at the available level. Add article copies only after exact download and saving permissions are recorded.

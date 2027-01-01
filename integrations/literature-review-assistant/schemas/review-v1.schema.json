@@ -90,7 +90,7 @@
     "ClaimEvidence": {
       "type":"object","required":["study_id","report_id","file_sha256","locator","evidence_text","stance","access_level","reviewed","support_summary","verified_by_kind"],
       "properties":{"study_id":{"$ref":"#/$defs/text"},"report_id":{"$ref":"#/$defs/text"},"file_sha256":{"$ref":"#/$defs/hash"},
-        "locator":{"$ref":"#/$defs/text"},"evidence_text":{"$ref":"#/$defs/text"},"stance":{"enum":["supports","qualifies","contradicts","context","null"]},
+        "locator":{"$ref":"#/$defs/text"},"evidence_text":{"$ref":"#/$defs/text"},"reviewed_claim_text":{"$ref":"#/$defs/text"},"stance":{"enum":["supports","qualifies","contradicts","context","null"]},
         "access_level":{"enum":["full","partial","abstract","metadata","unavailable"]},"reviewed":{"type":"boolean"},"support_summary":{"$ref":"#/$defs/text"},"verified_by_kind":{"$ref":"#/$defs/text"}}
     },
     "Claim": {
